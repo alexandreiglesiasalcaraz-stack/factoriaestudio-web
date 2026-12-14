@@ -1,0 +1,34 @@
+# Configuración para alojar la web en Netlify.
+# Las funciones de netlify/functions conectan la newsletter con Mailchimp (ver LEEME-mailchimp.md)
+# y guardan reclamaciones, incidencias y Quality en Netlify Blobs.
+# La compilación copia solo los archivos públicos a "dist", para que nunca se publiquen
+# node_modules, package.json ni las funciones.
+[build]
+  command = "rm -rf dist && mkdir dist && cp -r *.html robots.txt sitemap.xml favicon.svg css js fonts img en dist/"
+  publish = "dist"
+  functions = "netlify/functions"
+
+# Cabeceras de seguridad para todas las páginas
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+# El panel no se cachea ni se indexa
+[[headers]]
+  for = "/admin.html"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Robots-Tag = "noindex, nofollow"
+
+# Netlify sirve 404.html automáticamente para cualquier dirección que no exista.
+# En la versión inglesa, la página de error también en inglés.
+[[redirects]]
+  from = "/en/*"
+  to = "/en/404.html"
+  status = 404

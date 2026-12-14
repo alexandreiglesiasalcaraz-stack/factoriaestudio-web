@@ -1,0 +1,2 @@
+/* Panel · arranque */
+FE.start();

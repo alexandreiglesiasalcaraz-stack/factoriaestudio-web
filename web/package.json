@@ -1,0 +1,9 @@
+{
+  "name": "factoria-estudio-web",
+  "private": true,
+  "type": "module",
+  "description": "Web de Factoría Estudio. Las dependencias solo las usan las funciones de netlify/functions.",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}

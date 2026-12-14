@@ -1,0 +1,15 @@
+# Dependencias y compilación
+node_modules/
+dist/
+.netlify/
+
+# Secretos: nunca se suben (van en las variables de entorno de Netlify)
+.env
+.env.*
+*.pem
+*.key
+
+# Sistema
+.DS_Store
+Thumbs.db
+__pycache__/
