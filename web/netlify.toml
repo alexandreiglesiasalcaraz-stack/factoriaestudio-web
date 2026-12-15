@@ -7,6 +7,8 @@
   command = "rm -rf dist && mkdir dist && cp -r *.html robots.txt sitemap.xml favicon.svg css js fonts img en dist/"
   publish = "dist"
   functions = "netlify/functions"
+  # Tapón «Próximamente» (netlify/edge-functions/tapon.js). Se quita con la variable SITIO_PUBLICO = si.
+  edge_functions = "netlify/edge-functions"
 
 # Cabeceras de seguridad para todas las páginas
 [[headers]]

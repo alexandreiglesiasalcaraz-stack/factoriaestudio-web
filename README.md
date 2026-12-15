@@ -31,3 +31,12 @@ python3 tools/build_en.py
 ```
 
 La web se publica en Netlify desde este repositorio con Base directory `web`.
+
+## Tapón «Próximamente»
+
+Mientras la web no esté lista, todo el mundo ve una página de «Próximamente» (sin indexar), aunque esté publicada.
+Lo hace `web/netlify/edge-functions/tapon.js`. Variables del sitio de la web en Netlify:
+
+- `CLAVE_VISTA_PREVIA`: una clave larga (12 caracteres o más). Para ver la web real, abre
+  `https://<dominio>/?vista=<clave>`; queda guardado 30 días en ese navegador. `?vista=salir` lo quita.
+- `SITIO_PUBLICO = si`: quita el tapón y abre la web a todo el mundo (después, volver a publicar).
