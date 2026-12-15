@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servicios · Factoría Lab</title>
+<meta name="claude:search" content="Web base de una consultora para autónomos y pequeñas empresas, con páginas de inicio, servicios, método, sobre nosotros y contacto. Destaca un diagnóstico de seis áreas con precio cerrado y un test de pre-diagnóstico. Estética clara y sobria con retícula de módulos cuadrados y un acento azul, con modo claro y oscuro.">
+<meta name="description" content="Diagnóstico 360° y servicios de comunicación, gestión, marca, audiovisual e IA.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>
+  // Tema antes de pintar: preferencia guardada o la del sistema
+  (function () { var t = null; try { t = localStorage.getItem('fl-tema'); } catch (e) {}
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+    document.documentElement.dataset.tema = t; })();
+</script>
+<link rel="stylesheet" href="css/fonts.css?v=11">
+<link rel="stylesheet" href="css/styles.css?v=12">
+<link rel="stylesheet" href="css/extras.css?v=2">
+</head>
+<body data-feat="faqs recomendado etica presupuesto radiografia crisis portfolio observatorio">
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="index.html" class="brand" aria-label="Factoría Lab, inicio">
+      <img class="logo-claro" src="assets/logo-positivo.svg" alt="Factoría Lab" width="150" height="44">
+      <img class="logo-oscuro" src="assets/logo-negativo.svg" alt="" width="150" height="44">
+    </a>
+    <button type="button" class="burger" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    <nav aria-label="Principal" id="nav">
+      <a href="index.html">Inicio</a><a href="servicios.html" aria-current="page">Servicios</a><a href="nosotros.html">Sobre nosotros</a><a href="metodo.html">Método</a>
+      <a href="contacto.html" class="btn sm">Hablemos</a>
+    </nav>
+    <button type="button" class="theme" id="tema" aria-label="Cambiar a modo oscuro" title="Modo claro / oscuro">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="phead">
+  <div class="wrap">
+    <p class="tag"><span class="sq"></span>Servicios</p>
+    <h1>Del diagnóstico a la ejecución.</h1>
+    <p class="lead">Toda historia de cambio empieza entendiendo dónde estás. Empieza por donde más lo necesitas: una visión completa de tu negocio para decidir con claridad, o una solución concreta para el reto que ya tienes sobre la mesa.</p>
+  </div>
+</section>
+<section class="band" id="diagnostico">
+  <div class="wrap">
+    <div class="diag">
+      <div>
+        <p class="tag"><span class="sq"></span>Punto de entrada</p>
+        <h2>Diagnóstico 360°</h2>
+        <p class="lead">Una radiografía completa de tu negocio en 5 días laborables. Analizamos seis áreas y te entregamos un informe con las 5 acciones que más te conviene hacer primero, explicado en una videollamada.</p>
+        <ol class="steps">
+          <li><b>Cuestionario</b><span>Respondes un formulario sobre seis áreas: negocio, gestión, ventas, comunicación, digitalización y finanzas básicas.</span></li>
+          <li><b>Análisis</b><span>Ordenamos cada hallazgo por impacto, urgencia, esfuerzo, coste y confianza.</span></li>
+          <li><b>Informe</b><span>Recibes un informe ejecutivo, una matriz de prioridades y una hoja de ruta de 5 acciones.</span></li>
+          <li><b>Devolución</b><span>Lo repasamos juntos en una videollamada de 45 minutos.</span></li>
+        </ol>
+        <p class="small muted">No incluye la ejecución, el desarrollo web, la auditoría contable o fiscal ni un estudio de mercado exhaustivo.</p>
+        <p class="pf"><span class="sq" aria-hidden="true"></span><span><b>Esta web es nuestro portfolio.</b> Precio, plazo y entregables a la vista antes de preguntar: así se reduce la incertidumbre de quien compra.</span></p>
+      </div>
+      <aside class="price">
+        <p class="mono muted">Diagnóstico 360°</p>
+        <p class="amount">199&#8239;€</p>
+        <p class="small muted">IVA no incluido</p>
+        <p class="launch"><span class="sq"></span>Lanzamiento: 149&#8239;€ para los 10 primeros clientes</p>
+        <ul class="facts">
+          <li><span>Entrega</span><b>5 días laborables</b></li>
+          <li><span>Devolución</span><b>45 min en videollamada</b></li>
+          <li><span>Acciones priorizadas</span><b>5</b></li>
+        </ul>
+        <a href="contacto.html" class="btn full">Quiero mi diagnóstico</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="head">
+      <h2>Servicios</h2>
+      <p class="lead">Toca cada área para ver qué incluye. Cada servicio tiene tarifas cerradas por modalidad y, antes de empezar, recibes alcance, plazo y precio por escrito. Precios sin IVA.</p>
+    </div>
+    <div class="cards">
+      <details class="card" data-t="Comunicación estratégica">
+        <summary><div class="card-t"><h3>Comunicación estratégica</h3><span class="desde mono">Desde 120 €</span></div><span class="plus" aria-hidden="true"></span></summary>
+        <ul><li>Storytelling y relato de marca</li><li>Campañas de comunicación</li><li>Comunicación interna y externa</li><li>Relaciones con los medios</li><li>Gabinete de crisis</li><li>Departamento externo de comunicación</li><li>Organización de eventos</li></ul>
+      </details>
+      <details class="card" data-t="Gestión y organización">
+        <summary><div class="card-t"><h3>Gestión y organización</h3><span class="desde mono">Desde 390 €</span></div><span class="plus" aria-hidden="true"></span></summary>
+        <ul><li>Optimización de procesos</li><li>Gestión administrativa y documental</li><li>Coordinación de proyectos</li></ul>
+      </details>
+      <details class="card" data-t="Branding y marketing digital">
+        <summary><div class="card-t"><h3>Branding y marketing digital</h3><span class="desde mono">Desde 250 €</span></div><span class="plus" aria-hidden="true"></span></summary>
+        <ul><li>Identidad visual</li><li>Desarrollo web</li><li>Gestión de redes sociales</li></ul>
+      </details>
+      <details class="card" data-t="Marketing y comunicación política">
+        <summary><div class="card-t"><h3>Marketing y comunicación política</h3><span class="desde mono">Desde 390 €</span></div><span class="plus" aria-hidden="true"></span></summary>
+        <ul><li>Campañas electorales</li><li>Estrategia de discurso y portavocía</li><li>Escucha y análisis de opinión</li></ul>
+      </details>
+      <details class="card" data-t="Audiovisual e IA">
+        <summary><div class="card-t"><h3>Audiovisual e IA</h3><span class="desde mono">Desde 320 €</span></div><span class="plus" aria-hidden="true"></span></summary>
+        <ul><li>Spots publicitarios</li><li>Contenidos audiovisuales</li><li>Automatizaciones y asistentes con inteligencia artificial</li></ul>
+      </details>
+      <details class="card reco" data-t="Acompañamiento mensual">
+        <summary><div class="card-t"><span class="reco-tag mono">Recomendado</span><h3>Acompañamiento mensual</h3><span class="desde mono">Desde 250 €/mes</span></div><span class="plus" aria-hidden="true"></span></summary>
+        <ul><li>Seguimiento con horas definidas</li><li>Revisión de la hoja de ruta</li><li>Coordinación de especialistas</li></ul>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="presupuesto">
+  <div class="wrap">
+    <div class="head sim-head">
+      <div>
+        <p class="tag"><span class="sq"></span>Pedir presupuesto</p>
+        <h2>Calcula tu presupuesto orientativo.</h2>
+      </div>
+      <p class="lead">Cuéntanos qué necesitas y cómo es tu organización. Te damos al momento una horquilla calculada con nuestras tarifas reales y, si quieres, te enviamos el presupuesto definitivo por escrito en 48 horas.</p>
+    </div>
+    <div id="calc" class="calc"><noscript><p>Activa JavaScript para usar la calculadora o <a href="contacto.html">escríbenos</a>.</p></noscript></div>
+    <p class="small muted calc-note">Estimación orientativa y no vinculante, sin IVA. La calcula un modelo de puntuación ponderado: parte del precio de catálogo de cada servicio y lo ajusta con variables cuantitativas (tamaño, alcance, meses, presupuesto) y cualitativas (punto de partida, complejidad, urgencia). El precio final siempre te llega por escrito antes de empezar.</p>
+    <p class="pf"><span class="sq" aria-hidden="true"></span><span><b>Esta web es nuestro portfolio.</b> Precios a la vista y cálculo explicado: la transparencia también es estrategia de comunicación.</span></p>
+  </div>
+</section>
+
+<section class="band social" id="social">
+  <div class="wrap split">
+    <div>
+      <p class="tag"><span class="sq"></span>Compromiso social</p>
+      <h2>También trabajamos con entidades sociales.</h2>
+    </div>
+    <div>
+      <p>Asociaciones y proyectos comunitarios sin departamento de comunicación pueden acceder a condiciones adaptadas a su presupuesto, con plazas limitadas cada trimestre y criterios transparentes.</p>
+      <p>Les ayudamos con comunicación institucional y campañas, redes, materiales y cartelería, difusión de proyectos, captación de participantes, socios y recursos, y organización de eventos.</p>
+      <a href="contacto.html" class="btn ghost">Consultar si encajamos</a>
+    </div>
+  </div>
+</section>
+<section class="band cta">
+  <div class="wrap cta-in">
+    <h2>¿Hablamos de tu negocio?</h2>
+    <a href="contacto.html" class="btn">Hablemos</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a href="index.html" class="brand" aria-label="Factoría Lab, inicio">
+      <img class="logo-claro" src="assets/logo-positivo.svg" alt="Factoría Lab" width="140" height="41">
+      <img class="logo-oscuro" src="assets/logo-negativo.svg" alt="" width="140" height="41">
+    </a>
+    <p class="muted">Una marca de Factoría Estudio.</p>
+    <a href="cliente.html" class="foot-cli">Área de cliente</a>
+    <nav aria-label="Recursos" class="recursos"><a href="faqs.html">FAQs</a><a href="radiografia.html">Radiografía gratuita</a><a href="observatorio.html">Observatorio</a><a href="crisis.html">Sala de crisis</a><a href="etica-accesibilidad.html">IA ética y accesibilidad</a></nav>
+    <nav aria-label="Legal" class="legal"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a><a href="admin.html" rel="nofollow">Acceso interno</a><button type="button" class="linkbtn" data-cookies>Configurar cookies</button></nav>
+  </div>
+</footer>
+
+<script src="js/main.js?v=13"></script>
+<script src="js/extras.js?v=2"></script>
+
+</body>
+</html>

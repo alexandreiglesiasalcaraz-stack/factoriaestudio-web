@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sobremesa</title>
+<meta name="claude:search" content="Web de Sobremesa, podcast de actualidad cada viernes a las 14:00. Portada con el último episodio, reproductor, cifras clave de cada episodio, suscripción por email y un buzón para proponer temas. Incluye un panel de administración para publicar episodios, generar fichas de datos para redes y ver analíticas. Diseño minimalista en azul tinta y papel con un símbolo de círculos concéntricos y un sello circular.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;700&family=Archivo:wght@400;500;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--paper:#F3EFE6;--navy:#1F2A44;--mus:#E0A526;--red:#C8452C;
+--bg:light-dark(#F3EFE6,#141B2D);--ink:light-dark(#1F2A44,#F3EFE6);--soft:light-dark(#3B4560,#B4BACA);
+--acc:light-dark(#A8381F,#E8735A);--line:light-dark(#D5D8E0,#2C3754);--card:light-dark(#FFFFFF,#1B2439);--band:light-dark(#1F2A44,#0E1422)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+button,input,textarea,select{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--mus);outline-offset:3px}
+.nar{font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:14px}
+.mark{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:22px;letter-spacing:-.03em}
+.mark i,.hero h1 i{color:var(--red);font-style:normal}
+header.top{position:absolute;inset:0 0 auto;z-index:2;color:var(--paper)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:16px}
+nav{display:flex;gap:22px;flex-wrap:wrap}nav a{text-decoration:none;font-weight:500;opacity:.85}nav a:hover{opacity:1}
+@media(max-width:520px){header.top nav a:not(:first-child){display:none}}
+.hero{background:var(--band);color:var(--paper);position:relative;overflow:hidden}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding-top:120px;padding-bottom:clamp(48px,8vw,96px)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stamp{order:-1;max-width:200px}}
+.hero h1{font-weight:800;font-size:clamp(60px,11vw,150px);line-height:.86;letter-spacing:-.055em;margin:0}
+.lema{font-family:Newsreader,Georgia,serif;font-style:italic;font-size:clamp(21px,2.6vw,28px);margin:14px 0 0;line-height:1.2;color:#D5D8E0}
+.latest{margin-top:clamp(28px,5vw,48px);border-top:1px solid #3B4560;padding-top:20px}
+.latest .nar{color:var(--mus)}
+.latest h2{font-size:clamp(26px,3.4vw,40px);margin:8px 0 6px;color:var(--paper)}
+.latest .meta{color:#B4BACA}
+.stamp{position:relative;width:100%;max-width:420px;justify-self:center;aspect-ratio:1}
+.stamp>svg{width:100%;height:100%;display:block}
+.stamp .ring{position:absolute;inset:-9%;width:118%;height:118%}
+@media(prefers-reduced-motion:no-preference){.stamp .ring{animation:spin 140s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.stamp>svg:last-child g:last-child circle:last-child{animation:beat 5s ease-in-out infinite;transform-origin:32px 32px;transform-box:view-box}@keyframes beat{0%,100%{opacity:1}50%{opacity:.55}}}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--mus);color:var(--navy);border:0;border-radius:999px;padding:12px 22px;min-height:48px;font-weight:700;text-decoration:none;margin-top:18px}
+section{padding:clamp(48px,8vw,96px) 0}
+h2{font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.03em;margin:0 0 24px}
+.player{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:820px){.player{grid-template-columns:minmax(0,1fr)}}
+.screen{aspect-ratio:16/9;background:var(--band);border-radius:6px;overflow:hidden;display:grid;place-items:center;color:var(--paper)}
+.screen video{width:100%;height:100%;background:#000;display:block}
+.screen .ext{display:grid;place-items:center;gap:6px;text-align:center;padding:20px}
+.num{color:var(--acc)}
+.ep h3{font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.02em;margin:6px 0 12px}
+.ep p{font-family:Newsreader,Georgia,serif;font-size:19px;line-height:1.5;margin:0 0 16px}
+.meta{color:var(--soft);font-size:15px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin-top:clamp(28px,4vw,48px);border-top:2px solid var(--ink)}
+.facts div{padding:18px 20px 18px 0}
+.facts b{display:block;font-size:clamp(40px,5vw,60px);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--acc)}
+.facts p{font-family:Newsreader,Georgia,serif;font-size:18px;margin:8px 0 4px;line-height:1.35}
+.facts small{color:var(--soft);font-size:13px}
+ol.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+ol.list li{border-bottom:1px solid var(--line)}
+ol.list button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:16px;align-items:baseline;width:100%;padding:18px 4px;min-height:56px}
+ol.list button:hover .t,ol.list button[aria-current=true] .t{color:var(--acc)}
+ol.list button:focus-visible{outline:2px solid var(--mus)}
+ol.list .t{font-weight:700;font-size:18px}
+.empty{color:var(--soft);font-family:Newsreader,Georgia,serif;font-size:20px;font-style:italic;margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.lead{font-family:Newsreader,Georgia,serif;font-size:21px;line-height:1.5;margin:0 0 16px}
+form.f{display:grid;gap:12px;align-content:start}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>input{flex:1 1 220px}
+input,textarea,select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);min-height:48px}
+textarea{min-height:110px;resize:vertical}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-weight:700}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn.d{border-color:var(--acc);color:var(--acc)}
+.btn.s{min-height:40px;padding:6px 14px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.msg{min-height:1.4em;margin:0;font-size:15px}.msg.e{color:var(--acc)}
+.small{font-size:13px;color:var(--soft);margin:0}
+.facts-about{display:grid;border-top:1px solid var(--line)}
+.facts-about div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.sep{border-top:1px solid var(--line)}
+footer{background:var(--band);color:#B4BACA;padding:36px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer a{color:#B4BACA}
+/* admin */
+header.adm{border-bottom:1px solid var(--line)}
+.gate{min-height:70vh;display:grid;place-items:center;padding:40px 16px}
+.gate form{width:min(360px,100%);display:grid;gap:14px;text-align:center}
+.gate svg{width:72px;margin:0 auto}
+.tabs{display:flex;gap:8px;margin:28px 0 8px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:700}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{background:light-dark(#FBEFD3,#2A2A22);border-left:3px solid var(--mus);padding:12px 16px;border-radius:4px;font-size:15px;margin:16px 0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.grid3{display:grid;grid-template-columns:7em minmax(0,1.6fr) minmax(0,1fr);gap:8px}
+@media(max-width:640px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.seg{display:flex;gap:18px;flex-wrap:wrap}.seg label{display:flex;align-items:center;gap:8px;font-weight:500}.seg input{width:auto;min-height:auto}
+.pub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:24px}
+@media(max-width:860px){.pub{grid-template-columns:minmax(0,1fr)}}
+h3.h{font-size:22px;margin:24px 0 12px;font-weight:800;letter-spacing:-.02em}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rows li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.rows .acts{display:flex;gap:6px;flex-wrap:wrap}
+.used{opacity:.5}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:24px}
+@media(max-width:720px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpis div{padding:20px 16px 20px 0}
+.kpis b{display:block;font-size:clamp(36px,5vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.kpis span{color:var(--soft);font-size:14px}
+.kpis div:first-child b{color:var(--acc)}
+.chart{display:flex;align-items:flex-end;gap:3px;height:180px;margin-top:16px;border-bottom:1px solid var(--line)}
+.chart div{flex:1;background:var(--ink);opacity:.85;border-radius:2px 2px 0 0;min-height:1px}
+.chart div.today{background:var(--red);opacity:1}
+.axis{display:flex;justify-content:space-between;color:var(--soft);font-size:13px;margin-top:6px}
+.bars{display:grid;gap:12px;margin-top:16px}
+.bars .r{display:grid;grid-template-columns:minmax(0,1fr) 3em;gap:12px;align-items:center}
+.bars .r small{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
+.bars .r i{display:block;height:10px;background:var(--mus);border-radius:2px}
+.bars .r b{text-align:right;font-variant-numeric:tabular-nums}
+.grp{margin-top:20px}.grp h4{display:flex;justify-content:space-between;margin:0 0 6px;font-size:17px}
+.modal{position:fixed;inset:0;background:#000a;display:grid;place-items:center;z-index:9;padding:16px;overflow:auto}
+.modal>div{background:var(--bg);padding:24px;border-radius:8px;max-width:min(920px,100%);display:grid;gap:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.cards figure{margin:0;display:grid;gap:8px}.cards img{width:100%;border-radius:4px;display:block;border:1px solid var(--line)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<div id="pub">
+<header class="top"><div class="wrap">
+  <a class="mark" href="#" aria-label="Sobremesa, inicio"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="#F3EFE6" stroke-width="4"/><circle cx="32" cy="32" r="18" fill="none" stroke="#E0A526" stroke-width="4"/><circle cx="32" cy="32" r="6" fill="#C8452C"/></svg><span>sobremesa<i>.</i></span></a>
+  <nav><a href="#episodios">Episodios</a><a href="#suscribete">Suscríbete</a><a href="#buzon">Propón un tema</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>sobre<br>mesa<i>.</i></h1>
+    <p class="lema">Podcast de actualidad. Cada viernes a las 14:00.</p>
+    <div class="latest" id="latest">
+      <span class="nar">Próximo episodio</span>
+      <h2>El primer episodio llega pronto</h2>
+      <span class="meta">Media hora para ordenar la semana con calma.</span>
+    </div>
+  </div>
+  <div class="stamp" aria-hidden="true">
+    <svg class="ring" viewBox="0 0 200 200"><circle fill="none" cx="100" cy="100" r="80" stroke="#E0A526" stroke-width="3" stroke-dasharray="140 4 60 9 210 3 70 12" opacity="0.5"/><circle fill="none" cx="103" cy="97" r="75" stroke="#E0A526" stroke-width="1" stroke-dasharray="90 22 160 8" opacity="0.42"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200.0 200.0"><circle cx="100" cy="100" r="98" fill="#1F2A44"/><circle cx="100" cy="100" r="62" fill="#F3EFE6"/><g class="txt" fill="#F3EFE6"><path transform="translate(23.17 94.96) rotate(-86.24)" d="M0.24 0.16Q-1.22 0.16 -2.26 -0.35Q-3.31 -0.86 -3.86 -1.96Q-4.41 -3.06 -4.41 -4.80Q-4.41 -7.33 -3.18 -8.55Q-1.95 -9.77 0.24 -9.77Q1.43 -9.77 2.39 -9.36Q3.35 -8.96 3.92 -8.14Q4.48 -7.32 4.48 -6.06H2.62Q2.62 -6.76 2.32 -7.24Q2.02 -7.72 1.49 -7.97Q0.95 -8.23 0.27 -8.23Q-0.67 -8.23 -1.30 -7.86Q-1.93 -7.49 -2.23 -6.76Q-2.54 -6.03 -2.54 -4.95V-4.64Q-2.54 -3.55 -2.23 -2.82Q-1.93 -2.1 -1.31 -1.73Q-0.69 -1.37 0.27 -1.37Q1.00 -1.37 1.54 -1.61Q2.09 -1.86 2.39 -2.34Q2.69 -2.82 2.69 -3.52H4.48Q4.48 -2.26 3.92 -1.44Q3.36 -0.63 2.40 -0.23Q1.44 0.16 0.24 0.16Z"/><path transform="translate(25.05 82.34) rotate(-76.74)" d="M-4.89 0.0 -1.15 -9.60H1.14L4.89 0.0H2.91L2.14 -2.04H-2.24L-3.01 0.0ZM-1.67 -3.58H1.56L0.59 -6.18Q0.53 -6.32 0.46 -6.54Q0.38 -6.76 0.30 -7.02Q0.21 -7.28 0.13 -7.54Q0.04 -7.81 -0.02 -8.02H-0.09Q-0.17 -7.74 -0.29 -7.37Q-0.41 -7.01 -0.52 -6.69Q-0.63 -6.37 -0.70 -6.18Z"/><path transform="translate(29.02 70.16) rotate(-67.20)" d="M-4.03 0.0V-9.60H-0.18Q1.27 -9.60 2.31 -9.08Q3.34 -8.56 3.90 -7.51Q4.46 -6.45 4.46 -4.80Q4.46 -3.16 3.90 -2.1Q3.34 -1.03 2.31 -0.51Q1.27 0.0 -0.18 0.0ZM-2.21 -1.55H-0.18Q0.49 -1.55 1.00 -1.75Q1.52 -1.94 1.87 -2.33Q2.22 -2.71 2.40 -3.29Q2.59 -3.87 2.59 -4.64V-4.94Q2.59 -5.72 2.40 -6.30Q2.22 -6.88 1.87 -7.27Q1.52 -7.65 1.00 -7.85Q0.49 -8.05 -0.18 -8.05H-2.21Z"/><path transform="translate(34.95 58.80) rotate(-57.66)" d="M-4.89 0.0 -1.15 -9.60H1.14L4.89 0.0H2.91L2.14 -2.04H-2.24L-3.01 0.0ZM-1.67 -3.58H1.56L0.59 -6.18Q0.53 -6.32 0.46 -6.54Q0.38 -6.76 0.30 -7.02Q0.21 -7.28 0.13 -7.54Q0.04 -7.81 -0.02 -8.02H-0.09Q-0.17 -7.74 -0.29 -7.37Q-0.41 -7.01 -0.52 -6.69Q-0.63 -6.37 -0.70 -6.18Z"/><path transform="translate(46.25 44.86) rotate(-44.27)" d="M-1.05 0.0 -4.55 -9.60H-2.58L-0.30 -2.99Q-0.24 -2.85 -0.18 -2.67Q-0.13 -2.49 -0.07 -2.33Q-0.02 -2.17 0.02 -2.04H0.09Q0.13 -2.15 0.18 -2.31Q0.23 -2.46 0.28 -2.63Q0.34 -2.81 0.39 -2.98L2.66 -9.60H4.55L1.05 0.0Z"/><path transform="translate(53.39 38.71) rotate(-37.25)" d="M-0.90 0.0V-9.60H0.90V0.0Z"/><path transform="translate(61.24 33.47) rotate(-30.22)" d="M-3.63 0.0V-9.60H3.85V-8.05H-1.81V-5.68H3.23V-4.13H-1.81V-1.55H3.93V0.0Z"/><path transform="translate(72.49 28.08) rotate(-20.93)" d="M-3.95 0.0V-9.60H1.09Q2.16 -9.60 2.86 -9.24Q3.56 -8.87 3.91 -8.20Q4.26 -7.53 4.26 -6.62Q4.26 -5.68 3.84 -4.96Q3.42 -4.24 2.61 -3.87L4.59 0.0H2.61L0.84 -3.57H-2.13V0.0ZM-2.13 -5.09H0.95Q1.65 -5.09 2.03 -5.50Q2.41 -5.90 2.41 -6.62Q2.41 -7.08 2.24 -7.39Q2.07 -7.71 1.75 -7.88Q1.43 -8.05 0.95 -8.05H-2.13Z"/><path transform="translate(84.88 24.50) rotate(-11.33)" d="M-4.06 0.0V-9.60H-2.32L1.77 -3.93Q1.84 -3.85 1.94 -3.70Q2.04 -3.55 2.12 -3.41Q2.21 -3.27 2.24 -3.19H2.31Q2.31 -3.38 2.31 -3.57Q2.31 -3.75 2.31 -3.93V-9.60H4.06V0.0H2.33L-1.77 -5.71Q-1.88 -5.88 -2.03 -6.12Q-2.18 -6.37 -2.23 -6.46H-2.30Q-2.30 -6.28 -2.30 -6.09Q-2.30 -5.90 -2.30 -5.71V0.0Z"/><path transform="translate(97.37 23.04) rotate(-1.96)" d="M-3.63 0.0V-9.60H3.85V-8.05H-1.81V-5.68H3.23V-4.13H-1.81V-1.55H3.93V0.0Z"/><path transform="translate(109.48 23.59) rotate(7.07)" d="M-0.02 0.16Q-0.81 0.16 -1.54 -0.00Q-2.27 -0.18 -2.83 -0.55Q-3.39 -0.92 -3.71 -1.47Q-4.03 -2.03 -4.03 -2.78Q-4.03 -2.87 -4.03 -2.95Q-4.02 -3.03 -4.02 -3.08H-2.19Q-2.19 -3.05 -2.19 -2.97Q-2.20 -2.89 -2.20 -2.84Q-2.20 -2.38 -1.93 -2.05Q-1.67 -1.72 -1.16 -1.54Q-0.66 -1.37 0.02 -1.37Q0.48 -1.37 0.83 -1.42Q1.19 -1.48 1.45 -1.58Q1.71 -1.69 1.88 -1.84Q2.05 -1.98 2.12 -2.17Q2.20 -2.35 2.20 -2.56Q2.20 -2.96 1.95 -3.23Q1.70 -3.5 1.27 -3.68Q0.84 -3.86 0.30 -4.01Q-0.23 -4.15 -0.79 -4.31Q-1.36 -4.46 -1.90 -4.68Q-2.44 -4.9 -2.87 -5.20Q-3.29 -5.51 -3.54 -5.98Q-3.80 -6.45 -3.80 -7.11Q-3.80 -7.78 -3.51 -8.28Q-3.22 -8.79 -2.70 -9.12Q-2.17 -9.45 -1.47 -9.61Q-0.77 -9.77 0.04 -9.77Q0.81 -9.77 1.49 -9.61Q2.17 -9.45 2.69 -9.10Q3.21 -8.76 3.50 -8.23Q3.80 -7.71 3.80 -6.98V-6.81H1.99V-6.95Q1.99 -7.36 1.74 -7.64Q1.50 -7.92 1.06 -8.07Q0.62 -8.23 0.03 -8.23Q-0.59 -8.23 -1.04 -8.11Q-1.49 -7.99 -1.72 -7.76Q-1.96 -7.53 -1.96 -7.19Q-1.96 -6.84 -1.71 -6.60Q-1.46 -6.37 -1.03 -6.20Q-0.60 -6.03 -0.07 -5.89Q0.46 -5.75 1.03 -5.59Q1.60 -5.43 2.14 -5.22Q2.68 -5.01 3.10 -4.69Q3.53 -4.38 3.78 -3.92Q4.03 -3.45 4.03 -2.81Q4.03 -1.73 3.51 -1.07Q2.98 -0.42 2.07 -0.12Q1.15 0.16 -0.02 0.16Z"/><path transform="translate(124.41 26.97) rotate(18.48)" d="M-0.88 -4.10V-5.89H0.88V-4.10Z"/><path transform="translate(137.81 32.92) rotate(29.41)" d="M-2.66 0.0V-1.40H-0.35V-7.44H-2.67V-8.49Q-2.25 -8.54 -1.68 -8.70Q-1.12 -8.86 -0.53 -9.10Q0.05 -9.33 0.53 -9.60H1.37V-1.40H3.5V0.0Z"/><path transform="translate(146.85 38.89) rotate(37.47)" d="M0.62 0.0V-2.14H-3.60V-3.54Q-3.04 -4.46 -2.56 -5.44Q-2.09 -6.42 -1.70 -7.50Q-1.30 -8.58 -1.02 -9.77H0.76Q0.58 -9.03 0.30 -8.24Q0.02 -7.46 -0.31 -6.72Q-0.65 -5.97 -0.98 -5.34Q-1.32 -4.70 -1.60 -4.23Q-1.89 -3.76 -2.06 -3.54H0.62V-5.96Q0.74 -6.23 0.87 -6.53Q1.00 -6.83 1.12 -7.14Q1.23 -7.46 1.33 -7.76Q1.43 -8.06 1.51 -8.34H2.33V-3.54H3.52V-2.14H2.33V0.0Z"/><path transform="translate(153.77 44.88) rotate(44.29)" d="M-0.88 -5.57V-7.36H0.88V-5.57ZM-0.88 0.0V-1.79H0.88V0.0Z"/><path transform="translate(159.92 51.64) rotate(51.09)" d="M0.00 0.16Q-0.77 0.16 -1.39 -0.06Q-2.00 -0.29 -2.44 -0.85Q-2.87 -1.41 -3.10 -2.37Q-3.32 -3.33 -3.32 -4.80Q-3.32 -6.27 -3.10 -7.23Q-2.87 -8.19 -2.44 -8.75Q-2.00 -9.31 -1.39 -9.54Q-0.77 -9.77 0.00 -9.77Q0.79 -9.77 1.39 -9.54Q2.00 -9.31 2.44 -8.75Q2.87 -8.19 3.10 -7.23Q3.32 -6.27 3.32 -4.80Q3.32 -3.33 3.10 -2.37Q2.87 -1.41 2.44 -0.85Q2.00 -0.29 1.39 -0.06Q0.79 0.16 0.00 0.16ZM0.00 -1.23Q0.66 -1.23 0.99 -1.58Q1.32 -1.94 1.44 -2.65Q1.56 -3.36 1.56 -4.41V-5.13Q1.56 -6.21 1.44 -6.93Q1.32 -7.65 0.99 -8.01Q0.66 -8.37 0.00 -8.37Q-0.63 -8.37 -0.98 -8.01Q-1.32 -7.65 -1.44 -6.95Q-1.56 -6.24 -1.56 -5.18V-4.45Q-1.56 -3.38 -1.44 -2.66Q-1.32 -1.94 -0.98 -1.58Q-0.63 -1.23 0.00 -1.23Z"/><path transform="translate(166.10 60.50) rotate(59.14)" d="M0.00 0.16Q-0.77 0.16 -1.39 -0.06Q-2.00 -0.29 -2.44 -0.85Q-2.87 -1.41 -3.10 -2.37Q-3.32 -3.33 -3.32 -4.80Q-3.32 -6.27 -3.10 -7.23Q-2.87 -8.19 -2.44 -8.75Q-2.00 -9.31 -1.39 -9.54Q-0.77 -9.77 0.00 -9.77Q0.79 -9.77 1.39 -9.54Q2.00 -9.31 2.44 -8.75Q2.87 -8.19 3.10 -7.23Q3.32 -6.27 3.32 -4.80Q3.32 -3.33 3.10 -2.37Q2.87 -1.41 2.44 -0.85Q2.00 -0.29 1.39 -0.06Q0.79 0.16 0.00 0.16ZM0.00 -1.23Q0.66 -1.23 0.99 -1.58Q1.32 -1.94 1.44 -2.65Q1.56 -3.36 1.56 -4.41V-5.13Q1.56 -6.21 1.44 -6.93Q1.32 -7.65 0.99 -8.01Q0.66 -8.37 0.00 -8.37Q-0.63 -8.37 -0.98 -8.01Q-1.32 -7.65 -1.44 -6.95Q-1.56 -6.24 -1.56 -5.18V-4.45Q-1.56 -3.38 -1.44 -2.66Q-1.32 -1.94 -0.98 -1.58Q-0.63 -1.23 0.00 -1.23Z"/><path transform="translate(172.39 73.74) rotate(70.06)" d="M-0.88 -4.10V-5.89H0.88V-4.10Z"/><path transform="translate(176.15 88.58) rotate(81.47)" d="M-0.02 0.16Q-0.81 0.16 -1.54 -0.00Q-2.27 -0.18 -2.83 -0.55Q-3.39 -0.92 -3.71 -1.47Q-4.03 -2.03 -4.03 -2.78Q-4.03 -2.87 -4.03 -2.95Q-4.02 -3.03 -4.02 -3.08H-2.19Q-2.19 -3.05 -2.19 -2.97Q-2.20 -2.89 -2.20 -2.84Q-2.20 -2.38 -1.93 -2.05Q-1.67 -1.72 -1.16 -1.54Q-0.66 -1.37 0.02 -1.37Q0.48 -1.37 0.83 -1.42Q1.19 -1.48 1.45 -1.58Q1.71 -1.69 1.88 -1.84Q2.05 -1.98 2.12 -2.17Q2.20 -2.35 2.20 -2.56Q2.20 -2.96 1.95 -3.23Q1.70 -3.5 1.27 -3.68Q0.84 -3.86 0.30 -4.01Q-0.23 -4.15 -0.79 -4.31Q-1.36 -4.46 -1.90 -4.68Q-2.44 -4.9 -2.87 -5.20Q-3.29 -5.51 -3.54 -5.98Q-3.80 -6.45 -3.80 -7.11Q-3.80 -7.78 -3.51 -8.28Q-3.22 -8.79 -2.70 -9.12Q-2.17 -9.45 -1.47 -9.61Q-0.77 -9.77 0.04 -9.77Q0.81 -9.77 1.49 -9.61Q2.17 -9.45 2.69 -9.10Q3.21 -8.76 3.50 -8.23Q3.80 -7.71 3.80 -6.98V-6.81H1.99V-6.95Q1.99 -7.36 1.74 -7.64Q1.50 -7.92 1.06 -8.07Q0.62 -8.23 0.03 -8.23Q-0.59 -8.23 -1.04 -8.11Q-1.49 -7.99 -1.72 -7.76Q-1.96 -7.53 -1.96 -7.19Q-1.96 -6.84 -1.71 -6.60Q-1.46 -6.37 -1.03 -6.20Q-0.60 -6.03 -0.07 -5.89Q0.46 -5.75 1.03 -5.59Q1.60 -5.43 2.14 -5.22Q2.68 -5.01 3.10 -4.69Q3.53 -4.38 3.78 -3.92Q4.03 -3.45 4.03 -2.81Q4.03 -1.73 3.51 -1.07Q2.98 -0.42 2.07 -0.12Q1.15 0.16 -0.02 0.16Z"/><path transform="translate(176.99 101.44) rotate(91.07)" d="M0.0 0.16Q-1.49 0.16 -2.59 -0.37Q-3.68 -0.91 -4.26 -2.01Q-4.84 -3.12 -4.84 -4.80Q-4.84 -6.49 -4.26 -7.59Q-3.68 -8.69 -2.59 -9.23Q-1.49 -9.77 0.0 -9.77Q1.51 -9.77 2.59 -9.23Q3.68 -8.69 4.26 -7.59Q4.84 -6.49 4.84 -4.80Q4.84 -3.12 4.26 -2.01Q3.68 -0.91 2.59 -0.37Q1.51 0.16 0.0 0.16ZM0.0 -1.37Q0.72 -1.37 1.28 -1.58Q1.83 -1.79 2.21 -2.20Q2.59 -2.61 2.78 -3.22Q2.98 -3.83 2.98 -4.63V-4.94Q2.98 -5.75 2.78 -6.37Q2.59 -6.98 2.21 -7.39Q1.83 -7.81 1.28 -8.02Q0.72 -8.23 0.0 -8.23Q-0.72 -8.23 -1.28 -8.02Q-1.83 -7.81 -2.21 -7.39Q-2.59 -6.98 -2.77 -6.37Q-2.96 -5.75 -2.96 -4.94V-4.63Q-2.96 -3.83 -2.77 -3.22Q-2.59 -2.61 -2.21 -2.20Q-1.83 -1.79 -1.28 -1.58Q-0.72 -1.37 0.0 -1.37Z"/><path transform="translate(175.62 114.53) rotate(100.88)" d="M-3.87 0.0V-9.60H1.35Q2.12 -9.60 2.73 -9.31Q3.34 -9.01 3.69 -8.48Q4.04 -7.95 4.04 -7.23Q4.04 -6.69 3.83 -6.24Q3.62 -5.79 3.26 -5.49Q2.91 -5.19 2.46 -5.04V-4.98Q2.99 -4.87 3.41 -4.55Q3.83 -4.24 4.07 -3.75Q4.31 -3.27 4.31 -2.64Q4.31 -1.75 3.91 -1.16Q3.51 -0.57 2.84 -0.28Q2.18 0.0 1.35 0.0ZM-2.05 -1.55H1.12Q1.69 -1.55 2.06 -1.86Q2.43 -2.18 2.43 -2.85Q2.43 -3.24 2.28 -3.54Q2.12 -3.83 1.81 -3.99Q1.49 -4.15 1.00 -4.15H-2.05ZM-2.05 -5.68H0.88Q1.30 -5.68 1.58 -5.83Q1.87 -5.99 2.02 -6.25Q2.17 -6.52 2.17 -6.84Q2.17 -7.46 1.84 -7.75Q1.51 -8.05 0.97 -8.05H-2.05Z"/><path transform="translate(172.19 126.78) rotate(110.35)" d="M-3.95 0.0V-9.60H1.09Q2.16 -9.60 2.86 -9.24Q3.56 -8.87 3.91 -8.20Q4.26 -7.53 4.26 -6.62Q4.26 -5.68 3.84 -4.96Q3.42 -4.24 2.61 -3.87L4.59 0.0H2.61L0.84 -3.57H-2.13V0.0ZM-2.13 -5.09H0.95Q1.65 -5.09 2.03 -5.50Q2.41 -5.90 2.41 -6.62Q2.41 -7.08 2.24 -7.39Q2.07 -7.71 1.75 -7.88Q1.43 -8.05 0.95 -8.05H-2.13Z"/><path transform="translate(166.92 138.08) rotate(119.64)" d="M-3.63 0.0V-9.60H3.85V-8.05H-1.81V-5.68H3.23V-4.13H-1.81V-1.55H3.93V0.0Z"/><path transform="translate(159.33 149.08) rotate(129.59)" d="M-4.84 0.0V-9.60H-1.97L-0.46 -4.25Q-0.37 -3.97 -0.29 -3.62Q-0.20 -3.27 -0.13 -2.95Q-0.05 -2.63 -0.01 -2.39H0.09Q0.12 -2.60 0.18 -2.91Q0.23 -3.22 0.31 -3.57Q0.39 -3.93 0.49 -4.27L2.00 -9.60H4.84V0.0H3.02V-4.85Q3.02 -5.50 3.03 -6.14Q3.05 -6.79 3.07 -7.25Q3.09 -7.71 3.09 -7.79H2.98Q2.95 -7.67 2.84 -7.25Q2.72 -6.83 2.60 -6.34Q2.47 -5.85 2.38 -5.50L0.79 0.0H-0.88L-2.46 -5.48Q-2.54 -5.78 -2.65 -6.19Q-2.75 -6.60 -2.86 -7.04Q-2.96 -7.47 -3.05 -7.79H-3.16Q-3.15 -7.42 -3.13 -6.89Q-3.12 -6.37 -3.10 -5.83Q-3.09 -5.29 -3.09 -4.85V0.0Z"/><path transform="translate(149.96 158.59) rotate(139.55)" d="M-3.63 0.0V-9.60H3.85V-8.05H-1.81V-5.68H3.23V-4.13H-1.81V-1.55H3.93V0.0Z"/><path transform="translate(140.14 165.71) rotate(148.58)" d="M-0.02 0.16Q-0.81 0.16 -1.54 -0.00Q-2.27 -0.18 -2.83 -0.55Q-3.39 -0.92 -3.71 -1.47Q-4.03 -2.03 -4.03 -2.78Q-4.03 -2.87 -4.03 -2.95Q-4.02 -3.03 -4.02 -3.08H-2.19Q-2.19 -3.05 -2.19 -2.97Q-2.20 -2.89 -2.20 -2.84Q-2.20 -2.38 -1.93 -2.05Q-1.67 -1.72 -1.16 -1.54Q-0.66 -1.37 0.02 -1.37Q0.48 -1.37 0.83 -1.42Q1.19 -1.48 1.45 -1.58Q1.71 -1.69 1.88 -1.84Q2.05 -1.98 2.12 -2.17Q2.20 -2.35 2.20 -2.56Q2.20 -2.96 1.95 -3.23Q1.70 -3.5 1.27 -3.68Q0.84 -3.86 0.30 -4.01Q-0.23 -4.15 -0.79 -4.31Q-1.36 -4.46 -1.90 -4.68Q-2.44 -4.9 -2.87 -5.20Q-3.29 -5.51 -3.54 -5.98Q-3.80 -6.45 -3.80 -7.11Q-3.80 -7.78 -3.51 -8.28Q-3.22 -8.79 -2.70 -9.12Q-2.17 -9.45 -1.47 -9.61Q-0.77 -9.77 0.04 -9.77Q0.81 -9.77 1.49 -9.61Q2.17 -9.45 2.69 -9.10Q3.21 -8.76 3.50 -8.23Q3.80 -7.71 3.80 -6.98V-6.81H1.99V-6.95Q1.99 -7.36 1.74 -7.64Q1.50 -7.92 1.06 -8.07Q0.62 -8.23 0.03 -8.23Q-0.59 -8.23 -1.04 -8.11Q-1.49 -7.99 -1.72 -7.76Q-1.96 -7.53 -1.96 -7.19Q-1.96 -6.84 -1.71 -6.60Q-1.46 -6.37 -1.03 -6.20Q-0.60 -6.03 -0.07 -5.89Q0.46 -5.75 1.03 -5.59Q1.60 -5.43 2.14 -5.22Q2.68 -5.01 3.10 -4.69Q3.53 -4.38 3.78 -3.92Q4.03 -3.45 4.03 -2.81Q4.03 -1.73 3.51 -1.07Q2.98 -0.42 2.07 -0.12Q1.15 0.16 -0.02 0.16Z"/><path transform="translate(129.09 171.29) rotate(157.80)" d="M-4.89 0.0 -1.15 -9.60H1.14L4.89 0.0H2.91L2.14 -2.04H-2.24L-3.01 0.0ZM-1.67 -3.58H1.56L0.59 -6.18Q0.53 -6.32 0.46 -6.54Q0.38 -6.76 0.30 -7.02Q0.21 -7.28 0.13 -7.54Q0.04 -7.81 -0.02 -8.02H-0.09Q-0.17 -7.74 -0.29 -7.37Q-0.41 -7.01 -0.52 -6.69Q-0.63 -6.37 -0.70 -6.18Z"/><path transform="translate(114.13 175.69) rotate(169.43)" d="M-0.88 -4.10V-5.89H0.88V-4.10Z"/><path transform="translate(98.88 176.99) rotate(180.83)" d="M-0.02 0.16Q-0.81 0.16 -1.54 -0.00Q-2.27 -0.18 -2.83 -0.55Q-3.39 -0.92 -3.71 -1.47Q-4.03 -2.03 -4.03 -2.78Q-4.03 -2.87 -4.03 -2.95Q-4.02 -3.03 -4.02 -3.08H-2.19Q-2.19 -3.05 -2.19 -2.97Q-2.20 -2.89 -2.20 -2.84Q-2.20 -2.38 -1.93 -2.05Q-1.67 -1.72 -1.16 -1.54Q-0.66 -1.37 0.02 -1.37Q0.48 -1.37 0.83 -1.42Q1.19 -1.48 1.45 -1.58Q1.71 -1.69 1.88 -1.84Q2.05 -1.98 2.12 -2.17Q2.20 -2.35 2.20 -2.56Q2.20 -2.96 1.95 -3.23Q1.70 -3.5 1.27 -3.68Q0.84 -3.86 0.30 -4.01Q-0.23 -4.15 -0.79 -4.31Q-1.36 -4.46 -1.90 -4.68Q-2.44 -4.9 -2.87 -5.20Q-3.29 -5.51 -3.54 -5.98Q-3.80 -6.45 -3.80 -7.11Q-3.80 -7.78 -3.51 -8.28Q-3.22 -8.79 -2.70 -9.12Q-2.17 -9.45 -1.47 -9.61Q-0.77 -9.77 0.04 -9.77Q0.81 -9.77 1.49 -9.61Q2.17 -9.45 2.69 -9.10Q3.21 -8.76 3.50 -8.23Q3.80 -7.71 3.80 -6.98V-6.81H1.99V-6.95Q1.99 -7.36 1.74 -7.64Q1.50 -7.92 1.06 -8.07Q0.62 -8.23 0.03 -8.23Q-0.59 -8.23 -1.04 -8.11Q-1.49 -7.99 -1.72 -7.76Q-1.96 -7.53 -1.96 -7.19Q-1.96 -6.84 -1.71 -6.60Q-1.46 -6.37 -1.03 -6.20Q-0.60 -6.03 -0.07 -5.89Q0.46 -5.75 1.03 -5.59Q1.60 -5.43 2.14 -5.22Q2.68 -5.01 3.10 -4.69Q3.53 -4.38 3.78 -3.92Q4.03 -3.45 4.03 -2.81Q4.03 -1.73 3.51 -1.07Q2.98 -0.42 2.07 -0.12Q1.15 0.16 -0.02 0.16Z"/><path transform="translate(89.50 176.28) rotate(187.83)" d="M-0.90 0.0V-9.60H0.90V0.0Z"/><path transform="translate(79.85 174.32) rotate(195.17)" d="M-4.06 0.0V-9.60H-2.32L1.77 -3.93Q1.84 -3.85 1.94 -3.70Q2.04 -3.55 2.12 -3.41Q2.21 -3.27 2.24 -3.19H2.31Q2.31 -3.38 2.31 -3.57Q2.31 -3.75 2.31 -3.93V-9.60H4.06V0.0H2.33L-1.77 -5.71Q-1.88 -5.88 -2.03 -6.12Q-2.18 -6.37 -2.23 -6.46H-2.30Q-2.30 -6.28 -2.30 -6.09Q-2.30 -5.90 -2.30 -5.71V0.0Z"/><path transform="translate(63.06 167.56) rotate(208.67)" d="M-3.62 0.0V-9.60H1.18Q2.25 -9.60 2.94 -9.22Q3.63 -8.84 3.98 -8.16Q4.33 -7.47 4.33 -6.52Q4.33 -5.58 3.97 -4.88Q3.61 -4.18 2.89 -3.80Q2.17 -3.41 1.09 -3.41H-1.80V0.0ZM-1.80 -4.97H1.03Q1.73 -4.97 2.12 -5.38Q2.50 -5.79 2.50 -6.52Q2.50 -7.01 2.33 -7.35Q2.17 -7.68 1.84 -7.86Q1.52 -8.05 1.03 -8.05H-1.80Z"/><path transform="translate(52.64 160.72) rotate(217.95)" d="M-3.95 0.0V-9.60H1.09Q2.16 -9.60 2.86 -9.24Q3.56 -8.87 3.91 -8.20Q4.26 -7.53 4.26 -6.62Q4.26 -5.68 3.84 -4.96Q3.42 -4.24 2.61 -3.87L4.59 0.0H2.61L0.84 -3.57H-2.13V0.0ZM-2.13 -5.09H0.95Q1.65 -5.09 2.03 -5.50Q2.41 -5.90 2.41 -6.62Q2.41 -7.08 2.24 -7.39Q2.07 -7.71 1.75 -7.88Q1.43 -8.05 0.95 -8.05H-2.13Z"/><path transform="translate(45.35 154.24) rotate(225.21)" d="M-0.90 0.0V-9.60H0.90V0.0Z"/><path transform="translate(39.15 147.18) rotate(232.21)" d="M-0.02 0.16Q-0.81 0.16 -1.54 -0.00Q-2.27 -0.18 -2.83 -0.55Q-3.39 -0.92 -3.71 -1.47Q-4.03 -2.03 -4.03 -2.78Q-4.03 -2.87 -4.03 -2.95Q-4.02 -3.03 -4.02 -3.08H-2.19Q-2.19 -3.05 -2.19 -2.97Q-2.20 -2.89 -2.20 -2.84Q-2.20 -2.38 -1.93 -2.05Q-1.67 -1.72 -1.16 -1.54Q-0.66 -1.37 0.02 -1.37Q0.48 -1.37 0.83 -1.42Q1.19 -1.48 1.45 -1.58Q1.71 -1.69 1.88 -1.84Q2.05 -1.98 2.12 -2.17Q2.20 -2.35 2.20 -2.56Q2.20 -2.96 1.95 -3.23Q1.70 -3.5 1.27 -3.68Q0.84 -3.86 0.30 -4.01Q-0.23 -4.15 -0.79 -4.31Q-1.36 -4.46 -1.90 -4.68Q-2.44 -4.9 -2.87 -5.20Q-3.29 -5.51 -3.54 -5.98Q-3.80 -6.45 -3.80 -7.11Q-3.80 -7.78 -3.51 -8.28Q-3.22 -8.79 -2.70 -9.12Q-2.17 -9.45 -1.47 -9.61Q-0.77 -9.77 0.04 -9.77Q0.81 -9.77 1.49 -9.61Q2.17 -9.45 2.69 -9.10Q3.21 -8.76 3.50 -8.23Q3.80 -7.71 3.80 -6.98V-6.81H1.99V-6.95Q1.99 -7.36 1.74 -7.64Q1.50 -7.92 1.06 -8.07Q0.62 -8.23 0.03 -8.23Q-0.59 -8.23 -1.04 -8.11Q-1.49 -7.99 -1.72 -7.76Q-1.96 -7.53 -1.96 -7.19Q-1.96 -6.84 -1.71 -6.60Q-1.46 -6.37 -1.03 -6.20Q-0.60 -6.03 -0.07 -5.89Q0.46 -5.75 1.03 -5.59Q1.60 -5.43 2.14 -5.22Q2.68 -5.01 3.10 -4.69Q3.53 -4.38 3.78 -3.92Q4.03 -3.45 4.03 -2.81Q4.03 -1.73 3.51 -1.07Q2.98 -0.42 2.07 -0.12Q1.15 0.16 -0.02 0.16Z"/><path transform="translate(32.37 136.81) rotate(241.44)" d="M-4.89 0.0 -1.15 -9.60H1.14L4.89 0.0H2.91L2.14 -2.04H-2.24L-3.01 0.0ZM-1.67 -3.58H1.56L0.59 -6.18Q0.53 -6.32 0.46 -6.54Q0.38 -6.76 0.30 -7.02Q0.21 -7.28 0.13 -7.54Q0.04 -7.81 -0.02 -8.02H-0.09Q-0.17 -7.74 -0.29 -7.37Q-0.41 -7.01 -0.52 -6.69Q-0.63 -6.37 -0.70 -6.18Z"/><path transform="translate(27.34 125.50) rotate(250.66)" d="M-0.02 0.16Q-0.81 0.16 -1.54 -0.00Q-2.27 -0.18 -2.83 -0.55Q-3.39 -0.92 -3.71 -1.47Q-4.03 -2.03 -4.03 -2.78Q-4.03 -2.87 -4.03 -2.95Q-4.02 -3.03 -4.02 -3.08H-2.19Q-2.19 -3.05 -2.19 -2.97Q-2.20 -2.89 -2.20 -2.84Q-2.20 -2.38 -1.93 -2.05Q-1.67 -1.72 -1.16 -1.54Q-0.66 -1.37 0.02 -1.37Q0.48 -1.37 0.83 -1.42Q1.19 -1.48 1.45 -1.58Q1.71 -1.69 1.88 -1.84Q2.05 -1.98 2.12 -2.17Q2.20 -2.35 2.20 -2.56Q2.20 -2.96 1.95 -3.23Q1.70 -3.5 1.27 -3.68Q0.84 -3.86 0.30 -4.01Q-0.23 -4.15 -0.79 -4.31Q-1.36 -4.46 -1.90 -4.68Q-2.44 -4.9 -2.87 -5.20Q-3.29 -5.51 -3.54 -5.98Q-3.80 -6.45 -3.80 -7.11Q-3.80 -7.78 -3.51 -8.28Q-3.22 -8.79 -2.70 -9.12Q-2.17 -9.45 -1.47 -9.61Q-0.77 -9.77 0.04 -9.77Q0.81 -9.77 1.49 -9.61Q2.17 -9.45 2.69 -9.10Q3.21 -8.76 3.50 -8.23Q3.80 -7.71 3.80 -6.98V-6.81H1.99V-6.95Q1.99 -7.36 1.74 -7.64Q1.50 -7.92 1.06 -8.07Q0.62 -8.23 0.03 -8.23Q-0.59 -8.23 -1.04 -8.11Q-1.49 -7.99 -1.72 -7.76Q-1.96 -7.53 -1.96 -7.19Q-1.96 -6.84 -1.71 -6.60Q-1.46 -6.37 -1.03 -6.20Q-0.60 -6.03 -0.07 -5.89Q0.46 -5.75 1.03 -5.59Q1.60 -5.43 2.14 -5.22Q2.68 -5.01 3.10 -4.69Q3.53 -4.38 3.78 -3.92Q4.03 -3.45 4.03 -2.81Q4.03 -1.73 3.51 -1.07Q2.98 -0.42 2.07 -0.12Q1.15 0.16 -0.02 0.16Z"/><path transform="translate(23.74 110.63) rotate(262.07)" d="M-0.88 -4.10V-5.89H0.88V-4.10Z"/></g><g fill="none" transform="translate(58 58) scale(1.31)"><circle cx="32" cy="32" r="29" stroke="#1F2A44" stroke-width="3"/><circle cx="32" cy="32" r="18" stroke="#E0A526" stroke-width="3"/><circle cx="32" cy="32" r="5" fill="#C8452C"/></g></svg>
+
+  </div>
+</div></div>
+
+<section id="ultimo"><div class="wrap">
+  <div class="player">
+    <div class="screen" id="screen"><p class="empty" style="color:#B4BACA">El primer episodio llega pronto.</p></div>
+    <div class="ep" id="epInfo"><span class="nar num">Sobremesa</span><h3>Hechos primero, opinión después</h3><p>Un podcast de actualidad: lo que ha pasado esta semana, explicado con datos y con calma.</p></div>
+  </div>
+  <div class="facts" id="facts" hidden></div>
+</div></section>
+
+<section id="episodios" style="padding-top:0"><div class="wrap">
+  <h2>Episodios</h2>
+  <ol class="list" id="list"></ol>
+  <p class="empty" id="listEmpty">Todavía no hay episodios publicados.</p>
+</div></section>
+
+<section class="sep"><div class="wrap two">
+  <div id="suscribete">
+    <h2>Te avisamos cada viernes</h2>
+    <p class="lead">Un correo cuando sale un episodio nuevo. Nada más.</p>
+    <form class="f" id="subForm">
+      <div class="row"><input id="subEmail" type="email" autocomplete="email" placeholder="tu@correo.es" aria-label="Tu correo" required><button class="btn p" type="submit">Suscribirme</button></div>
+      <p class="msg" id="subMsg" role="status"></p>
+      <p class="small">Solo usaremos tu correo para avisarte de episodios nuevos. Puedes darte de baja cuando quieras respondiendo a cualquier aviso.</p>
+    </form>
+  </div>
+  <div id="buzon">
+    <h2>¿De qué hablamos?</h2>
+    <p class="lead">Propón un tema o hazme una pregunta para un próximo episodio.</p>
+    <form class="f" id="buzForm">
+      <label>Tema<select id="buzCat"></select></label>
+      <label>Tu propuesta o pregunta<textarea id="buzText" maxlength="600" required></textarea></label>
+      <div><button class="btn p" type="submit">Enviar propuesta</button></div>
+      <p class="msg" id="buzMsg" role="status"></p>
+    </form>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© Sobremesa · Podcast de actualidad</span><a href="#admin">Acceso</a></div></footer>
+</div>
+
+<div id="adm" hidden>
+<header class="adm"><div class="wrap">
+  <a class="mark" href="#"><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="32" cy="32" r="18" fill="none" stroke="#E0A526" stroke-width="4"/><circle cx="32" cy="32" r="6" fill="#C8452C"/></svg><span>sobremesa<i>.</i></span></a>
+  <nav><a href="#">Ver la web</a><a href="#admin" id="logout" hidden>Salir</a></nav>
+</div></header>
+
+<div class="gate" id="gate"><form id="gateForm">
+  <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="32" r="18" fill="none" stroke="#E0A526" stroke-width="3"/><circle cx="32" cy="32" r="5" fill="#C8452C"/></svg>
+  <h2 style="margin:0;font-size:28px">Acceso de administración</h2>
+  <label style="text-align:left">Contraseña<input id="pw" type="password" autocomplete="current-password" required></label>
+  <p class="msg e" id="pwErr" role="alert"></p>
+  <button class="btn p" type="submit" id="pwBtn">Entrar</button>
+</form></div>
+
+<main class="wrap" id="panel" hidden style="padding-bottom:80px">
+  <div class="tabs" role="tablist">
+    <button role="tab" data-t="vPub" aria-selected="true">Episodios</button>
+    <button role="tab" data-t="vAna" aria-selected="false">Analíticas</button>
+    <button role="tab" data-t="vSub" aria-selected="false">Suscriptores</button>
+    <button role="tab" data-t="vBuz" aria-selected="false">Buzón</button>
+    <button role="tab" data-t="vCfg" aria-selected="false">Ajustes</button>
+  </div>
+  <p class="note" id="weakNote" hidden>Sigues usando la contraseña inicial de tres cifras. Cámbiala en Ajustes por una de al menos 8 caracteres.</p>
+  <p class="note" id="permNote" hidden></p>
+
+  <div id="vPub" class="view">
+    <div class="pub">
+      <form class="f" id="epForm">
+        <h3 class="h" id="formTitle">Nuevo episodio</h3>
+        <div class="grid2">
+          <label>Número<input id="fNum" type="number" min="0" required></label>
+          <label>Fecha de publicación<input id="fDate" type="date" required></label>
+        </div>
+        <label>Título<input id="fTitle" required maxlength="140"></label>
+        <label>Descripción<textarea id="fDesc" maxlength="1200"></textarea></label>
+        <label>Duración (minutos)<input id="fDur" type="number" min="1" max="300"></label>
+        <fieldset style="border:0;padding:0;margin:0;display:grid;gap:10px"><legend style="font-weight:500;font-size:15px;margin-bottom:6px">Vídeo</legend>
+          <div class="seg"><label><input type="radio" name="src" value="link" checked> Enlace (YouTube, Spotify…)</label><label><input type="radio" name="src" value="file"> Subir archivo</label></div>
+          <label id="wLink">Dirección del vídeo<input id="fUrl" type="url" placeholder="https://www.youtube.com/watch?v=…"></label>
+          <label id="wFile" hidden>Archivo de vídeo (MP4 o WebM, hasta 32 MB)<input id="fFile" type="file" accept="video/mp4,video/webm"></label>
+        </fieldset>
+        <fieldset style="border:0;padding:0;margin:0;display:grid;gap:8px"><legend style="font-weight:500;font-size:15px;margin-bottom:6px">Cifras clave (hasta 3, para la web y las fichas de redes)</legend>
+          <div class="grid3"><input id="k0v" placeholder="62 %" aria-label="Cifra 1"><input id="k0l" placeholder="de los jóvenes ve la vivienda como su mayor problema" aria-label="Texto 1"><input id="k0s" placeholder="Fuente: CIS, oct. 2026" aria-label="Fuente 1"></div>
+          <div class="grid3"><input id="k1v" aria-label="Cifra 2"><input id="k1l" aria-label="Texto 2"><input id="k1s" aria-label="Fuente 2"></div>
+          <div class="grid3"><input id="k2v" aria-label="Cifra 3"><input id="k2l" aria-label="Texto 3"><input id="k2s" aria-label="Fuente 3"></div>
+        </fieldset>
+        <p class="msg e" id="fErr" role="alert"></p>
+        <div class="row"><button class="btn p" type="submit" id="fSave">Publicar episodio</button><button class="btn" type="button" id="fCancel" hidden>Cancelar edición</button></div>
+      </form>
+      <div>
+        <h3 class="h">Publicados</h3>
+        <ul class="rows" id="admList"></ul>
+        <p class="empty" id="admEmpty">Aún no has publicado ningún episodio.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="vAna" class="view" hidden>
+    <div class="kpis" id="kpis"></div>
+    <h3 class="h" style="margin-top:40px">Visitas, últimos 30 días</h3>
+    <div class="chart" id="chart" role="img" aria-label="Visitas diarias de los últimos 30 días"></div>
+    <div class="axis" id="axis"></div>
+    <h3 class="h" style="margin-top:40px">Reproducciones por episodio</h3>
+    <div class="bars" id="bars"></div>
+    <p class="meta" style="margin-top:32px">Una visita por cada apertura de la web y una reproducción por episodio y visita. Solo cuentan quienes entran con sesión de Claude y pueden interactuar con la página, tú incluida: la plataforma no deja que los visitantes anónimos guarden datos.</p>
+  </div>
+
+  <div id="vSub" class="view" hidden>
+    <h3 class="h"><span id="subCount">0</span> suscriptores</h3>
+    <div class="row"><button class="btn p" id="copyEmails">Copiar correos (para CCO)</button><button class="btn" id="copyNotice">Copiar aviso del último episodio</button></div>
+    <p class="msg" id="subAdmMsg" role="status"></p>
+    <p class="small">La web no envía correos. Pega los correos en copia oculta en tu gestor de correo, o impórtalos en Substack, Mailchimp o Buttondown, junto con el aviso.</p>
+    <ul class="rows" id="subList" style="margin-top:16px"></ul>
+  </div>
+
+  <div id="vBuz" class="view" hidden>
+    <div class="seg" style="margin-top:12px"><label><input type="checkbox" id="showUsed"> Mostrar también los ya tratados</label></div>
+    <div id="buzGroups"></div>
+  </div>
+
+  <div id="vCfg" class="view" hidden>
+    <div class="two" style="margin-top:12px">
+      <form class="f" id="pwForm">
+        <h3 class="h">Cambiar contraseña</h3>
+        <label>Nueva contraseña (mínimo 8 caracteres)<input id="np1" type="password" autocomplete="new-password" minlength="8" required></label>
+        <label>Repítela<input id="np2" type="password" autocomplete="new-password" minlength="8" required></label>
+        <p class="msg" id="pwMsg" role="status"></p>
+        <div><button class="btn p" type="submit">Guardar contraseña</button></div>
+      </form>
+      <form class="f" id="cfgForm">
+        <h3 class="h">Alternativas para visitantes sin sesión</h3>
+        <p class="small">Quien visite la web sin sesión de Claude no puede guardar datos aquí. Indica dónde mandarlos en ese caso.</p>
+        <label>Enlace de suscripción externo (Substack, Mailchimp…)<input id="cSub" type="url" placeholder="https://…"></label>
+        <label>Enlace de formulario para proponer temas (Tally, Google Forms…)<input id="cBuz" type="url" placeholder="https://…"></label>
+        <label>Correo de contacto<input id="cMail" type="email"></label>
+        <p class="msg" id="cfgMsg" role="status"></p>
+        <div><button class="btn p" type="submit">Guardar ajustes</button></div>
+      </form>
+    </div>
+  </div>
+</main>
+</div>
+
+<div class="modal" id="modal" hidden><div role="dialog" aria-modal="true" aria-labelledby="mT"><p id="mT" style="margin:0;font-weight:700"></p><p class="meta" id="mB" style="margin:0"></p><div class="row" style="justify-content:flex-end"><button class="btn" id="mNo">Cancelar</button><button class="btn d" id="mYes">Borrar</button></div></div></div>
+<div class="modal" id="cardsM" hidden><div role="dialog" aria-modal="true" aria-labelledby="cT"><div class="row" style="justify-content:space-between;align-items:center"><h3 class="h" id="cT" style="margin:0">Fichas para redes</h3><div class="row"><div class="seg" id="fmt"><label><input type="radio" name="fmt" value="sq" checked> Cuadrada 1080</label><label><input type="radio" name="fmt" value="wd"> Horizontal 1200×675</label></div><button class="btn" id="cClose">Cerrar</button></div></div><div class="cards" id="cards"></div><p class="small" id="cardsMsg"></p></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dayKey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parseDay=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const fmtDate=s=>{try{return parseDay(s).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})}catch(e){return s}};
+const nº=n=>'Nº '+String(n??'').padStart(3,'0');
+const CATS=['Política nacional','Economía y trabajo','Vivienda','Sociedad','Europa e internacional','Medios y desinformación','Pregunta para el programa','Otro'];
+const DEFAULT_PW='152',MAXTRY=5,LOCKMIN=15;
+let db=null,assets=null,dl=null,me=null,owner=false,eps=[],stats=[],subs=[],buz=[],site={},adminCfg=null,current=null,editing=null,confirmFn=null,cardEp=null;
+const unsub={};const played=new Set();
+let myStats=null,statsQ=Promise.resolve();
+$('buzCat').innerHTML=CATS.map(c=>'<option>'+esc(c)+'</option>').join('');
+
+/* routing */
+function route(){const a=location.hash==='#admin';$('pub').hidden=a;$('adm').hidden=!a;if(a){showGate();window.scrollTo(0,0)}}
+window.addEventListener('hashchange',route);
+
+/* public */
+function videoHTML(e){
+  if(e.kind==='file'&&e.asset)return '<video controls preload="metadata" src="/_blob/'+encodeURIComponent(e.asset)+'"></video>';
+  if(e.url&&/^https:\/\//i.test(e.url)){
+    let host='el enlace';try{host=new URL(e.url).hostname.replace(/^www\./,'')}catch(x){}
+    return '<div class="ext"><svg width="84" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="#F3EFE6" stroke-width="3"/><circle cx="32" cy="32" r="18" fill="none" stroke="#E0A526" stroke-width="3"/><circle cx="32" cy="32" r="5" fill="#C8452C"/></svg><a class="cta" data-play href="'+esc(e.url)+'" target="_blank" rel="noopener">Ver en '+esc(host)+'</a></div>';
+  }
+  return '<p class="empty" style="color:#B4BACA">Vídeo no disponible.</p>';
+}
+const visible=()=>{const t=dayKey(new Date());return eps.filter(e=>!e.date||e.date<=t)};
+function show(e){
+  current=e;
+  if(!e)return;
+  $('screen').innerHTML=videoHTML(e);
+  $('epInfo').innerHTML='<span class="nar num">'+esc(nº(e.num))+'</span><h3>'+esc(e.title)+'</h3>'+(e.desc?'<p>'+esc(e.desc)+'</p>':'')+'<div class="meta">'+esc(fmtDate(e.date))+(e.dur?' · '+esc(e.dur)+' min':'')+'</div>';
+  const f=(e.facts||[]).filter(k=>k&&k.v);
+  $('facts').hidden=!f.length;
+  $('facts').innerHTML=f.map(k=>'<div><b>'+esc(k.v)+'</b><p>'+esc(k.l)+'</p>'+(k.s?'<small>'+esc(k.s)+'</small>':'')+'</div>').join('');
+  const v=$('screen').querySelector('video');if(v)v.addEventListener('play',()=>countPlay(e.id),{once:true});
+  const l=$('screen').querySelector('[data-play]');if(l)l.addEventListener('click',()=>countPlay(e.id));
+  for(const b of $('list').querySelectorAll('button'))b.setAttribute('aria-current',b.dataset.id===e.id);
+}
+function renderPublic(){
+  const v=visible(),last=v[0];
+  if(last)$('latest').innerHTML='<span class="nar">Último episodio · '+esc(nº(last.num))+'</span><h2>'+esc(last.title)+'</h2><span class="meta">'+esc(fmtDate(last.date))+(last.dur?' · '+esc(last.dur)+' min':'')+'</span><br><a class="cta" href="#ultimo" id="heroPlay"><svg width="12" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z" fill="currentColor"/></svg>Ver ahora</a>';
+  const hp=$('heroPlay');if(hp)hp.addEventListener('click',()=>show(last));
+  $('list').innerHTML=v.map(e=>'<li><button data-id="'+esc(e.id)+'"><span class="nar num">'+esc(nº(e.num))+'</span><span><span class="t">'+esc(e.title)+'</span><br><span class="meta">'+esc(fmtDate(e.date))+'</span></span><span class="meta">'+(e.dur?esc(e.dur)+' min':'')+'</span></button></li>').join('');
+  $('listEmpty').hidden=v.length>0;
+  const keep=current&&v.find(e=>e.id===current.id);
+  if(!keep||JSON.stringify(keep)!==JSON.stringify(current))show(keep||last||null);
+  else for(const b of $('list').querySelectorAll('button'))b.setAttribute('aria-current',b.dataset.id===current.id);
+}
+$('list').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const e=eps.find(x=>x.id===b.dataset.id);if(e){show(e);$('ultimo').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
+
+function fallback(kind){
+  const link=kind==='sub'?site.subLink:site.buzLink;
+  if(link&&/^https:\/\//i.test(link))return 'No hemos podido guardarlo aquí. <a href="'+esc(link)+'" target="_blank" rel="noopener">'+(kind==='sub'?'Suscríbete en este enlace':'Envíalo desde este formulario')+'</a>.';
+  if(site.email)return 'No hemos podido guardarlo aquí. Escríbenos a '+esc(site.email)+'.';
+  return 'No hemos podido guardarlo aquí. Vuelve a intentarlo en unos minutos.';
+}
+$('subForm').addEventListener('submit',async ev=>{ev.preventDefault();const m=$('subMsg');m.className='msg';
+  const email=$('subEmail').value.trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){m.className='msg e';m.textContent='Revisa el correo.';return}
+  if(!db||!me){m.textContent='Enviando…';
+    try{const r=await fetch('/.netlify/functions/enlace',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo:'suscripcion',email,website:''})});if(!r.ok)throw 0;
+      m.textContent='Revisa tu correo para confirmar la suscripción.';$('subEmail').value=''}
+    catch(e){m.className='msg e';m.innerHTML=fallback('sub')}
+    return}
+  m.textContent='Guardando…';
+  try{await db.doc('subs/'+me).set({email,date:new Date().toISOString()});m.textContent='Hecho. Te avisaremos cada viernes.';$('subEmail').value=''}
+  catch(e){m.className='msg e';m.innerHTML=fallback('sub')}
+});
+$('buzForm').addEventListener('submit',async ev=>{ev.preventDefault();const m=$('buzMsg');m.className='msg';
+  const text=$('buzText').value.trim();if(!text)return;
+  if(!db||!me){m.textContent='Enviando…';
+    try{const r=await fetch('/.netlify/functions/enlace',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo:'formulario',formulario:'tema',datos:{categoria:$('buzCat').value,mensaje:text},website:''})});if(!r.ok)throw 0;
+      m.textContent='Gracias. Lo leeré antes de preparar los próximos episodios.';$('buzText').value=''}
+    catch(e){m.className='msg e';m.innerHTML=fallback('buz')}
+    return}
+  m.textContent='Enviando…';
+  try{const ref=db.doc('buzon/'+me);const s=await ref.get();const d=s.exists?structuredClone(s.data()):{items:[]};
+    d.items=(d.items||[]).slice(-49);d.items.push({id:Date.now().toString(36),cat:$('buzCat').value,text,date:new Date().toISOString(),used:false});
+    await ref.set(d);m.textContent='Gracias. Lo leeré antes de preparar los próximos episodios.';$('buzText').value=''}
+  catch(e){m.className='msg e';m.innerHTML=fallback('buz')}
+});
+
+/* analytics: one doc per visitor */
+function bump(fn){statsQ=statsQ.then(async()=>{
+  if(!db||!me)return;const ref=db.doc('stats/'+me);
+  if(!myStats){try{const s=await ref.get();myStats=s.exists?structuredClone(s.data()):{visits:0,days:{},plays:{}}}catch(e){return}}
+  const s=myStats;s.days=s.days||{};s.plays=s.plays||{};fn(s);s.last=new Date().toISOString();s.first=s.first||s.last;
+  const ds=Object.keys(s.days).sort();while(ds.length>400)delete s.days[ds.shift()];
+  try{await ref.set(s)}catch(e){}
+})}
+const countVisit=()=>bump(s=>{s.visits=(s.visits||0)+1;const k=dayKey(new Date());s.days[k]=(s.days[k]||0)+1});
+function countPlay(id){if(played.has(id))return;played.add(id);bump(s=>{s.plays[id]=(s.plays[id]||0)+1})}
+
+/* admin gate: owner account + password (PBKDF2), lock after 5 failures */
+const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return window['_'+k]}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){window['_'+k]=v}},del(k){try{sessionStorage.removeItem(k)}catch(e){}window['_'+k]=null}};
+const ls={get(){try{return JSON.parse(localStorage.getItem('sm-try')||'{}')}catch(e){return window._try||{}}},set(v){try{localStorage.setItem('sm-try',JSON.stringify(v))}catch(e){window._try=v}}};
+async function hashPw(pw,salt){
+  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+  const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:150000,hash:'SHA-256'},k,256);
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+const authed=()=>ss.get('sm-adm')==='1'&&owner;
+let lockTimer=null;
+function lockState(){
+  const t=ls.get(),left=(t.until||0)-Date.now();
+  const btn=$('pwBtn');
+  if(left>0){btn.disabled=true;$('pwErr').textContent='Demasiados intentos fallidos. Vuelve a intentarlo en '+Math.ceil(left/60000)+' min.';clearTimeout(lockTimer);lockTimer=setTimeout(lockState,15000);return true}
+  btn.disabled=false;return false;
+}
+function showGate(){
+  const ok=authed();$('gate').hidden=ok;$('panel').hidden=!ok;$('logout').hidden=!ok;
+  if(ok){renderAdmin();subAdmin()}else{lockState();setTimeout(()=>$('pw').focus(),50)}
+}
+$('gateForm').addEventListener('submit',async ev=>{ev.preventDefault();
+  if(lockState())return;
+  const pw=$('pw').value;$('pwErr').textContent='Comprobando…';
+  if(!owner){$('pwErr').textContent=db?'Este acceso es solo para la cuenta propietaria de la web.':'Espera unos segundos a que cargue la conexión y vuelve a probar.';return}
+  let ok=false;
+  try{if(db&&!adminCfg){const s=await db.doc('config/admin').get();adminCfg=s.exists?s.data():{}}}catch(e){}
+  if(adminCfg&&adminCfg.hash){try{ok=(await hashPw(pw,adminCfg.salt))===adminCfg.hash}catch(e){ok=false}}
+  else ok=pw===DEFAULT_PW;
+  const t=ls.get();
+  if(ok){ls.set({});ss.set('sm-adm','1');$('pw').value='';$('pwErr').textContent='';showGate()}
+  else{t.n=(t.n||0)+1;if(t.n>=MAXTRY){t.until=Date.now()+LOCKMIN*60000;t.n=0}ls.set(t);
+    if(!lockState())$('pwErr').textContent='Contraseña incorrecta. Te quedan '+(MAXTRY-t.n)+' intentos.';$('pw').select()}
+});
+$('logout').addEventListener('click',()=>{ss.del('sm-adm');showGate()});
+for(const b of document.querySelectorAll('[data-t]'))b.addEventListener('click',()=>{
+  for(const x of document.querySelectorAll('[data-t]'))x.setAttribute('aria-selected',x===b);
+  for(const v of document.querySelectorAll('.view'))v.hidden=v.id!==b.dataset.t;
+  if(b.dataset.t==='vAna')renderStats();
+});
+for(const r of document.querySelectorAll('input[name=src]'))r.addEventListener('change',()=>{const f=document.querySelector('input[name=src]:checked').value==='file';$('wFile').hidden=!f;$('wLink').hidden=f});
+
+function perm(){
+  const n=$('permNote');
+  if(!db){n.hidden=false;n.textContent='No se puede conectar con el almacenamiento ahora mismo. Los cambios no se guardarán hasta que vuelva la conexión.';return false}
+  n.hidden=true;return true;
+}
+function resetForm(){
+  editing=null;$('epForm').reset();$('formTitle').textContent='Nuevo episodio';$('fSave').textContent='Publicar episodio';$('fCancel').hidden=true;$('fErr').textContent='';
+  $('fNum').value=eps.reduce((m,e)=>Math.max(m,+e.num||0),0)+1;$('fDate').value=dayKey(new Date());$('wFile').hidden=true;$('wLink').hidden=false;
+}
+function confirmBox(t,b,fn){$('mT').textContent=t;$('mB').textContent=b;confirmFn=fn;$('modal').hidden=false;$('mNo').focus()}
+$('mNo').addEventListener('click',()=>{$('modal').hidden=true;confirmFn=null});
+$('mYes').addEventListener('click',async()=>{$('modal').hidden=true;const f=confirmFn;confirmFn=null;if(f)try{await f()}catch(e){$('fErr').textContent='No se pudo borrar.'}});
+
+function renderAdmin(){
+  const can=perm();$('fSave').disabled=!can;
+  $('weakNote').hidden=!!(adminCfg&&adminCfg.hash);
+  const today=dayKey(new Date());
+  $('admList').innerHTML=eps.map(e=>'<li><span><span class="nar num">'+esc(nº(e.num))+'</span> <b>'+esc(e.title)+'</b><br><span class="meta">'+esc(fmtDate(e.date))+' · '+(e.kind==='file'?'archivo':'enlace')+(e.date>today?' · programado':'')+'</span></span><span class="acts"><button class="btn s" data-cards="'+esc(e.id)+'">Fichas</button><button class="btn s" data-ed="'+esc(e.id)+'"'+(can?'':' disabled')+'>Editar</button><button class="btn s d" data-del="'+esc(e.id)+'"'+(can?'':' disabled')+'>Borrar</button></span></li>').join('');
+  $('admEmpty').hidden=eps.length>0;
+  if(!editing&&!$('fTitle').value)resetForm();
+  renderSubs();renderBuz();
+  $('cSub').value=site.subLink||'';$('cBuz').value=site.buzLink||'';$('cMail').value=site.email||'';
+}
+$('admList').addEventListener('click',ev=>{
+  const ed=ev.target.closest('[data-ed]'),de=ev.target.closest('[data-del]'),ca=ev.target.closest('[data-cards]');
+  if(ed){const e=eps.find(x=>x.id===ed.dataset.ed);if(!e)return;editing=e;
+    $('fNum').value=e.num;$('fDate').value=e.date||'';$('fTitle').value=e.title||'';$('fDesc').value=e.desc||'';$('fDur').value=e.dur||'';$('fUrl').value=e.url||'';
+    for(let i=0;i<3;i++){const k=(e.facts||[])[i]||{};$('k'+i+'v').value=k.v||'';$('k'+i+'l').value=k.l||'';$('k'+i+'s').value=k.s||''}
+    const k=e.kind==='file'?'file':'link';document.querySelector('input[name=src][value='+k+']').checked=true;$('wFile').hidden=k!=='file';$('wLink').hidden=k==='file';
+    $('formTitle').textContent='Editar '+nº(e.num);$('fSave').textContent='Guardar cambios';$('fCancel').hidden=false;$('fTitle').focus()}
+  if(de){const id=de.dataset.del;confirmBox('¿Borrar este episodio?','Desaparecerá de la web. Esta acción no se puede deshacer.',()=>db.doc('episodes/'+id).delete())}
+  if(ca){cardEp=eps.find(x=>x.id===ca.dataset.cards);openCards()}
+});
+$('fCancel').addEventListener('click',resetForm);
+$('epForm').addEventListener('submit',async ev=>{ev.preventDefault();
+  if(!perm())return;
+  const kind=document.querySelector('input[name=src]:checked').value;
+  const facts=[0,1,2].map(i=>({v:$('k'+i+'v').value.trim(),l:$('k'+i+'l').value.trim(),s:$('k'+i+'s').value.trim()})).filter(k=>k.v);
+  const d={num:+$('fNum').value,date:$('fDate').value,title:$('fTitle').value.trim(),desc:$('fDesc').value.trim(),dur:$('fDur').value?+$('fDur').value:null,kind,url:null,asset:null,facts,updated:new Date().toISOString()};
+  if(!d.title){$('fErr').textContent='Falta el título.';return}
+  $('fSave').disabled=true;$('fErr').textContent='';
+  try{
+    if(kind==='link'){const u=$('fUrl').value.trim();if(!/^https:\/\//i.test(u))throw{message:'Pega una dirección que empiece por https://'};d.url=u}
+    else{const f=$('fFile').files[0];
+      if(!f){if(editing&&editing.asset)d.asset=editing.asset;else throw{message:'Elige un archivo de vídeo.'}}
+      else{if(f.size>32*1024*1024)throw{message:'El archivo supera 32 MB. Súbelo a YouTube y pega el enlace.'};
+        if(!assets)throw{message:'La subida de archivos no está disponible ahora. Usa un enlace.'};
+        $('fSave').textContent='Subiendo vídeo…';d.asset=(await assets.upload(f)).id}}
+    const id=editing?editing.id:'ep-'+Date.now().toString(36);
+    d.created=editing?.created||d.updated;
+    await db.doc('episodes/'+id).set(d);resetForm();
+  }catch(e){$('fErr').textContent=e.message||'No se pudo guardar.'}
+  finally{$('fSave').disabled=!perm();$('fSave').textContent=editing?'Guardar cambios':'Publicar episodio'}
+});
+
+/* admin subscriptions */
+function subAdmin(){
+  if(!db||!owner)return;
+  const on=(k,q,fn)=>{if(!unsub[k])unsub[k]=q.onSnapshot(fn,()=>{unsub[k]=null})};
+  on('stats',db.collection('stats'),s=>{stats=s.docs.map(d=>d.data());if(!$('vAna').hidden)renderStats()});
+  on('subs',db.collection('subs'),s=>{subs=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.date).localeCompare(String(a.date)));renderSubs()});
+  on('buz',db.collection('buzon'),s=>{buz=s.docs.map(d=>({id:d.id,...d.data()}));renderBuz()});
+}
+function renderStats(){
+  let visits=0,plays=0;const days={},per={};
+  for(const s of stats){visits+=s.visits||0;for(const[k,v]of Object.entries(s.days||{}))days[k]=(days[k]||0)+v;for(const[k,v]of Object.entries(s.plays||{})){per[k]=(per[k]||0)+v;plays+=v}}
+  const now=new Date(),series=[];
+  for(let i=29;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);series.push([d,days[dayKey(d)]||0])}
+  const last7=series.slice(23).reduce((a,x)=>a+x[1],0),prev7=series.slice(16,23).reduce((a,x)=>a+x[1],0);
+  const ch=prev7?Math.round((last7-prev7)/prev7*100):null;
+  const kp=[[visits,'Visitas totales'],[stats.length,'Personas distintas'],[plays,'Reproducciones'],[last7,'Visitas en 7 días'+(ch===null?'':' ('+(ch>=0?'+':'')+ch+' %)')]];
+  $('kpis').innerHTML=kp.map(k=>'<div><b>'+esc(k[0].toLocaleString('es-ES'))+'</b><span>'+esc(k[1])+'</span></div>').join('');
+  const max=Math.max(1,...series.map(x=>x[1]));
+  $('chart').innerHTML=series.map((x,i)=>'<div class="'+(i===29?'today':'')+'" style="height:'+(x[1]/max*100)+'%" title="'+esc(x[0].toLocaleDateString('es-ES',{day:'numeric',month:'short'})+': '+x[1]+' visitas')+'"></div>').join('');
+  $('axis').innerHTML='<span>'+esc(series[0][0].toLocaleDateString('es-ES',{day:'numeric',month:'short'}))+'</span><span>máx. '+max+' al día</span><span>Hoy</span>';
+  const rows=eps.map(e=>[e,per[e.id]||0]).sort((a,b)=>b[1]-a[1]);const pm=Math.max(1,...rows.map(r=>r[1]));
+  $('bars').innerHTML=rows.length?rows.map(r=>'<div class="r"><div><small>'+esc(nº(r[0].num))+' · '+esc(r[0].title)+'</small><i style="width:'+(r[1]/pm*100)+'%"></i></div><b>'+r[1]+'</b></div>').join(''):'<p class="empty">Publica un episodio para ver sus reproducciones.</p>';
+}
+function renderSubs(){
+  $('subCount').textContent=subs.length;
+  $('subList').innerHTML=subs.length?subs.map(s=>'<li><span>'+esc(s.email)+'<br><span class="meta">'+esc(s.date?new Date(s.date).toLocaleDateString('es-ES'):'')+'</span></span><button class="btn s d" data-unsub="'+esc(s.id)+'">Quitar</button></li>').join(''):'<li><span class="empty">Aún no hay suscriptores.</span></li>';
+}
+$('subList').addEventListener('click',ev=>{const b=ev.target.closest('[data-unsub]');if(b){const id=b.dataset.unsub;confirmBox('¿Quitar este suscriptor?','Dejará de aparecer en la lista.',()=>db.doc('subs/'+id).delete())}});
+async function copy(t,msg){try{await navigator.clipboard.writeText(t);$('subAdmMsg').textContent=msg}catch(e){$('subAdmMsg').textContent='No se pudo copiar. Selecciona el texto a mano.'}}
+$('copyEmails').addEventListener('click',()=>copy(subs.map(s=>s.email).join(', '),subs.length+' correos copiados.'));
+$('copyNotice').addEventListener('click',()=>{const e=visible()[0]||eps[0];if(!e){$('subAdmMsg').textContent='Aún no hay episodios.';return}
+  const f=(e.facts||[]).filter(k=>k.v).map(k=>'· '+k.v+' '+k.l).join('\n');
+  copy('Asunto: Hoy hay sobremesa: '+e.title+'\n\nHola:\n\nYa está disponible el '+nº(e.num)+' de Sobremesa, «'+e.title+'».\n\n'+(e.desc?e.desc+'\n\n':'')+(f?'Algunas cifras del episodio:\n'+f+'\n\n':'')+(e.url?'Escúchalo aquí: '+e.url+'\n\n':'')+'Hasta el viernes que viene,\nSobremesa\n\nSi no quieres recibir más avisos, responde a este correo y te daré de baja.','Aviso copiado.')});
+
+function renderBuz(){
+  const showU=$('showUsed').checked,items=[];
+  for(const d of buz)for(const it of d.items||[])items.push({...it,doc:d.id});
+  const vis=items.filter(i=>showU||!i.used);
+  const groups=CATS.map(c=>[c,vis.filter(i=>i.cat===c).sort((a,b)=>String(b.date).localeCompare(String(a.date)))]).filter(g=>g[1].length).sort((a,b)=>b[1].length-a[1].length);
+  const max=Math.max(1,...groups.map(g=>g[1].length));
+  $('buzGroups').innerHTML=groups.length?groups.map(g=>'<div class="grp"><h4><span>'+esc(g[0])+'</span><span>'+g[1].length+'</span></h4><div class="bars" style="margin:0 0 8px"><div class="r"><div><i style="width:'+(g[1].length/max*100)+'%"></i></div><b></b></div></div><ul class="rows">'+g[1].map(i=>'<li class="'+(i.used?'used':'')+'"><span style="flex:1 1 260px">'+esc(i.text)+'<br><span class="meta">'+esc(i.date?new Date(i.date).toLocaleDateString('es-ES'):'')+'</span></span><span class="acts"><button class="btn s" data-use="'+esc(i.doc)+'|'+esc(i.id)+'">'+(i.used?'Reabrir':'Marcar tratado')+'</button><button class="btn s d" data-bdel="'+esc(i.doc)+'|'+esc(i.id)+'">Borrar</button></span></li>').join('')+'</ul></div>').join(''):'<p class="empty" style="margin-top:20px">El buzón está vacío por ahora.</p>';
+}
+$('showUsed').addEventListener('change',renderBuz);
+$('buzGroups').addEventListener('click',async ev=>{
+  const u=ev.target.closest('[data-use]'),d=ev.target.closest('[data-bdel]');const b=u||d;if(!b)return;
+  const[doc,id]=(u?u.dataset.use:d.dataset.bdel).split('|');const src=buz.find(x=>x.id===doc);if(!src)return;
+  const write=async items=>{const ref=db.doc('buzon/'+doc);const fresh=await ref.get();const base=fresh.exists?structuredClone(fresh.data()):{items:[]};base.items=items(base.items||[]);await ref.set(base)};
+  if(u)write(it=>it.map(i=>i.id===id?{...i,used:!i.used}:i)).catch(()=>{});
+  else confirmBox('¿Borrar esta propuesta?','No se puede deshacer.',()=>write(it=>it.filter(i=>i.id!==id)));
+});
+
+/* settings */
+$('pwForm').addEventListener('submit',async ev=>{ev.preventDefault();const m=$('pwMsg');m.className='msg';
+  const a=$('np1').value,b=$('np2').value;
+  if(a.length<8){m.className='msg e';m.textContent='Usa al menos 8 caracteres.';return}
+  if(a!==b){m.className='msg e';m.textContent='Las dos contraseñas no coinciden.';return}
+  try{const salt=crypto.getRandomValues(new Uint32Array(4)).join('-');const hash=await hashPw(a,salt);
+    await db.doc('config/admin').set({salt,hash,updated:new Date().toISOString()});adminCfg={salt,hash};
+    $('pwForm').reset();m.textContent='Contraseña cambiada. Úsala la próxima vez que entres.';$('weakNote').hidden=true}
+  catch(e){m.className='msg e';m.textContent='No se pudo guardar.'}
+});
+$('cfgForm').addEventListener('submit',async ev=>{ev.preventDefault();const m=$('cfgMsg');m.className='msg';
+  const d={subLink:$('cSub').value.trim(),buzLink:$('cBuz').value.trim(),email:$('cMail').value.trim()};
+  for(const k of['subLink','buzLink'])if(d[k]&&!/^https:\/\//i.test(d[k])){m.className='msg e';m.textContent='Los enlaces deben empezar por https://';return}
+  try{await db.doc('config/site').set(d);m.textContent='Guardado.'}catch(e){m.className='msg e';m.textContent='No se pudo guardar.'}
+});
+
+/* share cards */
+function wrapText(ctx,text,x,y,maxW,lh,maxLines){
+  const words=String(text).split(/\s+/);let line='',n=0;
+  for(const w of words){const t=line?line+' '+w:w;if(ctx.measureText(t).width>maxW&&line){ctx.fillText(line,x,y);y+=lh;line=w;if(++n>=maxLines-1)break}else line=t}
+  if(line)ctx.fillText(line,x,y);return y;
+}
+function symbol(ctx,cx,cy,s,ink){
+  ctx.lineWidth=3*s;ctx.strokeStyle=ink;ctx.beginPath();ctx.arc(cx,cy,29*s,0,7);ctx.stroke();
+  ctx.strokeStyle='#E0A526';ctx.beginPath();ctx.arc(cx,cy,18*s,0,7);ctx.stroke();
+  ctx.fillStyle='#C8452C';ctx.beginPath();ctx.arc(cx,cy,5*s,0,7);ctx.fill();
+}
+function drawCard(e,k,i,total,wide){
+  const W=wide?1200:1080,H=wide?675:1080,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const P='#F3EFE6',M=wide?64:84;
+  x.fillStyle='#1F2A44';x.fillRect(0,0,W,H);
+  x.save();x.globalAlpha=.5;x.strokeStyle='#E0A526';x.lineWidth=7;x.setLineDash([140*3,4*3,60*3,9*3,210*3,3*3,70*3,12*3]);x.beginPath();x.arc(W-(wide?120:150),wide?110:150,wide?240:300,0,7);x.stroke();x.restore();
+  x.fillStyle='#E0A526';x.font='700 '+(wide?24:28)+'px "Archivo Narrow"';x.textBaseline='alphabetic';
+  x.fillText((nº(e.num)+' · '+(e.title||'')).toUpperCase().slice(0,wide?60:48),M,M+20);
+  x.fillStyle=P;x.font='800 '+(wide?170:220)+'px Archivo';
+  let size=wide?170:220;while(x.measureText(k.v).width>W-2*M&&size>60){size-=10;x.font='800 '+size+'px Archivo'}
+  const vy=wide?H*0.52:H*0.5;x.fillText(k.v,M-6,vy);
+  x.font='400 '+(wide?40:50)+'px Newsreader';x.fillStyle=P;
+  const ly=wrapText(x,k.l||'',M,vy+(wide?62:84),W-2*M-(wide?260:0),wide?48:62,3);
+  if(k.s){x.font='500 '+(wide?22:26)+'px Archivo';x.fillStyle='#B4BACA';x.fillText(k.s,M,ly+(wide?44:60))}
+  symbol(x,M+26,H-M-14,.9,P);
+  x.fillStyle=P;x.font='800 36px Archivo';x.fillText('sobremesa',M+66,H-M);const sw=x.measureText('sobremesa').width;x.fillStyle='#C8452C';x.fillText('.',M+66+sw,H-M);
+  x.fillStyle='#B4BACA';x.font='700 24px "Archivo Narrow"';x.textAlign='right';x.fillText('CADA VIERNES · 14:00'+(total>1?'   '+(i+1)+'/'+total:''),W-M,H-M);
+  return c;
+}
+async function openCards(){
+  const e=cardEp;if(!e)return;const f=(e.facts||[]).filter(k=>k.v);$('cardsM').hidden=false;$('cClose').focus();
+  $('cT').textContent='Fichas · '+nº(e.num);$('cardsMsg').textContent='';
+  if(!f.length){$('cards').innerHTML='<p class="empty">Este episodio no tiene cifras clave. Añádelas con Editar.</p>';return}
+  try{await Promise.all(['800 100px Archivo','700 24px "Archivo Narrow"','400 40px Newsreader','500 20px Archivo'].map(s=>document.fonts.load(s)))}catch(x){}
+  const wide=document.querySelector('input[name=fmt]:checked').value==='wd';
+  const urls=f.map((k,i)=>drawCard(e,k,i,f.length,wide).toDataURL('image/png'));
+  $('cards').innerHTML=urls.map((u,i)=>'<figure><img src="'+u+'" alt="Ficha '+(i+1)+': '+esc(f[i].v)+' '+esc(f[i].l)+'"><button class="btn s" data-dl="'+i+'">Descargar PNG</button></figure>').join('');
+  $('cards').onclick=async ev=>{const b=ev.target.closest('[data-dl]');if(!b)return;const i=+b.dataset.dl;
+    if(!dl){$('cardsMsg').textContent='La descarga no está disponible en esta vista. Mantén pulsada o haz clic derecho sobre la imagen para guardarla.';return}
+    try{const blob=await (await fetch(urls[i])).blob();await dl.save({filename:'sobremesa-'+String(e.num).padStart(3,'0')+'-ficha-'+(i+1)+(wide?'-x':'-ig')+'.png',data:blob});$('cardsMsg').textContent='Ficha descargada.'}
+    catch(x){$('cardsMsg').textContent='No se pudo descargar. Haz clic derecho sobre la imagen para guardarla.'}};
+}
+for(const r of document.querySelectorAll('input[name=fmt]'))r.addEventListener('change',openCards);
+$('cClose').addEventListener('click',()=>{$('cardsM').hidden=true});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){$('cardsM').hidden=true;$('modal').hidden=true;confirmFn=null}});
+
+/* boot */
+route();renderPublic();
+(async()=>{
+  try{db=await claude.use('db')}catch(e){db=null}
+  try{const u=await claude.use('user');if(u){try{me=await u.id()}catch(e){}try{owner=!!(await u.isOwner())}catch(e){owner=false}}}catch(e){}
+  try{assets=await claude.use('assets')}catch(e){}
+  try{dl=await claude.use('downloads')}catch(e){}
+  if(db){
+    db.collection('episodes').onSnapshot(s=>{
+      eps=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.num||0)-(a.num||0)||String(b.date).localeCompare(String(a.date)));
+      renderPublic();if(authed())renderAdmin();
+    },()=>{});
+    db.doc('config/site').onSnapshot(s=>{site=s.exists?s.data():{};if(authed())renderAdmin()},()=>{});
+    if(owner)try{const s=await db.doc('config/admin').get();adminCfg=s.exists?s.data():{}}catch(e){}
+    countVisit();
+  } else { /* fuera de Claude: los episodios salen de episodios/lista.json (se edita desde el panel) */
+    try{const r=await fetch('/episodios/lista.json',{cache:'no-cache'});if(r.ok){const l=await r.json();
+      eps=(Array.isArray(l)?l:[]).filter(x=>x&&x.id).sort((a,b)=>(b.num||0)-(a.num||0)||String(b.date).localeCompare(String(a.date)));renderPublic()}}catch(e){}
+  }
+  if(!$('adm').hidden)showGate();
+})();
+}
+</script>
+</body>
+</html>

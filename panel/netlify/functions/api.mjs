@@ -2,12 +2,16 @@
 import { env, json, store, audit, str, mc, netlify, gh, holded } from './_util.mjs';
 import { session } from './_auth.mjs';
 import { SITES } from './_ecosistema.mjs';
+import { getStore } from '@netlify/blobs';
 import { store as incStore, clean, nextId, plazos, listAll } from './_incidencias.mjs';
 
 // Recursos de Holded que el panel puede leer (API v2). Escribir en Holded se hace en Holded.
 const HOLDED = ['invoices', 'estimates', 'credit-notes', 'contacts', 'purchases', 'payments', 'treasury/accounts', 'taxes'];
 const site = id => { const s = SITES[id]; if (!s) throw new Error('Web desconocida'); return s; };
 const ruta = (s, path) => (s.carpeta ? s.carpeta + '/' : '') + path;
+// Interruptor del tapón «Próximamente» de cada web: se guarda en los Netlify Blobs de ESA web
+// (almacén «ajustes», clave «tapon»: "abierta" o "cerrada") y su función tapon.js lo lee al momento.
+const ajustes = s => { if (!s.netlifyId) throw new Error('Web sin netlifyId'); const token = env('NETLIFY_API_TOKEN'); if (!token) throw new Error('Falta NETLIFY_API_TOKEN'); return getStore({ name: 'ajustes', siteID: s.netlifyId, token }); };
 const editable = (s, path) => typeof path === 'string' && !path.includes('..') && s.editable.some(re => re.test(path));
 
 export default async req => {
@@ -24,6 +28,10 @@ export default async req => {
       // Publicaciones de cada web en Netlify
       case 'deploys': { const s = site(b.site); if (!s.netlifyId) return json({ deploys: [] }); const d = await netlify(`/sites/${s.netlifyId}/deploys?per_page=10`); return json({ deploys: d.map(x => ({ id: x.id, estado: x.state, ts: Date.parse(x.created_at), msg: x.title || x.commit_ref || '', url: x.deploy_ssl_url })) }); }
       case 'publicar': { const s = site(b.site); if (!s.netlifyId) throw new Error('Web sin netlifyId'); await netlify(`/sites/${s.netlifyId}/builds`, { method: 'POST' }); await audit(`Publicación lanzada: ${s.nombre}`, req); return json({ ok: true }); }
+
+      // Tapón «Próximamente»: ver y cambiar si cada web está abierta al público
+      case 'tapon.estado': { const out = {}; for (const [id, s] of Object.entries(SITES)) { try { out[id] = { estado: (await ajustes(s).get('tapon')) || 'sin-definir' }; } catch (e) { out[id] = { error: e.message }; } } return json({ tapon: out }); }
+      case 'tapon.cambiar': { const s = site(b.site), abierta = b.abierta === true || b.abierta === 'true'; await ajustes(s).set('tapon', abierta ? 'abierta' : 'cerrada'); await audit(`${s.nombre}: ${abierta ? 'tapón quitado (web abierta al público)' : 'tapón puesto (Próximamente)'}`, req); return json({ ok: true, estado: abierta ? 'abierta' : 'cerrada' }); }
 
       // Contenido: leer y guardar archivos permitidos del repositorio (cada guardado es un commit; Netlify publica solo)
       case 'contenido.leer': { const s = site(b.site); if (!editable(s, b.path)) throw new Error('Archivo no editable'); const f = await gh(`/repos/${s.repo}/contents/${ruta(s, b.path)}?ref=${s.rama}`); return json({ path: b.path, sha: f.sha, contenido: Buffer.from(f.content, 'base64').toString('utf8') }); }

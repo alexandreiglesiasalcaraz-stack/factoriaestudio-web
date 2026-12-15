@@ -1,0 +1,10 @@
+# Contraste · sitio de Netlify propio (Base directory: contraste)
+# build.mjs copia solo los archivos públicos a dist/ y escribe dist/_headers con la política de seguridad.
+# Funciones: netlify/functions/enlace.mjs (formularios → panel, firmados).
+# Tapón «Próximamente»: netlify/edge-functions/tapon.js (se quita desde el panel o con SITIO_PUBLICO = si).
+[build]
+  command = "node build.mjs"
+  publish = "dist"
+  functions = "netlify/functions"
+  edge_functions = "netlify/edge-functions"
+

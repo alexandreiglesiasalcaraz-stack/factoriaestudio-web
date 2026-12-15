@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Método · Factoría Lab</title>
+<meta name="claude:search" content="Web base de una consultora para autónomos y pequeñas empresas, con páginas de inicio, servicios, método, sobre nosotros y contacto. Destaca un diagnóstico de seis áreas con precio cerrado y un test de pre-diagnóstico. Estética clara y sobria con retícula de módulos cuadrados y un acento azul, con modo claro y oscuro.">
+<meta name="description" content="Detectar, priorizar, implementar y medir: así trabajamos.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>
+  // Tema antes de pintar: preferencia guardada o la del sistema
+  (function () { var t = null; try { t = localStorage.getItem('fl-tema'); } catch (e) {}
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+    document.documentElement.dataset.tema = t; })();
+</script>
+<link rel="stylesheet" href="css/fonts.css?v=11">
+<link rel="stylesheet" href="css/styles.css?v=12">
+<link rel="stylesheet" href="css/extras.css?v=2">
+</head>
+<body data-feat="faqs recomendado etica presupuesto radiografia crisis portfolio observatorio">
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="index.html" class="brand" aria-label="Factoría Lab, inicio">
+      <img class="logo-claro" src="assets/logo-positivo.svg" alt="Factoría Lab" width="150" height="44">
+      <img class="logo-oscuro" src="assets/logo-negativo.svg" alt="" width="150" height="44">
+    </a>
+    <button type="button" class="burger" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    <nav aria-label="Principal" id="nav">
+      <a href="index.html">Inicio</a><a href="servicios.html">Servicios</a><a href="nosotros.html">Sobre nosotros</a><a href="metodo.html" aria-current="page">Método</a>
+      <a href="contacto.html" class="btn sm">Hablemos</a>
+    </nav>
+    <button type="button" class="theme" id="tema" aria-label="Cambiar a modo oscuro" title="Modo claro / oscuro">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="phead">
+  <div class="wrap">
+    <p class="tag"><span class="sq"></span>Método</p>
+    <h1>Detectar, priorizar, implementar y medir.</h1>
+    <p class="lead">Cada proyecto es una historia con el mismo arco: descubrir qué pasa de verdad, decidir qué importa, hacerlo y comprobar que ha funcionado.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="method">
+      <div><span class="n">Detectar</span><p>Recogemos información con formularios y conversación, sin suposiciones.</p></div>
+      <div><span class="n">Priorizar</span><p>Ordenamos por impacto, esfuerzo, coste, urgencia y confianza.</p></div>
+      <div><span class="n">Implementar</span><p>Ejecutamos o coordinamos a especialistas, con alcance y precio por escrito.</p></div>
+      <div><span class="n">Medir</span><p>Revisamos resultados y decidimos el siguiente ciclo contigo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap split">
+    <div>
+      <h2>Cómo es trabajar con nosotros</h2>
+      <p class="lead">Siete pasos claros, iguales para cualquier servicio.</p>
+    </div>
+    <ol class="steps"><li><b>Conversación</b><span>Una llamada de 15 minutos para entender el problema y ver si encajamos.</span></li><li><b>Propuesta</b><span>En 48 horas, una página con problema, alcance, entregables, exclusiones, precio y plazo.</span></li><li><b>Alta</b><span>Aceptación por escrito, pago y condiciones de tratamiento de datos antes de recibir información.</span></li><li><b>Briefing</b><span>Un formulario específico del servicio. El plazo corre cuando tenemos toda la información.</span></li><li><b>Producción</b><span>Trabajamos con aprobación tuya antes de publicar nada.</span></li><li><b>Entrega</b><span>Documentos, devolución en videollamada y hasta dos rondas de revisión.</span></li><li><b>Cierre</b><span>Valoramos resultados y te proponemos, si tiene sentido, la siguiente fase.</span></li></ol>
+  </div>
+  <div class="wrap"><p class="pf"><span class="sq" aria-hidden="true"></span><span><b>Esta web es nuestro portfolio.</b> Un proceso documentado paso a paso: lo mismo que hacemos con los procedimientos de tu organización.</span></p></div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="promises">
+      <div><b>Alcance por escrito</b><span>Sabes qué entra y qué no antes de empezar. Lo que quede fuera se presupuesta aparte y solo con tu aceptación.</span></div>
+      <div><b>Datos, no promesas</b><span>Separamos lo medido de lo estimado y no inventamos cifras ni testimonios.</span></div>
+      <div><b>Tecnología con criterio</b><span>La IA ayuda, pero siempre con revisión humana y cuidado con tus datos. Ninguna automatización envía nada sin aprobación.</span></div>
+    </div>
+  </div>
+</section>
+<section class="band cta">
+  <div class="wrap cta-in">
+    <h2>¿Hablamos de tu negocio?</h2>
+    <a href="contacto.html" class="btn">Hablemos</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a href="index.html" class="brand" aria-label="Factoría Lab, inicio">
+      <img class="logo-claro" src="assets/logo-positivo.svg" alt="Factoría Lab" width="140" height="41">
+      <img class="logo-oscuro" src="assets/logo-negativo.svg" alt="" width="140" height="41">
+    </a>
+    <p class="muted">Una marca de Factoría Estudio.</p>
+    <a href="cliente.html" class="foot-cli">Área de cliente</a>
+    <nav aria-label="Recursos" class="recursos"><a href="faqs.html">FAQs</a><a href="radiografia.html">Radiografía gratuita</a><a href="observatorio.html">Observatorio</a><a href="crisis.html">Sala de crisis</a><a href="etica-accesibilidad.html">IA ética y accesibilidad</a></nav>
+    <nav aria-label="Legal" class="legal"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a><a href="admin.html" rel="nofollow">Acceso interno</a><button type="button" class="linkbtn" data-cookies>Configurar cookies</button></nav>
+  </div>
+</footer>
+
+<script src="js/main.js?v=13"></script>
+<script src="js/extras.js?v=2"></script>
+
+</body>
+</html>

@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contraste</title>
+<meta name="claude:search" content="Web de CONTRASTE, una plataforma independiente de verificación de afirmaciones públicas y explicación de datos. Tiene páginas de inicio, VerifiK (fact checking), Puls0 (datos) y Metodología, cada publicación con su propia página, formularios para enviar un bulo e informar de errores, un registro público de correcciones, newsletter y un panel de redacción. Diseño en blanco y negro de alto contraste, con un logotipo de círculo partido, azul, magenta y colores de veredicto.">
+<meta name="description" content="CONTRASTE verifica afirmaciones públicas y explica los datos que hay detrás. VerifiK para bulos y declaraciones, Puls0 para estadísticas oficiales.">
+<meta property="og:site_name" content="CONTRASTE">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="CONTRASTE · Verificación y datos">
+<meta property="og:description" content="Qué se dijo, qué dicen las fuentes y cómo llegamos a la conclusión.">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json" id="ld">{"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"CONTRASTE","description":"Plataforma independiente de verificación de afirmaciones públicas y explicación de datos."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20150%20150%22%20width%3D%22150%22%20height%3D%22150%22%20role%3D%22img%22%20aria-label%3D%22CONTRASTE%22%3E%3Cg%20transform%3D%22translate%2810%2015.0%29%20scale%281%29%22%3E%3Cpath%20fill%3D%22%230c0c0d%22%20d%3D%22M60%2C0%20A60%2C60%200%200%200%2060%2C120%20Z%22/%3E%3Cpath%20fill%3D%22%230c0c0d%22%20d%3D%22M70%2C0%20A60%2C60%200%200%201%2070%2C120%20L70%2C100%20A40%2C40%200%200%200%2070%2C20%20Z%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c0c0d);--ink:light-dark(#0c0c0d,#f4f4f2);--mut:light-dark(#55585e,#a5a8ad);
+--inv:light-dark(#0c0c0d,#f4f4f2);--invink:light-dark(#ffffff,#0c0c0d);
+--line:light-dark(#dcdcdc,#2c2d30);--soft:light-dark(#f3f3f1,#17181a);
+--vk:light-dark(#2433e0,#7f8bff);--pu:light-dark(#d6127e,#ff5cb0);
+--v1:#1f9d55;--v2:#e3b400;--v3:#ef7a12;--v4:#d7262e;--v5:#8a8d93}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(39px,5.4vw,61px);line-height:1;letter-spacing:-.015em}
+h2{font-size:clamp(32px,4.2vw,49px);letter-spacing:-.01em}
+h3{font-size:clamp(22px,2.2vw,25px);line-height:1.2;font-weight:700}
+p{margin:0 0 1em;max-width:66ch}
+a{color:inherit}
+.band{padding-block:clamp(44px,6vw,96px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(18px,1.6vw,20px);line-height:1.5;color:var(--mut);max-width:60ch}
+.dark{background:var(--inv);color:var(--invink)}
+.dark .lead,.dark .mut{color:color-mix(in srgb,var(--invink) 72%,var(--inv))}
+.mut{color:var(--mut)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid currentColor}
+.btn.fill{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dark .btn.fill{background:var(--invink);color:var(--inv);border-color:var(--invink)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--vk);outline-offset:3px}
+
+/* nav */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;gap:24px;min-height:64px;padding-inline:max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;text-decoration:none;color:var(--ink);flex:none}.logo svg{height:34px;width:auto;display:block;margin-left:-8px}
+nav.scroll{display:flex;gap:8px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:500;font-size:16px}
+nav a:hover{background:var(--soft)}
+nav .vk{color:var(--vk)}nav .pu{color:var(--pu)}
+@media(max-width:820px){header .in{flex-wrap:wrap;gap:0}nav.scroll{margin-left:-12px;width:calc(100% + 12px);padding-bottom:8px}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(88vh,760px)}
+.hero .txt{padding:clamp(40px,6vw,88px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:24px}
+.hero .txt p{margin:0}
+.hero .pic{background:var(--inv);color:var(--invink);padding:clamp(32px,5vw,72px) max(5vw,16px);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero .pic::before{content:"";position:absolute;width:130%;aspect-ratio:1;right:-78%;top:50%;translate:0 -50%;background:var(--invink);opacity:.07;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20190%20180%22%20width%3D%22190%22%20height%3D%22180%22%20role%3D%22img%22%20aria-label%3D%22CONTRASTE%22%3E%3Cg%20transform%3D%22translate%2830.0%2030.0%29%20scale%281%29%22%3E%3Cpath%20fill%3D%22%230c0c0d%22%20d%3D%22M60%2C0%20A60%2C60%200%200%200%2060%2C120%20Z%22/%3E%3Cpath%20fill%3D%22%230c0c0d%22%20d%3D%22M70%2C0%20A60%2C60%200%200%201%2070%2C120%20L70%2C100%20A40%2C40%200%200%200%2070%2C20%20Z%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20190%20180%22%20width%3D%22190%22%20height%3D%22180%22%20role%3D%22img%22%20aria-label%3D%22CONTRASTE%22%3E%3Cg%20transform%3D%22translate%2830.0%2030.0%29%20scale%281%29%22%3E%3Cpath%20fill%3D%22%230c0c0d%22%20d%3D%22M60%2C0%20A60%2C60%200%200%200%2060%2C120%20Z%22/%3E%3Cpath%20fill%3D%22%230c0c0d%22%20d%3D%22M70%2C0%20A60%2C60%200%200%201%2070%2C120%20L70%2C100%20A40%2C40%200%200%200%2070%2C20%20Z%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+
+/* claim card */
+.card{position:relative;width:min(100%,470px);background:var(--bg);color:var(--ink);border-radius:8px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);overflow:hidden;transform:rotate(-1.5deg)}
+.card .top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+.tag{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:16px}
+.tag.vk{color:var(--vk)}.tag.pu{color:var(--pu)}
+.card .sec{padding:16px 20px;border-bottom:1px solid var(--line)}
+.card .lab{font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.card q{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:700;font-size:22px;line-height:1.25;display:block;quotes:"«" "»"}
+.src{display:grid;gap:8px;margin:8px 0 0;padding:0;list-style:none;font-size:14px}
+.src li{display:flex;gap:8px;align-items:baseline}
+.src li::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--ink);transform:translateY(-1px)}
+.verdict{display:flex;align-items:center;gap:16px;padding:16px 20px;background:var(--v4);color:#fff}
+.verdict b{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:28px;line-height:1}
+.verdict span{font-size:14px;line-height:1.35}
+.stamp{position:absolute;right:-14px;bottom:72px;transform:rotate(8deg);border:3px solid var(--v4);color:var(--v4);font:800 16px/1 Archivo,sans-serif;font-stretch:112%;padding:8px 12px;border-radius:4px;background:var(--bg)}
+.note{font-size:14px;margin-top:16px;text-align:center;position:relative}
+
+/* sections */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:36px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.line{border-radius:8px;padding:clamp(24px,3vw,40px);color:#fff;display:flex;flex-direction:column;gap:16px}
+.line.vkb{background:var(--vk)}.line.pub{background:var(--pu)}
+:root:not([data-theme=light]) .line{color:#fff}
+.line .big{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(40px,6vw,68px);line-height:1}
+.line p{margin:0;color:rgba(255,255,255,.9)}
+.line ul{margin:0;padding-left:1.1em}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .line.vkb{background:#2433e0}:root:not([data-theme=light]) .line.pub{background:#d6127e}}
+:root[data-theme=dark] .line.vkb{background:#2433e0}:root[data-theme=dark] .line.pub{background:#d6127e}
+
+.principle{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(26px,3.4vw,40px);line-height:1.15;max-width:24ch;margin:0}
+
+/* verdicts */
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:36px}
+.vd{border-radius:8px;overflow:hidden;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
+.vd .h{padding:16px 16px 16px;color:#0c0c0d;gap:8px;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:22px;line-height:1.1;min-height:84px;display:flex;align-items:flex-end}
+.vd .h.f{color:#fff}.vd .h svg,.verdict svg{width:24px;height:24px;flex:none}.vd .h{flex-wrap:wrap;align-content:flex-end}
+.vd p{padding:16px 16px 16px;margin:0;font-size:16px}
+@media(max-width:900px){.scale{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:480px){.scale{grid-template-columns:minmax(0,1fr)}.vd .h{min-height:0}}
+
+/* steps */
+.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:3px solid var(--ink)}
+.steps li{padding:24px 24px 24px 0;border-bottom:1px solid var(--line);counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 12px}
+.steps li::before{content:counter(s);grid-row:span 2;font:800 44px/1 Archivo,sans-serif;font-stretch:112%}
+.steps b{font-size:18px}
+.steps span{color:var(--mut);font-size:16px}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:40px}
+.cols3 h3{margin-bottom:8px}
+.cols3 ul{margin:0;padding-left:1.1em}
+.cols3 li{margin-bottom:8px}
+@media(max-width:860px){.cols3{grid-template-columns:minmax(0,1fr)}}
+
+/* questions */
+.qs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:32px}
+.q{border:2px solid var(--invink);border-radius:8px;padding:20px 16px}
+.q b{display:block;font:800 38px/1 Archivo,sans-serif;font-stretch:112%;margin-bottom:12px;color:#7f8bff}
+.q span{font-weight:600;font-size:17px;line-height:1.35;display:block}
+@media(max-width:900px){.qs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:480px){.qs{grid-template-columns:minmax(0,1fr)}}
+
+/* pieces */
+.pieces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:36px}
+.pc{background:var(--soft);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.pc:first-child{grid-column:1/-1;background:var(--inv);color:var(--invink)}
+.pc:first-child .mut{color:color-mix(in srgb,var(--invink) 72%,var(--inv))}
+.pc h3{font-size:clamp(20px,2.2vw,26px)}
+.pc p{margin:0}
+.pill{align-self:flex-start;font-size:14px;font-weight:600;border-radius:999px;padding:4px 12px;background:var(--bg);color:var(--ink)}
+.pc:first-child .pill{background:var(--invink);color:var(--inv)}
+.pill.vk{background:var(--vk);color:#fff}.pill.pu{background:var(--pu);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chips span{font-size:14px;border:1px solid var(--line);border-radius:8px;padding:3px 8px;background:var(--bg)}
+@media(max-width:700px){.pieces{grid-template-columns:minmax(0,1fr)}}
+
+/* bulos patterns */
+.pat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.pat div{border-top:3px solid var(--v4);padding-top:16px}
+.pat b{display:block;font-size:18px;margin-bottom:4px}
+@media(max-width:760px){.pat{grid-template-columns:minmax(0,1fr)}}
+
+/* schedule */
+.week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:36px}
+.day{background:var(--soft);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.day h3{font-size:18px;margin-bottom:4px}
+.ev{border-radius:4px;padding:8px 12px;background:var(--bg);font-size:14px;line-height:1.35;border-left:5px solid var(--ink)}
+.ev.vk{border-color:var(--vk)}.ev.pu{border-color:var(--pu)}
+.ev time{display:block;font-weight:700;font-variant-numeric:tabular-nums}
+.ev small{display:block;color:var(--mut);font-size:14px}
+@media(max-width:960px){.week{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:520px){.week{grid-template-columns:minmax(0,1fr)}}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:28px;border-radius:8px;overflow:hidden}
+.flow div{padding:16px 20px;background:var(--soft);border-right:1px solid var(--line)}
+.flow div:last-child{border:0}
+.flow time{font:800 28px/1 Archivo,sans-serif;font-stretch:112%;display:block;margin-bottom:8px}
+@media(max-width:640px){.flow{grid-template-columns:minmax(0,1fr)}.flow div{border-right:0;border-bottom:1px solid var(--line)}}
+
+/* channels */
+.ch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.ch div{border:2px solid var(--invink);border-radius:8px;padding:24px}
+.ch div:first-child{background:var(--invink);color:var(--inv)}
+.ch h3{font-size:25px;margin-bottom:8px}
+.ch p{margin:0;font-size:16px}
+@media(max-width:760px){.ch{grid-template-columns:minmax(0,1fr)}}
+
+/* table */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:28px;font-size:16px}
+th,td{text-align:left;padding:16px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--ink)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-size:14px}.stack td:empty{display:none}}
+
+/* newsletter */
+form{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;max-width:560px}
+input{flex:1 1 240px;min-height:52px;padding:0 16px;font:16px Inter,sans-serif;border-radius:999px;border:2px solid var(--invink);background:transparent;color:var(--invink)}
+input::placeholder{color:color-mix(in srgb,var(--invink) 60%,var(--inv))}
+button{min-height:52px;padding:0 24px;border-radius:999px;border:0;background:var(--invink);color:var(--inv);font:600 16px Inter,sans-serif;cursor:pointer}
+#msg{min-height:1.6em;margin-top:12px;font-size:16px}
+
+footer{padding:40px max(5vw,16px);border-top:1px solid var(--line);font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:flex-start}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
+</style>
+<style>
+nav.top{display:flex;gap:4px;margin-left:auto}
+nav.top a{flex:none}
+nav a[aria-current=page]{background:var(--soft);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+@media(max-width:620px){header .in{flex-wrap:wrap;padding-block:8px;gap:4px}nav.top{margin:0 -12px;width:calc(100% + 24px);justify-content:space-between}nav.top a{flex:1;text-align:center;padding:8px 2px;font-size:14px}}
+[data-v]{display:none}[data-v].on{display:block}
+.ph{padding-block:clamp(40px,6vw,88px)}
+.ph .lead{margin-top:16px}
+.ph .big{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(48px,9vw,112px);line-height:1;margin-bottom:16px}
+.phv{background:var(--vk);color:#fff}.php{background:var(--pu);color:#fff}
+.phv .lead,.php .lead{color:rgba(255,255,255,.9)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .phv{background:#2433e0}:root:not([data-theme=light]) .php{background:#d6127e}}
+:root[data-theme=dark] .phv{background:#2433e0}:root[data-theme=dark] .php{background:#d6127e}
+.go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.go a{display:flex;flex-direction:column;gap:8px;text-decoration:none;border-radius:8px;padding:24px;min-height:200px;color:#fff}
+.go a:nth-child(1){background:#2433e0}.go a:nth-child(2){background:#d6127e}.go a:nth-child(3){background:var(--inv);color:var(--invink)}
+.go b{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(32px,4vw,44px);line-height:1}
+.go span{opacity:.92}
+.go i{margin-top:auto;font-style:normal;font-weight:600}
+@media(max-width:820px){.go{grid-template-columns:minmax(0,1fr)}.go a{min-height:0}}
+.week.w2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px}
+.week.w3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.week.w2,.week.w3{grid-template-columns:minmax(0,1fr)}}
+.legal{max-width:760px}
+.legal h2{font-size:clamp(28px,4vw,40px);margin-bottom:20px}
+.legal h3{margin:28px 0 8px;font-size:20px}
+.blank{display:inline-block;min-width:12em;border-bottom:1.5px dashed var(--mut);color:var(--mut);font-size:16px}
+.cf{display:grid;gap:16px;max-width:560px;margin-top:24px}
+.cf label{font-weight:600;font-size:16px;display:grid;gap:8px}
+.cf input,.cf textarea{width:100%;min-height:50px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px Inter,sans-serif;padding:12px 16px}
+.cf textarea{min-height:140px;resize:vertical}
+.cf button{justify-self:start;background:var(--ink);color:var(--bg)}
+footer .small{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px}
+footer .small a{text-decoration:none;padding:8px 0;color:var(--mut)}
+footer .small a:hover{color:var(--ink);text-decoration:underline}
+@media(max-width:480px){.band{padding-inline:16px}.card{transform:none}.stamp{right:8px}.hero .pic{padding-inline:16px}}
+</style>
+<style>.pieces.flat .pc{grid-column:auto;background:var(--soft);color:var(--ink)}.pieces.flat .pc .mut{color:var(--mut)}.pieces.flat .pc .pill.pu{background:var(--pu);color:#fff}.pat span{display:block;font-size:16px}nav.top .sep{flex:none;width:1px;align-self:stretch;margin:8px 8px;background:var(--line)}
+@media(max-width:620px){nav.top .sep{margin:8px 2px}}
+.adm-l input{flex:none}
+.frm legend{float:left;width:100%}.frm fieldset>legend+*{clear:both}
+.txt h3{margin:24px 0 8px;font-size:clamp(20px,2vw,22px)}
+.adm-l .it .st{color:#0c0c0d}
+.pvbar{padding:16px max(3vw,16px) 0}
+@media(min-width:1301px){.pvbar{display:none}}
+@media(max-width:700px){.abar{gap:8px;padding:8px 12px}.abar .msg{flex-basis:100%;order:-1}.abar button{min-height:40px;padding:0 12px;font-size:14px}.abar .sp{display:none}.adm-top{gap:8px}.adm-top .sp{display:none}.adm-top button{min-height:40px;padding:0 16px;font-size:14px}.adm-top>span.mut{flex-basis:100%;order:3}}
+.pre h1{font-size:clamp(30px,2.8vw,42px)}
+@media(min-width:1001px){.adm-l{position:sticky;top:64px;max-height:calc(100vh - 64px);overflow:auto;align-self:start;min-height:calc(100vh - 64px)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+/* identidad v1 */
+.zero,.pu,.tag.pu,.pill.pu,.php .big,.go a:nth-child(2) b{font-feature-settings:"zero" 1}
+.ph .big,.go b{display:flex;align-items:center;gap:.28em}
+.ph .big svg{height:.86em;width:auto;flex:none}
+.go b svg{height:.9em;width:auto;flex:none}
+.go b{font-size:clamp(28px,3vw,38px)!important}
+.ph .big{margin-bottom:24px!important}
+.tag{display:inline-flex;align-items:center;gap:8px}.tag svg{height:20px;width:auto;color:var(--ink)}
+.verdict b{display:flex;align-items:center;gap:8px;flex:none}
+.stamp{font-weight:800}
+.q b{font-variant-numeric:tabular-nums}
+@media(max-width:620px){.logo svg{height:30px}}
+</style>
+<style>
+/* publicaciones */
+.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.feed.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.feed,.feed.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.feed,.feed.two{grid-template-columns:minmax(0,1fr)}}
+.pcard{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--ink);border-radius:8px;padding:20px 20px 24px;min-height:220px;transition:border-color .15s}
+.pcard:hover{border-color:var(--ink)}
+.pcard.vk{border-top-color:var(--vk)}.pcard.pu{border-top-color:var(--pu)}
+.pcard .k{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mut)}
+.pcard .k b{font:800 14px Archivo,sans-serif;font-stretch:112%}
+.pcard.vk .k b{color:var(--vk)}.pcard.pu .k b{color:var(--pu);font-feature-settings:"zero" 1}
+.pcard h3{font-size:clamp(20px,1.8vw,22px)}
+.pcard p{margin:0;color:var(--mut);font-size:16px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pcard .fig{font:800 40px/1 Archivo,sans-serif;font-stretch:112%;color:var(--pu);font-variant-numeric:tabular-nums}
+.pcard time{margin-top:auto;font-size:14px;color:var(--mut)}
+.bdg{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;border-radius:4px;padding:4px 8px 4px 8px;font:700 14px/1.2 Archivo,sans-serif;font-stretch:112%;color:#0c0c0d}
+.bdg.f{color:#fff}.bdg svg{width:16px;height:16px;flex:none}
+.bdg.xl{font-size:clamp(24px,3vw,32px);padding:8px 20px 8px 16px;gap:8px}.bdg.xl svg{width:1em;height:1em}
+.empty{border:1px dashed var(--line);border-radius:8px;padding:32px;color:var(--mut);margin-top:32px;text-align:center}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.filt button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.more{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.more a{font-weight:600}
+
+/* ficha */
+.art-h{padding-block:clamp(40px,6vw,80px)}
+.art-h.vk{background:#2433e0;color:#fff}.art-h.pu{background:#d6127e;color:#fff}
+.art-h .crumb{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:16px;font-weight:600;margin-bottom:24px}
+.art-h .crumb a{text-decoration:none;display:inline-flex;align-items:center;gap:8px;font:800 18px Archivo,sans-serif;font-stretch:112%}
+.art-h .crumb svg{height:24px;width:auto}
+.art-h h1{max-width:22ch}
+.art-h .lead{color:rgba(255,255,255,.9);margin-top:16px}
+.art-h .meta{margin-top:24px;font-size:14px;opacity:.9;display:flex;flex-wrap:wrap;gap:4px 16px}
+.art{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:start}
+@media(max-width:900px){.art{grid-template-columns:minmax(0,1fr)}}
+.art .main>*+*{margin-top:32px}
+.art h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:12px}
+.art .txt p{max-width:66ch}
+.corr{border:2px solid var(--ink);border-radius:8px;padding:16px 20px;font-size:16px}
+.corr b{display:block;font:800 16px Archivo,sans-serif;font-stretch:112%;margin-bottom:4px}
+.claim{background:var(--soft);border-radius:8px;overflow:hidden}
+.claim .q{padding:24px}
+.claim .lab{font-size:14px;font-weight:600;color:var(--mut);margin-bottom:8px}
+.claim blockquote{margin:0;font:700 clamp(20px,2.4vw,26px)/1.25 Archivo,sans-serif;font-stretch:112%;quotes:"«" "»"}
+.claim blockquote::before{content:open-quote}.claim blockquote::after{content:close-quote}
+.claim .who{margin-top:12px;font-size:14px;color:var(--mut)}
+.claim .vd2{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:20px 24px}
+.claim .vd2 p{margin:0;flex:1 1 240px;font-weight:600}
+.srcs{list-style:none;margin:0;padding:0;counter-reset:s;border-top:2px solid var(--ink)}
+.srcs li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+.srcs li::before{content:counter(s);font:800 18px Archivo,sans-serif;font-stretch:112%}
+.srcs a{overflow-wrap:anywhere}
+.side{display:grid;gap:16px;position:sticky;top:88px}
+@media(max-width:900px){.side{position:static}}
+.side .box{border:1px solid var(--line);border-radius:8px;padding:20px;font-size:16px}
+.side .box b{display:block;font-size:14px;color:var(--mut);font-weight:600;margin-bottom:4px}
+.side .box+.box{margin-top:0}
+.side button{width:100%;min-height:44px;border-radius:999px;background:var(--ink);color:var(--bg);font:600 16px Inter,sans-serif;border:0;cursor:pointer}
+.bigfig{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;border-top:4px solid var(--pu);padding-top:16px}
+.bigfig b{font:800 clamp(56px,9vw,104px)/1 Archivo,sans-serif;font-stretch:112%;color:var(--pu);font-variant-numeric:tabular-nums}
+.bigfig span{font-size:18px;font-weight:600;max-width:28ch}
+.chart{border:1px solid var(--line);border-radius:8px;padding:24px}
+.chart h3{font-size:20px;margin-bottom:16px}
+.chart .rw{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 5em;gap:12px;align-items:center;padding:8px 0;font-size:16px}
+.chart .br{height:24px;background:var(--pu);border-radius:0 2px 2px 0;min-width:2px}
+.chart .rw b{text-align:right;font:800 17px Archivo,sans-serif;font-stretch:112%;font-variant-numeric:tabular-nums}
+.chart .ft{margin-top:16px;font-size:14px;color:var(--mut);display:grid;gap:2px}
+.nf{padding-block:96px;text-align:center}
+
+/* redacción */
+.adm{background:var(--soft);min-height:70vh}
+.adm-top{background:#0c0c0d;color:#fff;padding:16px max(5vw,16px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.adm-top h1{font-size:25px}
+.adm-top .sp{flex:1}
+.adm-top button{min-height:44px;padding:0 20px;border-radius:999px;border:0;font:600 16px Inter,sans-serif;cursor:pointer}
+.adm-top .out{background:transparent;color:#fff;border:1px solid #55585e}.adm-top .out:hover{border-color:#fff}
+.adm-top .nvk{background:#2433e0;color:#fff}.adm-top .npu{background:#d6127e;color:#fff}
+.adm-w{display:grid;grid-template-columns:300px minmax(0,1fr);gap:0;max-width:none}
+@media(max-width:1000px){.adm-w{grid-template-columns:minmax(0,1fr)}}
+.adm-l{border-right:1px solid var(--line);background:var(--bg);padding:16px;display:flex;flex-direction:column;gap:12px}
+@media(max-width:1000px){.adm-l{border-right:0;border-bottom:1px solid var(--line);max-height:360px;overflow:auto}}
+.adm-l input{width:100%;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px Inter,sans-serif;padding:0 12px}
+.adm-l .it{display:grid;gap:4px;text-align:left;width:100%;min-height:0;padding:12px;border-radius:8px;border:1px solid transparent;border-left:4px solid var(--ink);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.adm-l .it.vk{border-left-color:var(--vk)}.adm-l .it.pu{border-left-color:var(--pu)}
+.adm-l .it:hover{background:var(--soft)}
+.adm-l .it[aria-current=true]{background:var(--soft);border-color:var(--line)}
+.adm-l .it b{font-size:16px;line-height:1.3}
+.adm-l .it span{font-size:14px;color:var(--mut);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.st{font-size:14px;font-weight:600;border-radius:999px;padding:2px 8px;background:var(--soft);color:var(--ink)}
+.st.pub{background:#1f9d55;color:#0c0c0d}.st.chg{background:#e3b400;color:#0c0c0d}
+.adm-ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:70vh}
+@media(max-width:1300px){.adm-ed{grid-template-columns:minmax(0,1fr)}.adm-ed.pv .frm{display:none}.adm-ed:not(.pv) .pre{display:none}}
+.frm{padding:24px max(3vw,16px) 120px;display:grid;gap:24px;align-content:start}
+.frm fieldset{border:0;margin:0;padding:0;display:grid;gap:16px}
+.frm legend{font:800 20px Archivo,sans-serif;font-stretch:112%;padding:0;margin-bottom:12px}
+.frm label{display:grid;gap:8px;font-weight:600;font-size:14px}
+.frm label small{font-weight:400;color:var(--mut);font-size:14px}
+.frm input,.frm select,.frm textarea{width:100%;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.5 Inter,sans-serif;padding:8px 12px}
+.frm textarea{min-height:120px;resize:vertical}
+.frm input:focus,.frm select:focus,.frm textarea:focus{outline:2px solid var(--ink);outline-offset:0;border-color:var(--ink)}
+.frm .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:600px){.frm .g2{grid-template-columns:minmax(0,1fr)}}
+.frm .card2{background:var(--bg);border-radius:8px;padding:20px;display:grid;gap:16px}
+.vpick{display:flex;flex-wrap:wrap;gap:8px}
+.vpick label{display:block}
+.vpick input{position:absolute;opacity:0;width:1px;height:1px}
+.vpick span{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:4px;border:2px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}
+.vpick input:checked+span{border-color:#0c0c0d;color:#0c0c0d}
+.vpick input:focus-visible+span{outline:3px solid var(--vk);outline-offset:2px}
+.rows{display:grid;gap:8px}
+.rows .r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;gap:8px}
+.rows .r button,.addr{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.addr{justify-self:start;padding:0 16px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;background:var(--bg);gap:4px}
+.seg button{min-height:36px;padding:0 16px;border-radius:999px;border:0;background:transparent;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pre{background:var(--bg);border-left:1px solid var(--line);overflow:auto;max-height:calc(100vh - 64px);position:sticky;top:64px}
+@media(max-width:1300px){.pre{position:static;max-height:none;border-left:0}}
+.pre .pbar{position:sticky;top:0;z-index:2;background:var(--soft);border-bottom:1px solid var(--line);padding:8px 16px;font-size:14px;font-weight:600;color:var(--mut)}
+.pre .art-h{padding-block:40px}
+.pre .art{grid-template-columns:minmax(0,1fr)}
+.pre .side{position:static}
+.abar{position:sticky;bottom:0;z-index:4;background:var(--bg);border-top:1px solid var(--line);padding:12px max(3vw,16px);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.abar .sp{flex:1}
+.abar button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Inter,sans-serif;cursor:pointer}
+.abar .pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.abar .del{color:#d7262e;border-color:transparent}
+.abar .msg{font-size:14px;color:var(--mut)}
+.adm-empty{display:grid;place-items:center;text-align:center;padding:64px 24px;gap:16px}
+.adm-empty svg{height:96px;width:auto;color:var(--ink)}
+.lock{max-width:560px;margin:0 auto;text-align:center;padding:96px 16px}
+.dlg{position:fixed;inset:0;background:rgba(12,12,13,.5);display:none;place-items:center;z-index:20;padding:16px}
+.dlg.on{display:grid}
+.dlg div{background:var(--bg);color:var(--ink);border-radius:8px;padding:24px;max-width:420px;display:grid;gap:16px}
+.dlg .row{display:flex;gap:8px;justify-content:flex-end}
+.dlg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Inter,sans-serif;cursor:pointer}
+.dlg .danger{background:#d7262e;color:#fff;border-color:#d7262e}
+footer .adm-link{display:none}footer .adm-link.on{display:inline}
+@media(prefers-reduced-motion:reduce){.pcard{transition:none}}
+</style>
+<style>
+/* ajustes de revisión */
+.card{transform:none}
+.card .top .mut{visibility:hidden}
+.stamp{top:12px;right:16px;bottom:auto;transform:none;padding:4px 8px;font-size:14px;border-width:2px}
+.steps li{align-content:start}
+.day{background:transparent;padding:0}
+.day h3{margin:0 0 4px}
+.week{row-gap:24px}
+.lock .cf button{justify-self:center}
+h1,h2,h3,.lead,.art blockquote{overflow-wrap:anywhere}
+@media(max-width:1300px){.adm-ed .frm,.pvbar{max-width:880px;width:100%;margin-inline:auto}}
+@media(max-width:620px){nav.top a{flex:1 1 auto;padding:8px 4px}nav.top .sep{margin:12px 4px}}
+</style>
+<style>
+/* formularios seguros, buzones y correcciones */
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0;overflow:hidden}
+.sr{position:absolute;left:-9999px}
+.chk{display:flex!important;gap:8px;align-items:flex-start;font-weight:400!important;font-size:14px!important;line-height:1.45;flex-basis:100%}
+.chk input{flex:none!important;width:20px!important;height:20px;min-height:0!important;margin:0;padding:0;accent-color:var(--vk)}
+form .chk input{border:0}
+.cf small{font-weight:400;color:var(--mut);font-size:14px}
+.cf select{width:100%;min-height:50px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px Inter,sans-serif;padding:0 12px}
+.cf [aria-invalid=true]{border-color:var(--v4)}
+.fmsg{min-height:1.5em;margin:8px 0 0;font-size:16px;flex-basis:100%}
+.fmsg.err{color:var(--v4)}
+.dark .fmsg.err{color:#ff8a8f}
+.two-c{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
+.two-c .cf{margin-top:0;max-width:none}
+.two-c .side{display:grid;gap:16px}
+.two-c ol{margin:8px 0 0;padding-left:20px}
+@media(max-width:860px){.two-c{grid-template-columns:minmax(0,1fr);gap:32px}}
+.ctab{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between;border:2px solid var(--ink);border-radius:8px;padding:clamp(24px,4vw,48px)}
+.ctab>div{flex:1 1 420px}
+.ctab .lead{margin-top:12px}
+#corr-log table{margin-top:24px}
+#corr-log td:first-child{white-space:nowrap}
+.dark .chk a{color:inherit}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="in">
+  <a class="logo" href="#inicio" aria-label="CONTRASTE, inicio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1088 240" width="1088" height="240" aria-hidden="true"><g transform="translate(60 60) scale(1)"><path fill="currentColor" d="M60,0 A60,60 0 0 0 60,120 Z"/><path fill="currentColor" d="M70,0 A60,60 0 0 1 70,120 L70,100 A40,40 0 0 0 70,20 Z"/></g><path fill="currentColor" d="M275.76 157.17Q262.46 157.17 253.4 153.04Q244.35 148.9 239.79 140.63Q235.24 132.36 235.24 119.9Q235.24 101.68 245.65 92.2Q256.07 82.72 275.86 82.72Q286.86 82.72 295.29 86.18Q303.72 89.63 308.48 96.28Q313.25 102.93 313.25 112.46H293.66Q293.66 107.85 291.47 104.61Q289.27 101.36 285.24 99.63Q281.2 97.91 275.65 97.91Q268.95 97.91 264.55 100.37Q260.16 102.83 257.96 107.33Q255.76 111.83 255.76 118.01V121.78Q255.76 127.96 257.96 132.46Q260.16 136.96 264.55 139.48Q268.95 141.99 275.45 141.99Q281.41 141.99 285.6 140.31Q289.79 138.64 292.04 135.45Q294.29 132.25 294.29 127.75H313.25Q313.25 136.96 308.64 143.61Q304.03 150.26 295.65 153.72Q287.28 157.17 275.76 157.17Z M368.85 157.17Q355.76 157.17 346.28 152.88Q336.81 148.59 331.73 140.31Q326.65 132.04 326.65 119.9Q326.65 107.75 331.73 99.48Q336.81 91.2 346.28 86.96Q355.76 82.72 368.85 82.72Q382.04 82.72 391.52 86.96Q400.99 91.2 406.07 99.48Q411.15 107.75 411.15 119.9Q411.15 132.04 406.07 140.31Q400.99 148.59 391.52 152.88Q382.04 157.17 368.85 157.17ZM368.85 141.99Q373.98 141.99 378.01 140.63Q382.04 139.27 384.87 136.65Q387.7 134.03 389.16 130.21Q390.63 126.39 390.63 121.68V118.12Q390.63 113.4 389.16 109.63Q387.7 105.86 384.87 103.25Q382.04 100.63 378.01 99.27Q373.98 97.91 368.85 97.91Q363.82 97.91 359.79 99.27Q355.76 100.63 352.93 103.25Q350.1 105.86 348.64 109.63Q347.17 113.4 347.17 118.12V121.68Q347.17 126.39 348.64 130.21Q350.1 134.03 352.93 136.65Q355.76 139.27 359.79 140.63Q363.82 141.99 368.85 141.99Z M427.91 155.92V83.98H445.71L477.23 117.49Q478.06 118.32 479.37 119.84Q480.68 121.36 482.09 122.93Q483.51 124.5 484.35 125.65L485.08 125.55Q484.97 123.56 484.97 121.05Q484.97 118.53 484.97 116.75V83.98H503.72V155.92H486.13L454.19 121.88Q452.3 119.9 450.37 117.7Q448.43 115.5 447.17 114.03L446.54 114.14Q446.54 115.71 446.6 118.01Q446.65 120.31 446.65 122.62V155.92Z M544.76 155.92V100.21H517.64V83.98H591.88V100.21H564.76V155.92Z M606.02 155.92V83.98H656.49Q664.45 83.98 669.69 87.07Q674.92 90.16 677.54 95.39Q680.16 100.63 680.16 106.91Q680.16 113.82 676.91 119.32Q673.66 124.82 667.59 127.96L682.15 155.92H659.74L647.8 131.2H626.02V155.92ZM626.02 116.44H651.26Q655.13 116.44 657.43 114.03Q659.74 111.62 659.74 107.43Q659.74 104.82 658.69 102.88Q657.64 100.94 655.76 99.95Q653.87 98.95 651.26 98.95H626.02Z M689.69 155.92 720.79 83.98H743.82L774.92 155.92H753.46L748.53 143.87H715.13L710.31 155.92ZM720.89 129.11H742.77L736.91 114.24Q736.49 113.09 735.86 111.36Q735.24 109.63 734.55 107.64Q733.87 105.65 733.25 103.77Q732.62 101.88 732.2 100.73H731.47Q730.84 102.62 729.95 105.13Q729.06 107.64 728.22 110.1Q727.38 112.57 726.75 114.24Z M821.52 157.17Q813.77 157.17 806.96 156.02Q800.16 154.87 795.08 152.2Q790 149.53 787.07 144.97Q784.14 140.42 784.14 133.61Q784.14 133.3 784.14 132.88Q784.14 132.46 784.24 132.04H803.72Q803.61 132.46 803.61 132.93Q803.61 133.4 803.61 133.82Q803.61 137.07 805.65 139.01Q807.7 140.94 811.47 141.78Q815.24 142.62 820.26 142.62Q822.57 142.62 824.87 142.41Q827.17 142.2 829.11 141.78Q831.05 141.36 832.62 140.58Q834.19 139.79 835.03 138.69Q835.86 137.59 835.86 136.02Q835.86 133.72 833.77 132.25Q831.68 130.79 828.06 129.9Q824.45 129.01 820 128.22Q815.55 127.43 810.79 126.44Q806.02 125.45 801.52 123.93Q797.02 122.41 793.46 119.95Q789.9 117.49 787.8 113.66Q785.71 109.84 785.71 104.5Q785.71 98.74 788.32 94.61Q790.94 90.47 795.65 87.85Q800.37 85.24 806.7 83.98Q813.04 82.72 820.26 82.72Q827.59 82.72 833.77 83.98Q839.95 85.24 844.5 87.91Q849.06 90.58 851.57 94.66Q854.08 98.74 854.08 104.29V105.55H834.82V104.82Q834.82 102.51 833.25 100.73Q831.68 98.95 828.59 97.91Q825.5 96.86 820.99 96.86Q816.07 96.86 812.72 97.59Q809.37 98.32 807.75 99.69Q806.13 101.05 806.13 102.83Q806.13 105.03 808.27 106.39Q810.42 107.75 813.98 108.64Q817.54 109.53 821.99 110.26Q826.44 110.99 831.26 111.94Q836.07 112.88 840.52 114.35Q844.97 115.81 848.53 118.27Q852.09 120.73 854.24 124.35Q856.39 127.96 856.39 133.19Q856.39 141.78 851.88 147.07Q847.38 152.36 839.48 154.76Q831.57 157.17 821.52 157.17Z M893.56 155.92V100.21H866.44V83.98H940.68V100.21H913.56V155.92Z M954.82 155.92V83.98H1021.83V99.16H974.92V112.04H1015.86V126.81H974.92V140.73H1022.57V155.92Z"/></svg></a>
+  <nav class="top" aria-label="Secciones">
+   <a href="#inicio">Inicio</a>
+   <a href="#metodologia">Metodología</a>
+   <span class="sep" aria-hidden="true"></span>
+   <a class="vk" href="#verifik">VerifiK</a>
+   <a class="pu" href="#puls0">Puls0</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+
+<!-- INICIO -->
+<div data-v="inicio">
+<section class="hero">
+ <div class="txt">
+  <h1>Qué se dijo, qué dicen las fuentes y cómo llegamos a la conclusión.</h1>
+  <p class="lead">CONTRASTE es una plataforma independiente que verifica afirmaciones públicas y explica los datos que hay detrás de ellas. Todo lo que publicamos se puede comprobar.</p>
+  <div class="row">
+   <a class="btn fill" href="#metodologia">Cómo verificamos</a>
+   <a class="btn" href="#verifik">Ver VerifiK</a>
+  </div>
+ </div>
+ <div class="pic" aria-label="Ejemplo de ficha de verificación">
+  <div>
+   <article class="card">
+    <div class="top"><span class="tag vk"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 180" width="190" height="180" aria-hidden="true"><g transform="translate(30.0 30.0) scale(1)"><mask id="vkw8" maskUnits="userSpaceOnUse" x="0" y="0" width="130" height="120"><rect width="130" height="120" fill="#fff"/><path d="M74 60 L90 79 L117 37" fill="none" stroke="#000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/></mask><path fill="currentColor" d="M60,0 A60,60 0 0 0 60,120 Z"/><path fill="#2433e0" d="M70,0 A60,60 0 0 1 70,120 Z" mask="url(#vkw8)"/></g></svg>VerifiK</span><span class="mut">Verificación</span></div>
+    <div class="sec">
+     <div class="lab">Qué se dijo</div>
+     <q>Esta foto muestra la inundación de ayer en el centro de la ciudad.</q>
+    </div>
+    <div class="sec">
+     <div class="lab">Qué dicen las fuentes</div>
+     <ul class="src">
+      <li>La búsqueda inversa sitúa la imagen en 2019.</li>
+      <li>El archivo de la agencia la publicó en otra ciudad.</li>
+      <li>Hemos consultado a la cuenta que la difundió.</li>
+     </ul>
+    </div>
+    <div class="verdict"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3"/></svg>Falso</b><span>Es una imagen antigua presentada como actual.</span></div>
+    <div class="stamp">Revisado</div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="ultimo">
+ <div class="in">
+  <div class="more"><h2>Lo último</h2><a href="#verifik">Todas las verificaciones →</a></div>
+  <div class="feed" id="f-home"><div class="empty" style="grid-column:1/-1">Cargando publicaciones…</div></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in">
+  <h2>Un proyecto, dos secciones y un método</h2>
+  <div class="go">
+   <a href="#verifik"><b><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 180" width="190" height="180" aria-hidden="true"><g transform="translate(30.0 30.0) scale(1)"><mask id="vkw5" maskUnits="userSpaceOnUse" x="0" y="0" width="130" height="120"><rect width="130" height="120" fill="#fff"/><path d="M74 60 L90 79 L117 37" fill="none" stroke="#000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/></mask><path fill="#ffffff" d="M60,0 A60,60 0 0 0 60,120 Z"/><path fill="#ffffff" d="M70,0 A60,60 0 0 1 70,120 Z" mask="url(#vkw5)"/></g></svg>VerifiK</b><span>Bulos, afirmaciones virales y declaraciones de personajes públicos, con un veredicto claro.</span><i>Ir a VerifiK →</i></a>
+   <a href="#puls0"><b><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 180" width="190" height="180" aria-hidden="true"><g transform="translate(30.0 30.0) scale(1)"><clipPath id="puw6"><path d="M70,0 A60,60 0 0 1 70,120 Z"/></clipPath><path fill="#ffffff" d="M60,0 A60,60 0 0 0 60,120 Z"/><g fill="#ffffff" clip-path="url(#puw6)"><rect x="70" y="0" width="60" height="24"/><rect x="70" y="32" width="60" height="24"/><rect x="70" y="64" width="60" height="24"/><rect x="70" y="96" width="60" height="24"/></g></g></svg>Puls0</b><span>Estadísticas oficiales convertidas en explicaciones claras con gráficos.</span><i>Ir a Puls0 →</i></a>
+   <a href="#metodologia"><b><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 180" width="190" height="180" aria-hidden="true"><g transform="translate(30.0 30.0) scale(1)"><path fill="currentColor" d="M60,0 A60,60 0 0 0 60,120 Z"/><path fill="currentColor" d="M70,0 A60,60 0 0 1 70,120 L70,100 A40,40 0 0 0 70,20 Z"/></g></svg>Metodología</b><span>Cómo elegimos qué verificar, qué significa cada veredicto y cómo corregimos.</span><i>Ver la metodología →</i></a>
+  </div>
+ </div>
+</section>
+
+<section class="band"><div class="in"><div class="ctab"><div><h2>¿Has visto algo que no te cuadra?</h2><p class="lead">Mándanos el mensaje, la imagen o la declaración y lo comprobamos. Si lo verificamos, lo publicamos con todas las fuentes.</p></div><a class="btn fill" href="#envia">Envíanos un bulo</a></div></div></section>
+<section class="band dark" id="newsletter">
+ <div class="in">
+  <h2>El resumen semanal de bulos, cada viernes</h2>
+  <p class="lead" style="margin-top:16px">Recibe a las 17:00 los bulos de la semana con su veredicto y sus fuentes.</p>
+  <form id="nl" data-form="newsletter" novalidate>
+   <label for="email" class="sr">Correo electrónico</label>
+   <input id="email" name="email" type="email" maxlength="254" placeholder="tu@correo.es" autocomplete="email" required>
+   <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <button type="submit">Suscribirme</button>
+   <label class="chk" for="nl-ok"><input id="nl-ok" type="checkbox" name="acepto" required><span>Acepto recibir el resumen semanal y la <a href="#privacidad">política de privacidad</a>. Puedes darte de baja en cada correo.</span></label>
+   <p class="fmsg" role="status"></p>
+  </form>
+ </div>
+</section>
+</div>
+
+<!-- VERIFIK -->
+<div data-v="verifik">
+<section class="band ph phv">
+ <div class="in">
+  <div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 180" width="190" height="180" aria-hidden="true"><g transform="translate(30.0 30.0) scale(1)"><mask id="vkw3" maskUnits="userSpaceOnUse" x="0" y="0" width="130" height="120"><rect width="130" height="120" fill="#fff"/><path d="M74 60 L90 79 L117 37" fill="none" stroke="#000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/></mask><path fill="#ffffff" d="M60,0 A60,60 0 0 0 60,120 Z"/><path fill="#ffffff" d="M70,0 A60,60 0 0 1 70,120 Z" mask="url(#vkw3)"/></g></svg>VerifiK</div>
+  <h1>Comprobamos lo que circula antes de que lo compartas</h1>
+  <p class="lead">La sección de verificación y fact checking de CONTRASTE: bulos, afirmaciones virales y declaraciones de personajes públicos, siempre con veredicto, fuentes y enlaces.</p>
+ </div>
+</section>
+
+<section class="band" id="vk-lista">
+ <div class="in">
+  <h2>Verificaciones</h2>
+  <div class="filt" id="vk-filt" role="group" aria-label="Filtrar por veredicto"></div>
+  <div class="feed" id="f-vk"><div class="empty" style="grid-column:1/-1">Cargando publicaciones…</div></div>
+ </div>
+</section>
+
+<section class="band dark">
+ <div class="in">
+  <h2>Cinco preguntas antes de compartir una noticia</h2>
+  <div class="qs">
+   <div class="q"><b>1</b><span>¿Quién lo dice?</span></div>
+   <div class="q"><b>2</b><span>¿Dónde está la fuente original?</span></div>
+   <div class="q"><b>3</b><span>¿Qué fecha tiene?</span></div>
+   <div class="q"><b>4</b><span>¿Hay una imagen o un vídeo reutilizado?</span></div>
+   <div class="q"><b>5</b><span>¿Quién más lo cuenta?</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in">
+  <h2>Los bulos que más se repiten</h2>
+  <p class="lead" style="margin-top:16px">Patrones recurrentes de desinformación, con ejemplos reales ya verificados por organizaciones reconocidas y citando su trabajo.</p>
+  <div class="pat">
+   <div><b>Cifras sin contexto</b><span class="mut">Un número real que, sin su contexto, dice otra cosa.</span></div>
+   <div><b>Imágenes antiguas como actuales</b><span class="mut">Fotos o vídeos de otro momento o lugar.</span></div>
+   <div><b>Citas inventadas</b><span class="mut">Frases atribuidas a alguien que nunca las dijo.</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--soft)">
+ <div class="in">
+  <h2>Cuándo publica VerifiK</h2>
+  <p class="lead" style="margin-top:16px">En hora peninsular. Un bulo viral con riesgo se publica en cuanto está verificado, sin esperar al calendario.</p>
+  <div class="week w3" id="wk-vk"></div>
+ </div>
+</section>
+<section class="band"><div class="in"><div class="ctab"><div><h2>¿Has visto algo que no te cuadra?</h2><p class="lead">Mándanos el mensaje, la imagen o la declaración y lo comprobamos. Si lo verificamos, lo publicamos con todas las fuentes.</p></div><a class="btn fill" href="#envia">Envíanos un bulo</a></div></div></section>
+</div>
+
+<!-- PULS0 -->
+<div data-v="puls0">
+<section class="band ph php">
+ <div class="in">
+  <div class="big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 180" width="190" height="180" aria-hidden="true"><g transform="translate(30.0 30.0) scale(1)"><clipPath id="puw4"><path d="M70,0 A60,60 0 0 1 70,120 Z"/></clipPath><path fill="#ffffff" d="M60,0 A60,60 0 0 0 60,120 Z"/><g fill="#ffffff" clip-path="url(#puw4)"><rect x="70" y="0" width="60" height="24"/><rect x="70" y="32" width="60" height="24"/><rect x="70" y="64" width="60" height="24"/><rect x="70" y="96" width="60" height="24"/></g></g></svg>Puls0</div>
+  <h1>Los datos oficiales, explicados con claridad</h1>
+  <p class="lead">La sección de datos de CONTRASTE convierte estadísticas oficiales en explicaciones claras con gráficos, sin tomar partido y mostrando las limitaciones de cada indicador.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in">
+  <h2>Fichas de datos</h2>
+  <div class="feed two" id="f-pu"><div class="empty" style="grid-column:1/-1">Cargando publicaciones…</div></div>
+ </div>
+</section>
+
+<section class="band dark">
+ <div class="in">
+  <h2>Cada gráfico lleva título, fuente y fecha del dato</h2>
+  <div class="cols3">
+   <div><h3>Fuentes oficiales</h3><p class="mut">Datos abiertos del INE, Eurostat y el Banco de España.</p></div>
+   <div><h3>Sin tomar partido</h3><p class="mut">Explicamos qué mide cada indicador y qué no.</p></div>
+   <div><h3>Cifras al día</h3><p class="mut">Antes de publicar, actualizamos las cifras con las fuentes más recientes.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--soft)">
+ <div class="in">
+  <h2>Cuándo publica Puls0</h2>
+  <p class="lead" style="margin-top:16px">En hora peninsular.</p>
+  <div class="week w2" id="wk-pu"></div>
+ </div>
+</section>
+</div>
+
+<!-- METODOLOGIA -->
+<div data-v="metodologia">
+<section class="band ph">
+ <div class="in">
+  <h1>Metodología</h1>
+  <p class="lead">El método es el producto. Verificamos hechos, no opiniones, y priorizamos por alcance, potencial de daño y verificabilidad.</p>
+  <ol class="steps">
+   <li><b>Selección</b><span>Priorizamos por alcance, potencial de daño y verificabilidad.</span></li>
+   <li><b>Fuente original</b><span>Localizamos el origen de la afirmación y su contexto completo.</span></li>
+   <li><b>Contraste</b><span>Al menos dos fuentes independientes y, siempre que es posible, una primaria: datos oficiales, documentos o estudios.</span></li>
+   <li><b>Consulta al afectado</b><span>Pedimos una respuesta a quien hizo la afirmación y esperamos un plazo razonable.</span></li>
+   <li><b>Revisión</b><span>Una segunda persona revisa la pieza antes de publicarla.</span></li>
+   <li><b>Veredicto y fuentes</b><span>Publicamos la conclusión con todos los enlaces.</span></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" style="background:var(--soft)">
+ <div class="in">
+  <h2>Escala de veredictos</h2>
+  <p class="lead" style="margin-top:16px">Cada veredicto tiene su color, y siempre va acompañado de texto.</p>
+  <div class="scale">
+   <div class="vd"><div class="h" style="background:var(--v1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3"/></svg>Cierto</div><p>Los datos lo respaldan.</p></div>
+   <div class="vd"><div class="h" style="background:var(--v2)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5l4 4L15 8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="19.5" cy="15.5" r="2.2" fill="currentColor"/></svg>Cierto, pero…</div><p>Es correcto pero omite contexto relevante.</p></div>
+   <div class="vd"><div class="h" style="background:var(--v3)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10c2.7-3 5.3 0 8 0s5.3-3 8 0M4 16c2.7-3 5.3 0 8 0s5.3-3 8 0" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>Impreciso</div><p>Mezcla datos correctos con errores o exageraciones.</p></div>
+   <div class="vd"><div class="h f" style="background:var(--v4)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3"/></svg>Falso</div><p>Contradice los datos disponibles.</p></div>
+   <div class="vd"><div class="h" style="background:var(--v5)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 9a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.2-1.5 2.3v.5" fill="none" stroke="currentColor" stroke-width="2.8"/><circle cx="12" cy="19.2" r="1.8" fill="currentColor"/></svg>Sin pruebas</div><p>No hay evidencia suficiente para confirmar ni desmentir.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in">
+  <div class="cols3" style="margin-top:0">
+   <div>
+    <h3>Imparcialidad</h3>
+    <ul>
+     <li>Los mismos criterios para todos los partidos, medios y personalidades.</li>
+     <li>Registro público de a quién verificamos, para detectar sesgos de selección.</li>
+     <li>Separación total entre verificación y opinión.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Correcciones</h3>
+    <ul>
+     <li>Toda corrección se indica al inicio de la pieza, con fecha y motivo.</li>
+     <li>Se comunica por los mismos canales en que se difundió el error.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Herramientas</h3>
+    <ul>
+     <li>Búsqueda inversa de imágenes con Google Lens y TinEye.</li>
+     <li>InVID-WeVerify para vídeo.</li>
+     <li>Wayback Machine y hemerotecas.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band dark">
+ <div class="in">
+  <h2>La web es siempre la fuente primaria</h2>
+  <p class="lead" style="margin-top:16px">Instagram y X resumen y remiten aquí. Nunca contienen una conclusión que no esté desarrollada en la web.</p>
+ </div>
+</section>
+</div>
+
+<!-- CONTACTO -->
+<div data-v="contacto">
+<section class="band ph">
+ <div class="in legal">
+  <h2>Contacto</h2>
+  <p>Para pedirnos una verificación usa <a href="#envia">Envíanos un bulo</a>, y para avisar de un error, <a href="#correcciones">Correcciones</a>. Para cualquier otra consulta, escríbenos aquí.</p>
+  <p>Correo: <span class="blank">pendiente de definir</span></p>
+  <form class="cf" id="cf" data-form="contacto" novalidate>
+   <label for="cname">Nombre<input id="cname" name="nombre" autocomplete="name" maxlength="120" required></label>
+   <label for="cmail">Correo electrónico<input id="cmail" name="email" type="email" autocomplete="email" maxlength="254" required></label>
+   <label for="ctext">Mensaje<small>Entre 20 y 4.000 caracteres.</small><textarea id="ctext" name="mensaje" minlength="20" maxlength="4000" required></textarea></label>
+   <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <label class="chk" for="c-ok"><input id="c-ok" type="checkbox" name="acepto" required><span>He leído y acepto la <a href="#privacidad">política de privacidad</a>.</span></label>
+   <button type="submit">Enviar</button>
+   <p class="fmsg" role="status"></p>
+  </form>
+ </div>
+</section>
+</div>
+
+<!-- ENVÍANOS UN BULO -->
+<div data-v="envia">
+<section class="band ph phv">
+ <div class="in">
+  <h1>Envíanos un bulo</h1>
+  <p class="lead">¿Te ha llegado algo por WhatsApp, lo has visto en redes o lo ha dicho alguien en público y no sabes si es cierto? Cuéntanoslo y lo revisamos.</p>
+ </div>
+</section>
+<section class="band">
+ <div class="in two-c">
+  <form class="cf" id="bf" data-form="bulo" novalidate>
+   <label for="b-que">Qué has visto<small>Copia el texto o describe la imagen o el vídeo. Entre 20 y 2.000 caracteres.</small><textarea id="b-que" name="que" minlength="20" maxlength="2000" required></textarea></label>
+   <label for="b-donde">Dónde lo has visto<select id="b-donde" name="donde" required><option value="">Elige una opción</option><option>WhatsApp</option><option>Telegram</option><option>X</option><option>Instagram</option><option>TikTok</option><option>Facebook</option><option>YouTube</option><option>Un medio de comunicación</option><option>Una declaración pública</option><option>Otro</option></select></label>
+   <label for="b-url">Enlace, si lo tienes<small>Solo enlaces que empiecen por https://</small><input id="b-url" name="enlace" type="url" inputmode="url" maxlength="500" placeholder="https://"></label>
+   <label for="b-mail">Tu correo, si quieres que te avisemos<small>Opcional. Solo lo usamos para contarte el resultado.</small><input id="b-mail" name="email" type="email" maxlength="254" autocomplete="email"></label>
+   <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <label class="chk" for="b-ok"><input id="b-ok" type="checkbox" name="acepto" required><span>He leído y acepto la <a href="#privacidad">política de privacidad</a>.</span></label>
+   <button type="submit">Enviar para verificar</button>
+   <p class="fmsg" role="status"></p>
+  </form>
+  <aside class="side">
+   <div class="box"><b>Qué pasa después</b><ol><li>Leemos todos los envíos.</li><li>Priorizamos por alcance, potencial de daño y verificabilidad.</li><li>Si lo verificamos, lo publicamos en VerifiK con todas las fuentes.</li></ol></div>
+   <div class="box"><b>Qué no verificamos</b>Opiniones, predicciones ni gustos: solo hechos que se pueden comprobar.</div>
+   <div class="box"><b>Cuida los datos de otros</b>No incluyas nombres, teléfonos ni datos personales de otras personas en el texto.</div>
+  </aside>
+ </div>
+</section>
+</div>
+
+<!-- CORRECCIONES -->
+<div data-v="correcciones">
+<section class="band ph">
+ <div class="in">
+  <h1>Correcciones</h1>
+  <p class="lead">Nos equivocamos a veces. Cuando pasa, lo decimos claro, lo corregimos rápido y lo dejamos registrado aquí.</p>
+  <ol class="steps">
+   <li><b>Aviso al inicio de la pieza</b><span>Toda corrección aparece arriba del todo, con la fecha y el motivo. Nunca cambiamos un texto sin decirlo.</span></li>
+   <li><b>Por los mismos canales</b><span>Si el error se difundió en Instagram, en X o en la newsletter, la corrección se publica también allí.</span></li>
+   <li><b>Registro público</b><span>Todas las correcciones quedan en la lista de abajo, para que cualquiera pueda revisarlas.</span></li>
+  </ol>
+ </div>
+</section>
+<section class="band" style="background:var(--soft)">
+ <div class="in">
+  <h2>Registro de correcciones</h2>
+  <div id="corr-log"><div class="empty">Cargando correcciones…</div></div>
+ </div>
+</section>
+<section class="band" id="reportar">
+ <div class="in two-c">
+  <div>
+   <h2>Informa de un error</h2>
+   <p class="lead" style="margin-top:16px">Si crees que algo de lo que hemos publicado está mal, dinos qué y, si puedes, con qué fuente lo demuestras. Una segunda persona del equipo revisa cada aviso.</p>
+  </div>
+  <form class="cf" id="ef" data-form="error" novalidate>
+   <label for="e-pieza">Publicación<select id="e-pieza" name="pieza" required><option value="">Elige la publicación</option></select></label>
+   <label for="e-que">Qué está mal<small>Entre 20 y 2.000 caracteres.</small><textarea id="e-que" name="que" minlength="20" maxlength="2000" required></textarea></label>
+   <label for="e-fuente">Fuente que lo demuestra<small>Opcional, pero nos ayuda mucho. Solo enlaces https://</small><input id="e-fuente" name="fuente" type="url" inputmode="url" maxlength="500" placeholder="https://"></label>
+   <label for="e-mail">Tu correo, si quieres respuesta<small>Opcional.</small><input id="e-mail" name="email" type="email" maxlength="254" autocomplete="email"></label>
+   <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <label class="chk" for="e-ok"><input id="e-ok" type="checkbox" name="acepto" required><span>He leído y acepto la <a href="#privacidad">política de privacidad</a>.</span></label>
+   <button type="submit">Enviar aviso</button>
+   <p class="fmsg" role="status"></p>
+  </form>
+ </div>
+</section>
+</div>
+
+<!-- AVISO LEGAL -->
+<div data-v="aviso-legal">
+<section class="band ph">
+ <div class="in legal">
+  <h2>Aviso legal</h2>
+  <p class="mut">Texto pendiente de redactar con asesoría jurídica. Estos son los datos que debe incluir.</p>
+  <h3>Titular del sitio web</h3>
+  <p>Nombre o razón social: <span class="blank"></span><br>NIF: <span class="blank"></span><br>Domicilio: <span class="blank"></span><br>Correo de contacto: <span class="blank"></span></p>
+  <h3>Condiciones de uso</h3>
+  <p class="mut">Pendiente de redactar.</p>
+  <h3>Propiedad intelectual</h3>
+  <p class="mut">Pendiente de redactar.</p>
+ </div>
+</section>
+</div>
+
+<!-- PRIVACIDAD -->
+<div data-v="privacidad">
+<section class="band ph">
+ <div class="in legal">
+  <h2>Política de privacidad</h2>
+  <p class="mut">Texto pendiente de redactar con asesoría jurídica. Estos son los apartados que debe incluir.</p>
+  <h3>Responsable del tratamiento</h3>
+  <p><span class="blank"></span></p>
+  <h3>Qué datos tratamos y para qué</h3>
+  <p class="mut">Pendiente de redactar: newsletter y formulario de contacto.</p>
+  <h3>Tus derechos</h3>
+  <p class="mut">Pendiente de redactar.</p>
+ </div>
+</section>
+</div>
+
+<!-- COOKIES -->
+<div data-v="cookies">
+<section class="band ph">
+ <div class="in legal">
+  <h2>Política de cookies</h2>
+  <p class="mut">Texto pendiente de redactar según las herramientas que use la web definitiva.</p>
+ </div>
+</section>
+</div>
+
+
+<!-- PUBLICACIÓN -->
+<div data-v="pub" id="v-pub"></div>
+
+<!-- REDACCIÓN -->
+<div data-v="admin" id="v-admin"></div>
+</main>
+
+<footer>
+ <div class="in">
+  <a class="logo" href="#inicio" aria-label="CONTRASTE, inicio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1088 240" width="1088" height="240" aria-hidden="true"><g transform="translate(60 60) scale(1)"><path fill="currentColor" d="M60,0 A60,60 0 0 0 60,120 Z"/><path fill="currentColor" d="M70,0 A60,60 0 0 1 70,120 L70,100 A40,40 0 0 0 70,20 Z"/></g><path fill="currentColor" d="M275.76 157.17Q262.46 157.17 253.4 153.04Q244.35 148.9 239.79 140.63Q235.24 132.36 235.24 119.9Q235.24 101.68 245.65 92.2Q256.07 82.72 275.86 82.72Q286.86 82.72 295.29 86.18Q303.72 89.63 308.48 96.28Q313.25 102.93 313.25 112.46H293.66Q293.66 107.85 291.47 104.61Q289.27 101.36 285.24 99.63Q281.2 97.91 275.65 97.91Q268.95 97.91 264.55 100.37Q260.16 102.83 257.96 107.33Q255.76 111.83 255.76 118.01V121.78Q255.76 127.96 257.96 132.46Q260.16 136.96 264.55 139.48Q268.95 141.99 275.45 141.99Q281.41 141.99 285.6 140.31Q289.79 138.64 292.04 135.45Q294.29 132.25 294.29 127.75H313.25Q313.25 136.96 308.64 143.61Q304.03 150.26 295.65 153.72Q287.28 157.17 275.76 157.17Z M368.85 157.17Q355.76 157.17 346.28 152.88Q336.81 148.59 331.73 140.31Q326.65 132.04 326.65 119.9Q326.65 107.75 331.73 99.48Q336.81 91.2 346.28 86.96Q355.76 82.72 368.85 82.72Q382.04 82.72 391.52 86.96Q400.99 91.2 406.07 99.48Q411.15 107.75 411.15 119.9Q411.15 132.04 406.07 140.31Q400.99 148.59 391.52 152.88Q382.04 157.17 368.85 157.17ZM368.85 141.99Q373.98 141.99 378.01 140.63Q382.04 139.27 384.87 136.65Q387.7 134.03 389.16 130.21Q390.63 126.39 390.63 121.68V118.12Q390.63 113.4 389.16 109.63Q387.7 105.86 384.87 103.25Q382.04 100.63 378.01 99.27Q373.98 97.91 368.85 97.91Q363.82 97.91 359.79 99.27Q355.76 100.63 352.93 103.25Q350.1 105.86 348.64 109.63Q347.17 113.4 347.17 118.12V121.68Q347.17 126.39 348.64 130.21Q350.1 134.03 352.93 136.65Q355.76 139.27 359.79 140.63Q363.82 141.99 368.85 141.99Z M427.91 155.92V83.98H445.71L477.23 117.49Q478.06 118.32 479.37 119.84Q480.68 121.36 482.09 122.93Q483.51 124.5 484.35 125.65L485.08 125.55Q484.97 123.56 484.97 121.05Q484.97 118.53 484.97 116.75V83.98H503.72V155.92H486.13L454.19 121.88Q452.3 119.9 450.37 117.7Q448.43 115.5 447.17 114.03L446.54 114.14Q446.54 115.71 446.6 118.01Q446.65 120.31 446.65 122.62V155.92Z M544.76 155.92V100.21H517.64V83.98H591.88V100.21H564.76V155.92Z M606.02 155.92V83.98H656.49Q664.45 83.98 669.69 87.07Q674.92 90.16 677.54 95.39Q680.16 100.63 680.16 106.91Q680.16 113.82 676.91 119.32Q673.66 124.82 667.59 127.96L682.15 155.92H659.74L647.8 131.2H626.02V155.92ZM626.02 116.44H651.26Q655.13 116.44 657.43 114.03Q659.74 111.62 659.74 107.43Q659.74 104.82 658.69 102.88Q657.64 100.94 655.76 99.95Q653.87 98.95 651.26 98.95H626.02Z M689.69 155.92 720.79 83.98H743.82L774.92 155.92H753.46L748.53 143.87H715.13L710.31 155.92ZM720.89 129.11H742.77L736.91 114.24Q736.49 113.09 735.86 111.36Q735.24 109.63 734.55 107.64Q733.87 105.65 733.25 103.77Q732.62 101.88 732.2 100.73H731.47Q730.84 102.62 729.95 105.13Q729.06 107.64 728.22 110.1Q727.38 112.57 726.75 114.24Z M821.52 157.17Q813.77 157.17 806.96 156.02Q800.16 154.87 795.08 152.2Q790 149.53 787.07 144.97Q784.14 140.42 784.14 133.61Q784.14 133.3 784.14 132.88Q784.14 132.46 784.24 132.04H803.72Q803.61 132.46 803.61 132.93Q803.61 133.4 803.61 133.82Q803.61 137.07 805.65 139.01Q807.7 140.94 811.47 141.78Q815.24 142.62 820.26 142.62Q822.57 142.62 824.87 142.41Q827.17 142.2 829.11 141.78Q831.05 141.36 832.62 140.58Q834.19 139.79 835.03 138.69Q835.86 137.59 835.86 136.02Q835.86 133.72 833.77 132.25Q831.68 130.79 828.06 129.9Q824.45 129.01 820 128.22Q815.55 127.43 810.79 126.44Q806.02 125.45 801.52 123.93Q797.02 122.41 793.46 119.95Q789.9 117.49 787.8 113.66Q785.71 109.84 785.71 104.5Q785.71 98.74 788.32 94.61Q790.94 90.47 795.65 87.85Q800.37 85.24 806.7 83.98Q813.04 82.72 820.26 82.72Q827.59 82.72 833.77 83.98Q839.95 85.24 844.5 87.91Q849.06 90.58 851.57 94.66Q854.08 98.74 854.08 104.29V105.55H834.82V104.82Q834.82 102.51 833.25 100.73Q831.68 98.95 828.59 97.91Q825.5 96.86 820.99 96.86Q816.07 96.86 812.72 97.59Q809.37 98.32 807.75 99.69Q806.13 101.05 806.13 102.83Q806.13 105.03 808.27 106.39Q810.42 107.75 813.98 108.64Q817.54 109.53 821.99 110.26Q826.44 110.99 831.26 111.94Q836.07 112.88 840.52 114.35Q844.97 115.81 848.53 118.27Q852.09 120.73 854.24 124.35Q856.39 127.96 856.39 133.19Q856.39 141.78 851.88 147.07Q847.38 152.36 839.48 154.76Q831.57 157.17 821.52 157.17Z M893.56 155.92V100.21H866.44V83.98H940.68V100.21H913.56V155.92Z M954.82 155.92V83.98H1021.83V99.16H974.92V112.04H1015.86V126.81H974.92V140.73H1022.57V155.92Z"/></svg></a>
+  <nav class="small" aria-label="Información legal">
+   <a class="adm-link" href="#admin">Redacción</a>
+   <a href="#envia">Envíanos un bulo</a>
+   <a href="#correcciones">Correcciones</a>
+   <a href="#contacto">Contacto</a>
+   <a href="#aviso-legal">Aviso legal</a>
+   <a href="#privacidad">Privacidad</a>
+   <a href="#cookies">Cookies</a>
+  </nav>
+ </div>
+</footer>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div><h3 id="dlg-t"></h3><p id="dlg-p" class="mut" style="margin:0"></p><div class="row"><button id="dlg-no">Cancelar</button><button id="dlg-yes" class="danger">Confirmar</button></div></div></div>
+<script>
+{
+ /* CONFIGURACIÓN: pega aquí las direcciones de envío cuando conectes cada formulario (ver la guía de publicación) */
+ const CONFIG={siteUrl:'',endpoint:'/.netlify/functions/enlace',contenido:'/contenido/publicaciones.json'};
+ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+ /* calendario */
+ const ev=(t,w,s,c)=>`<div class="ev ${c}"><time>${t}</time>${w}${s?`<small>${s}</small>`:''}</div>`;
+ const week=(id,days)=>{document.getElementById(id).innerHTML=days.map(([d,e])=>`<div class="day"><h3>${d}</h3>${e.map(x=>ev(...x)).join('')}</div>`).join('')};
+ const vkE=['10:00','Verificación','En la web','vk'],ig=['13:00','Carrusel en Instagram','',''];
+ week('wk-vk',[['Lunes',[vkE,ig]],['Miércoles',[vkE,ig]],['Viernes',[vkE,ig,['17:00','Resumen semanal de bulos','En la web y por newsletter','vk']]]]);
+ week('wk-pu',[['Martes',[['10:00','Ficha de datos con gráficos','En la web','pu'],ig]],['Entre semana',[['12:30','Dato del día','En X','pu']]]]);
+
+ /* marca */
+ const SYM=(k,fg,bg)=>{const L='<path d="M60,0 A60,60 0 0 0 60,120 Z"/>',RF='<path d="M70,0 A60,60 0 0 1 70,120 Z"/>';
+  let b=k==='main'?L+'<path d="M70,0 A60,60 0 0 1 70,120 L70,100 A40,40 0 0 0 70,20 Z"/>':L+RF;
+  if(k==='vk')b+=`<path d="M74 60 L90 79 L117 37" fill="none" stroke="${bg}" stroke-width="12"/>`;
+  if(k==='pu')b+=`<g fill="${bg}"><rect x="70" y="24" width="62" height="8"/><rect x="70" y="56" width="62" height="8"/><rect x="70" y="88" width="62" height="8"/></g>`;
+  return `<svg viewBox="0 0 130 120" aria-hidden="true" fill="${fg}">${b}</svg>`};
+ const V=[['Cierto','#1f9d55'],['Cierto, pero…','#e3b400'],['Impreciso','#ef7a12'],['Falso','#d7262e'],['Sin pruebas','#8a8d93']];
+ const IC=['<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3"/>',
+  '<path d="M3.5 11.5l4 4L15 8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="19.5" cy="15.5" r="2.2" fill="currentColor"/>',
+  '<path d="M4 10c2.7-3 5.3 0 8 0s5.3-3 8 0M4 16c2.7-3 5.3 0 8 0s5.3-3 8 0" fill="none" stroke="currentColor" stroke-width="2.6"/>',
+  '<path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3"/>',
+  '<path d="M8.5 9a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.2-1.5 2.3v.5" fill="none" stroke="currentColor" stroke-width="2.8"/><circle cx="12" cy="19.2" r="1.8" fill="currentColor"/>'];
+ const badge=(i,xl)=>V[i]?`<span class="bdg${i===3?' f':''}${xl?' xl':''}" style="background:${V[i][1]}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[i]}</svg>${V[i][0]}</span>`:'';
+ const SEC={vk:'VerifiK',pu:'Puls0'};
+ const KIND={verificacion:'Verificación',guia:'Guía',ficha:'Ficha de datos',explicador:'Explicador'};
+ const KINDS={vk:['verificacion','guia'],pu:['ficha','explicador']};
+ const fdate=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}):''};
+ const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+ const num=s=>{const n=parseFloat(String(s??'').trim().replace(/\s/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));return isFinite(n)?n:null};
+ const fnum=n=>n.toLocaleString('es-ES',{maximumFractionDigits:2});
+ const url=u=>/^https:\/\/[^\s]+$/i.test(String(u||'').trim())?String(u).trim():'';
+ const paras=t=>String(t||'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).map(x=>{let h='';if(x.startsWith('## ')){const i=x.indexOf('\n');h=`<h3>${esc((i<0?x:x.slice(0,i)).slice(3))}</h3>`;x=i<0?'':x.slice(i+1).trim()}return h+(x?`<p>${esc(x).replace(/\n/g,'<br>')}</p>`:'')}).join('');
+
+ /* datos: todo lo que llega de la base se normaliza antes de pintarse */
+ const norm=o=>{o=o&&typeof o==='object'?{...o}:{};o.sec=o.sec==='pu'?'pu':'vk';if(!KINDS[o.sec].includes(o.kind))o.kind=KINDS[o.sec][0];o.verdict=Number.isInteger(o.verdict)&&V[o.verdict]?o.verdict:null;
+  for(const k of Object.keys(o))if(!['rows','sources','verdict','updated','publishedAt'].includes(k)&&typeof o[k]!=='string')o[k]=o[k]==null?'':String(o[k]);
+  o.rows=Array.isArray(o.rows)?o.rows.filter(r=>r&&typeof r==='object').map(r=>({l:String(r.l??''),v:String(r.v??'')})):[];
+  o.sources=Array.isArray(o.sources)?o.sources.filter(r=>r&&typeof r==='object').map(r=>({t:String(r.t??''),u:String(r.u??'')})):[];
+  o.updated=+o.updated||0;o.publishedAt=+o.publishedAt||0;return o};
+ let db=null,user=null,canEdit=false,posts=new Map(),drafts=new Map(),loaded=false,failed=false;
+ const sorted=()=>[...posts.entries()].map(([id,p])=>({...p,id})).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.updated||0)-(a.updated||0));
+
+ /* tarjetas y listados */
+ const card=p=>`<a class="pcard ${p.sec}" href="#p-${esc(p.id)}"><span class="k"><b>${SEC[p.sec]||''}</b>${esc(KIND[p.kind]||'')}</span>${p.sec==='vk'&&p.kind==='verificacion'?badge(p.verdict):''}${p.sec==='pu'&&p.figure?`<span class="fig">${esc(p.figure)}</span>`:''}<h3>${esc(p.title)}</h3>${p.lead?`<p>${esc(p.lead)}</p>`:''}<time>${fdate(p.date)}</time></a>`;
+ const empty=t=>`<div class="empty" style="grid-column:1/-1">${t}</div>`;
+ let vf=-1;
+ const renderFeeds=()=>{renderCorr();
+  const all=sorted(),st=!loaded?(failed?'No se han podido cargar las publicaciones.':'Cargando publicaciones…'):null;
+  const put=(id,list,none)=>{$(id).innerHTML=st?empty(st):list.length?list.map(card).join(''):empty(none)};
+  put('#f-home',all.slice(0,6),'Todavía no hay publicaciones.');
+  put('#f-vk',all.filter(p=>p.sec==='vk'&&(vf<0||(p.kind==='verificacion'&&p.verdict===vf))),vf<0?'Todavía no hay publicaciones en VerifiK.':'No hay verificaciones con este veredicto.');
+  put('#f-pu',all.filter(p=>p.sec==='pu'),'Todavía no hay fichas de datos.');
+ };
+ $('#vk-filt').innerHTML=['Todas',...V.map(v=>v[0])].map((n,i)=>`<button type="button" data-vf="${i-1}" aria-pressed="${i===0}">${n}</button>`).join('');
+ $('#vk-filt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vf=+b.dataset.vf;$$('#vk-filt button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderFeeds()});
+
+ /* ficha */
+ const article=(p,pre)=>{
+  const vk=p.sec==='vk',sec=p.sec||'vk',col=vk?'#2433e0':'#d6127e';
+  const srcs=(p.sources||[]).filter(s=>s.t||s.u);
+  const rows=(p.rows||[]).map(r=>({l:r.l,v:num(r.v)})).filter(r=>r.l&&r.v!==null);
+  const max=Math.max(...rows.map(r=>Math.abs(r.v)),0)||1;
+  let m='';
+  if(p.corrText)m+=`<div class="corr"><b>Corrección${p.corrDate?' · '+fdate(p.corrDate):''}</b>${esc(p.corrText)}</div>`;
+  if(vk&&p.kind==='verificacion'){
+   m+=`<div class="claim"><div class="q"><div class="lab">Qué se dijo</div><blockquote>${esc(p.claim||'La afirmación que se verifica')}</blockquote>${p.claimant||p.claimWhere?`<div class="who">${esc([p.claimant,p.claimWhere].filter(Boolean).join(' · '))}</div>`:''}</div>
+   <div class="vd2" style="background:${V[p.verdict]?V[p.verdict][1]+'22':'var(--line)'}">${V[p.verdict]?badge(p.verdict,true):'<span class="mut">Sin veredicto todavía</span>'}${p.verdictText?`<p>${esc(p.verdictText)}</p>`:''}</div></div>`;
+   m+=`<div class="txt"><h2>Qué dicen las fuentes</h2>${paras(p.body)||'<p class="mut">El desarrollo de la verificación aparecerá aquí.</p>'}</div>`;
+   if(p.reply)m+=`<div class="txt"><h2>Consulta al afectado</h2>${paras(p.reply)}</div>`;
+  }else if(!vk){
+   if(p.figure)m+=`<div class="bigfig"><b>${esc(p.figure)}</b><span>${esc(p.figureLabel||'')}</span></div>`;
+   if(rows.length)m+=`<figure class="chart" style="margin:${p.figure?'32px':'0'} 0 0"><h3>${esc(p.chartTitle||'Gráfico')}</h3>${rows.map(r=>`<div class="rw"><span>${esc(r.l)}</span><div class="br" style="width:${Math.abs(r.v)/max*100}%"></div><b>${fnum(r.v)}${esc(p.chartUnit||'')}</b></div>`).join('')}<figcaption class="ft">${p.dataSource?`<span>Fuente: ${esc(p.dataSource)}</span>`:''}${p.dataDate?`<span>Fecha del dato: ${esc(p.dataDate)}</span>`:''}${p.chartNote?`<span>${esc(p.chartNote)}</span>`:''}</figcaption></figure>`;
+   m+=`<div class="txt">${p.kind==='ficha'?'<h2>Qué muestran los datos</h2>':''}${paras(p.body)||'<p class="mut">El desarrollo aparecerá aquí.</p>'}</div>`;
+   if(p.limits)m+=`<div class="txt"><h2>Limitaciones</h2>${paras(p.limits)}</div>`;
+  }else m+=`<div class="txt">${paras(p.body)||'<p class="mut">El desarrollo de la guía aparecerá aquí.</p>'}</div>`;
+  m+=`<div><h2>Fuentes</h2>${srcs.length?`<ol class="srcs">${srcs.map(s=>{const u=url(s.u);return `<li><span>${esc(s.t||s.u)}${u?`<br><a href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow">${esc(u)}</a>`:''}</span></li>`}).join('')}</ol>`:'<p class="mut">Las fuentes aparecerán aquí.</p>'}</div>`;
+  const meta=[p.date?`Publicado el ${fdate(p.date)}`:'',p.author?`Por ${esc(p.author)}`:'',p.reviewer?`Revisado por ${esc(p.reviewer)}`:''].filter(Boolean).map(x=>`<span>${x}</span>`).join('');
+  return `<section class="band art-h ${sec}"><div class="in"><div class="crumb"><a href="#${vk?'verifik':'puls0'}"${pre?' tabindex="-1"':''}>${SYM(sec,'#fff',col)}<span class="${vk?'':'zero'}">${SEC[sec]}</span></a><span>· ${esc(KIND[p.kind]||'')}</span></div><h1>${esc(p.title||'Título de la publicación')}</h1>${p.lead?`<p class="lead">${esc(p.lead)}</p>`:''}${meta?`<div class="meta">${meta}</div>`:''}</div></section>
+  <section class="band"><div class="in art"><div class="main">${m}</div><aside class="side"><div class="box"><b>Cómo trabajamos</b>${vk?'Contrastamos con al menos dos fuentes independientes y, siempre que es posible, una primaria. Una segunda persona revisa cada pieza.':'Cada gráfico lleva título, fuente y fecha del dato, y explicamos las limitaciones de cada indicador.'} <a href="#metodologia"${pre?' tabindex="-1"':''}>Ver la metodología</a></div><div class="box"><b>¿Ves un error?</b>Toda corrección se indica al inicio de la pieza, con fecha y motivo. <a href="#correcciones" data-rep="${esc(p.id||'')}"${pre?' tabindex="-1"':''}>Infórmanos</a></div></aside></div></section>`;
+ };
+ const renderPub=id=>{
+  const p=posts.get(id),el=$('#v-pub');
+  if(p){el.innerHTML=article({...p,id});setMeta((p.title||'Publicación')+' · CONTRASTE',p.lead||'Publicación de CONTRASTE.','article');setLD(ldFor({...p,id}));return p.sec}
+  el.innerHTML=`<section class="band nf"><div class="in"><h1>${loaded||failed?'No encontramos esta publicación':'Cargando…'}</h1>${loaded||failed?'<p class="lead" style="margin:16px auto 24px">Puede que se haya retirado o que el enlace no esté completo.</p><a class="btn fill" href="#inicio">Volver al inicio</a>':''}</div></section>`;
+  return null;
+ };
+
+ /* redacción */
+ let cur=null,ed=null,dirty=false,lf='all',lq='',pv=false;
+ const blank=sec=>({sec,kind:KINDS[sec][0],title:'',lead:'',date:today(),author:'',reviewer:'',claim:'',claimant:'',claimWhere:'',verdict:null,verdictText:'',body:'',reply:'',figure:'',figureLabel:'',chartTitle:'',chartUnit:'',chartNote:'',rows:[{l:'',v:''}],dataSource:'',dataDate:'',limits:'',sources:[{t:'',u:''}],corrDate:'',corrText:''});
+ const status=id=>{const p=posts.get(id),d=drafts.get(id);if(!p)return['Borrador',''];if(d&&(d.updated||0)>(p.updated||0))return['Cambios sin publicar','chg'];return['Publicada','pub']};
+ const items=()=>{const ids=new Set([...drafts.keys(),...posts.keys()]);return [...ids].map(id=>({id,...(drafts.get(id)||posts.get(id))})).sort((a,b)=>(b.updated||0)-(a.updated||0))};
+ const dlg=(t,p,yes)=>new Promise(r=>{$('#dlg-t').textContent=t;$('#dlg-p').textContent=p;$('#dlg-yes').textContent=yes;const d=$('#dlg');d.classList.add('on');$('#dlg-no').focus();
+  const done=v=>{d.classList.remove('on');$('#dlg-yes').onclick=$('#dlg-no').onclick=null;r(v)};$('#dlg-yes').onclick=()=>done(true);$('#dlg-no').onclick=()=>done(false)});
+ let unlocked=false;try{unlocked=sessionStorage.getItem('ctr-adm')==='1'}catch(e){}
+ let pwFails=0,pwWait=0;const PH='043066daf2109523a7490d4bfad4766da5719950a2b5f96d192fc0537e84f32a';
+ const sha=async t=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return null}};
+ const gate=()=>{const el=$('#v-admin');el.innerHTML=`<section class="lock"><div style="width:96px;margin:0 auto 24px;color:var(--ink)">${SYM('main','currentColor','')}</div><h1 style="font-size:32px">Redacción</h1><p class="lead" style="margin:16px auto 24px">Introduce la contraseña para entrar.</p><form id="pw-f" class="cf" style="margin:0 auto;max-width:320px" novalidate><label for="pw">Contraseña<input id="pw" type="password" inputmode="numeric" autocomplete="current-password" maxlength="64"></label><button type="submit">Entrar</button><p id="pw-m" role="status" style="min-height:1.6em;margin:0;color:#d7262e"></p></form></section>`;
+  $('#pw').focus();
+  $('#pw-f').addEventListener('submit',async e=>{e.preventDefault();const v=$('#pw').value.trim();const d=await sha(v);
+   if(Date.now()<pwWait){$('#pw-m').textContent='Demasiados intentos. Espera unos segundos.';return}
+   if(d&&d===PH){pwFails=0;unlocked=true;try{sessionStorage.setItem('ctr-adm','1')}catch(x){}el.innerHTML='';adminShell()}
+   else{pwFails++;if(pwFails>=5){pwWait=Date.now()+30000;pwFails=0}$('#pw-m').textContent=pwFails?'Contraseña incorrecta.':'Contraseña incorrecta. Espera 30 segundos antes de volver a probar.';$('#pw').select()}})};
+ const adminShell=()=>{
+  const el=$('#v-admin');
+  if(!unlocked){if(!$('#pw-f'))gate();return}
+  if(!canEdit){el.innerHTML=`<section class="lock"><div style="width:96px;margin:0 auto 24px;color:var(--ink)">${SYM('main','currentColor','')}</div><h1 style="font-size:32px">Redacción</h1><p class="lead" style="margin:16px auto">Este espacio es solo para el equipo editor de CONTRASTE. Si formas parte de él, pide acceso de edición a esta web.</p><a class="btn" href="#inicio">Volver al inicio</a></section>`;return}
+  if($('#a-list'))return;
+  el.innerHTML=`<div class="adm"><div class="adm-top"><h1>Redacción</h1><span class="mut" style="color:#a5a8ad;font-size:14px">Lo que publiques aquí aparece al momento en la web.</span><span class="sp"></span><button class="nvk" data-new="vk">Nueva en VerifiK</button><button class="npu" data-new="pu">Nueva en Puls0</button><button class="out" data-out>Salir</button></div>
+  <div class="adm-w"><aside class="adm-l"><label for="a-q" class="mut" style="font-size:14px;font-weight:600">Buscar</label><input id="a-q" type="search" maxlength="100" placeholder="Título o tema"><div class="seg" id="a-f" role="group" aria-label="Estado"><button type="button" data-f="all" aria-pressed="true">Todas</button><button type="button" data-f="draft" aria-pressed="false">Borradores</button><button type="button" data-f="pub" aria-pressed="false">Publicadas</button></div><div id="a-list" style="display:grid;gap:8px"></div></aside><div id="a-main"></div></div></div>`;
+  el.addEventListener('click',async e=>{
+   if(e.target.closest('[data-out]')){if(!await leave())return;unlocked=false;try{sessionStorage.removeItem('ctr-adm')}catch(x){}cur=null;ed=null;dirty=false;el.innerHTML='';location.hash='#inicio';return}
+   const n=e.target.closest('[data-new]');if(n){if(await leave())open(null,n.dataset.new);return}
+   const it=e.target.closest('.it');if(it){if(it.dataset.id!==cur&&await leave())open(it.dataset.id);return}
+   const f=e.target.closest('#a-f button');if(f){lf=f.dataset.f;$$('#a-f button').forEach(x=>x.setAttribute('aria-pressed',x===f));renderList();return}
+  });
+  $('#a-q').addEventListener('input',e=>{lq=e.target.value.toLowerCase();renderList()});
+  renderList();renderMain();
+ };
+ const leave=async()=>!dirty||await dlg('Hay cambios sin guardar','Si sales ahora, se perderán los cambios de esta publicación.','Salir sin guardar');
+ const renderList=()=>{
+  const l=$('#a-list');if(!l)return;
+  const it=items().filter(p=>{const s=status(p.id)[1];return(lf==='all'||(lf==='pub'?s:!s))&&(!lq||(p.title||'').toLowerCase().includes(lq))});
+  l.innerHTML=it.length?it.map(p=>{const[s,c]=status(p.id);return `<button type="button" class="it ${p.sec}" data-id="${esc(p.id)}" aria-current="${p.id===cur}"><b>${esc(p.title||'Sin título')}</b><span><span class="st ${c}">${s}</span>${SEC[p.sec]} · ${esc(KIND[p.kind]||'')}</span></button>`}).join(''):`<p class="mut" style="font-size:14px;margin:8px 0">${items().length?'Nada coincide con la búsqueda.':'Aún no hay publicaciones. Empieza con «Nueva en VerifiK» o «Nueva en Puls0».'}</p>`;
+ };
+ const open=(id,sec)=>{cur=id;ed=id?JSON.parse(JSON.stringify(drafts.get(id)||posts.get(id))):blank(sec);ed.rows=ed.rows?.length?ed.rows:[{l:'',v:''}];ed.sources=ed.sources?.length?ed.sources:[{t:'',u:''}];dirty=false;pv=false;renderList();renderMain()};
+ const F=(k,label,o={})=>{const v=esc(ed[k]??'');const h=o.hint?`<small>${o.hint}</small>`:'';
+  if(o.area)return `<label>${label}${h}<textarea data-k="${k}" maxlength="20000" rows="${o.rows||4}" placeholder="${o.ph||''}">${v}</textarea></label>`;
+  return `<label>${label}${h}<input data-k="${k}" maxlength="500" type="${o.type||'text'}" value="${v}" placeholder="${o.ph||''}"></label>`};
+ const rowsHTML=(k,a,b,pa,pb)=>`<div class="rows" data-rows="${k}">${ed[k].map((r,i)=>`<div class="r"><input aria-label="${pa}" data-r="${k}" data-i="${i}" data-f="${a}" value="${esc(r[a])}" placeholder="${pa}"><input aria-label="${pb}" data-r="${k}" data-i="${i}" data-f="${b}" value="${esc(r[b])}" placeholder="${pb}"><button type="button" data-del="${k}" data-i="${i}" aria-label="Quitar fila">✕</button></div>`).join('')}</div><button type="button" class="addr" data-add="${k}">+ Añadir</button>`;
+ const form=()=>{
+  const vk=ed.sec==='vk',verif=vk&&ed.kind==='verificacion';
+  let h=`<fieldset><legend>Publicación</legend><div class="g2"><label>Sección<select data-k="sec"><option value="vk"${vk?' selected':''}>VerifiK</option><option value="pu"${vk?'':' selected'}>Puls0</option></select></label><label>Tipo<select data-k="kind">${KINDS[ed.sec].map(k=>`<option value="${k}"${ed.kind===k?' selected':''}>${KIND[k]}</option>`).join('')}</select></label></div>
+  ${F('title','Título',{ph:vk?'Ej.: No, esta foto no es de la inundación de ayer':'Ej.: La vivienda en números'})}${F('lead','Entradilla',{area:1,rows:2,hint:'Una o dos frases con la conclusión.'})}
+  <div class="g2">${F('date','Fecha de publicación',{type:'date'})}${F('author','Autoría')}</div>${F('reviewer','Revisado por',{hint:'La segunda persona que revisa antes de publicar.'})}</fieldset>`;
+  if(verif)h+=`<fieldset class="card2"><legend>La afirmación y el veredicto</legend>${F('claim','Qué se dijo',{area:1,rows:2,hint:'La afirmación literal, sin comillas.'})}<div class="g2">${F('claimant','Quién lo dijo')}${F('claimWhere','Dónde y cuándo',{ph:'Ej.: Publicación viral en X, 10 de diciembre'})}</div>
+   <div><div style="font-weight:600;font-size:14px;margin-bottom:8px">Veredicto</div><div class="vpick" role="radiogroup" aria-label="Veredicto">${V.map((v,i)=>`<label><input type="radio" name="verdict" value="${i}"${ed.verdict===i?' checked':''}><span style="${ed.verdict===i?`background:${v[1]};${i===3?'color:#fff':''}`:''}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">${IC[i]}</svg>${v[0]}</span></label>`).join('')}</div></div>
+   ${F('verdictText','El veredicto en una frase',{ph:'Ej.: Es una imagen de 2019 presentada como actual.'})}</fieldset>`;
+  if(!vk)h+=`<fieldset class="card2"><legend>El dato y el gráfico</legend><div class="g2">${F('figure','Cifra clave',{ph:'Ej.: 34 %'})}${F('figureLabel','Qué mide',{ph:'Ej.: del salario se va en alquiler'})}</div>
+   <div class="g2">${F('chartTitle','Título del gráfico')}${F('chartUnit','Unidad',{ph:'Ej.: %, €, años'})}</div><div><div style="font-weight:600;font-size:14px;margin-bottom:8px">Barras del gráfico</div>${rowsHTML('rows','l','v','Etiqueta','Valor')}</div>
+   <div class="g2">${F('dataSource','Fuente del dato',{ph:'Ej.: INE'})}${F('dataDate','Fecha del dato',{ph:'Ej.: 3.er trimestre de 2026'})}</div>${F('chartNote','Nota del gráfico',{hint:'Opcional. Por ejemplo, si los datos son provisionales.'})}</fieldset>`;
+  h+=`<fieldset><legend>${verif?'Qué dicen las fuentes':'Desarrollo'}</legend>${F('body','Texto',{area:1,rows:10,hint:'Separa los párrafos con una línea en blanco. Empieza una línea con ## para un subtítulo.'})}${verif?F('reply','Consulta al afectado',{area:1,rows:3,hint:'Qué le preguntamos, cuándo y qué respondió.'}):''}${!vk?F('limits','Limitaciones',{area:1,rows:3,hint:'Qué no dice este indicador.'}):''}</fieldset>
+  <fieldset><legend>Fuentes</legend>${rowsHTML('sources','t','u','Nombre de la fuente','Enlace (https://…)')}</fieldset>
+  <fieldset><legend>Corrección</legend><p class="mut" style="margin:-8px 0 0;font-size:14px">Rellénalo solo si corriges una pieza ya publicada. Aparecerá al inicio, con fecha y motivo.</p><div class="g2">${F('corrDate','Fecha',{type:'date'})}${F('corrText','Motivo')}</div></fieldset>`;
+  return h;
+ };
+ const renderMain=()=>{
+  const m=$('#a-main');if(!m)return;
+  if(!ed){m.innerHTML=`<div class="adm-empty"><div style="width:110px">${SYM('main','currentColor','')}</div><h2 style="font-size:28px">Elige una publicación o crea una nueva</h2><p class="mut">Cada pieza tiene su propia página en la web, con enlace propio para compartir en X e Instagram.</p></div>`;return}
+  const pub=cur&&posts.has(cur);
+  m.innerHTML=`<div class="pvbar"><div class="seg" id="a-pv"><button type="button" data-pv="0" aria-pressed="${!pv}">Editar</button><button type="button" data-pv="1" aria-pressed="${pv}">Vista previa</button></div></div><div class="adm-ed${pv?' pv':''}" id="a-ed"><form class="frm" id="a-frm" novalidate>${form()}</form><div class="pre" aria-label="Vista previa"><div class="pbar">Vista previa de la página</div><div id="a-pre"></div></div></div>
+  <div class="abar"><span class="msg" id="a-msg" role="status">${dirty?'Cambios sin guardar':''}</span><span class="sp"></span>${cur?'<button type="button" class="del" id="a-del">Eliminar</button>':''}${pub?'<button type="button" id="a-unpub">Retirar de la web</button>':''}<button type="button" id="a-save">Guardar borrador</button><button type="button" class="pri" id="a-pub">${pub?'Publicar cambios':'Publicar'}</button></div>`;
+  preview();
+  const f=$('#a-frm');
+  f.addEventListener('input',e=>{const t=e.target;
+   if(t.dataset.k){ed[t.dataset.k]=t.value}
+   else if(t.dataset.r){ed[t.dataset.r][+t.dataset.i][t.dataset.f]=t.value}
+   else if(t.name==='verdict'){ed.verdict=+t.value;$$('.vpick span').forEach((s,i)=>{s.style.background=i===ed.verdict?V[i][1]:'';s.style.color=i===ed.verdict&&i===3?'#fff':''})}
+   touch();
+   if(t.dataset.k==='sec'){ed.kind=KINDS[ed.sec][0];renderMain()} else if(t.dataset.k==='kind')renderMain();
+  });
+  f.addEventListener('click',e=>{const a=e.target.closest('[data-add]'),d=e.target.closest('[data-del]');
+   if(a){const k=a.dataset.add;ed[k].push(k==='rows'?{l:'',v:''}:{t:'',u:''});redrawRows(k);touch();ed[k].length&&f.querySelector(`[data-rows="${k}"] .r:last-child input`)?.focus()}
+   if(d){const k=d.dataset.del;ed[k].splice(+d.dataset.i,1);if(!ed[k].length)ed[k].push(k==='rows'?{l:'',v:''}:{t:'',u:''});redrawRows(k);touch()}});
+  $('#a-pv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pv=b.dataset.pv==='1';$('#a-ed').classList.toggle('pv',pv);$$('#a-pv button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  $('#a-save').onclick=()=>save(false);$('#a-pub').onclick=()=>save(true);
+  $('#a-del')&&($('#a-del').onclick=del);$('#a-unpub')&&($('#a-unpub').onclick=unpub);
+ };
+ const redrawRows=k=>{const w=$(`[data-rows="${k}"]`);const t=document.createElement('div');const[a,b,pa,pb]=k==='rows'?['l','v','Etiqueta','Valor']:['t','u','Nombre de la fuente','Enlace (https://…)'];t.innerHTML=rowsHTML(k,a,b,pa,pb);w.replaceWith(t.firstElementChild);preview()};
+ let pt;const preview=()=>{clearTimeout(pt);pt=setTimeout(()=>{const p=$('#a-pre');if(p)p.innerHTML=article(ed,true)},120)};
+ const touch=()=>{dirty=true;const m=$('#a-msg');if(m)m.textContent='Cambios sin guardar';preview()};
+ const say=t=>{const m=$('#a-msg');if(m)m.textContent=t};
+ const slug=t=>(String(t||'publicacion').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,56)||'publicacion')+'-'+Math.random().toString(36).slice(2,6);
+ const clean=()=>{const o={...ed};o.rows=(o.rows||[]).filter(r=>r.l||r.v);o.sources=(o.sources||[]).filter(s=>s.t||s.u);o.title=(o.title||'').trim();return o};
+ const check=o=>{const e=[];if(!o.title)e.push('el título');if(!o.date)e.push('la fecha');
+  if(o.sec==='vk'&&o.kind==='verificacion'){if(!o.claim)e.push('qué se dijo');if(!V[o.verdict])e.push('el veredicto')}
+  if(o.sec==='pu'&&o.kind==='ficha'&&!o.figure&&!o.rows.length)e.push('una cifra o un gráfico');
+  if((o.kind==='verificacion'||o.kind==='ficha')&&!o.sources.length)e.push('al menos una fuente');
+  if(o.sources.some(s=>s.u&&!url(s.u)))e.push('enlaces que empiecen por https://');return e};
+ let busy=false;
+ const save=async publish=>{
+  if(busy||!db)return;const o=clean();
+  if(publish){const e=check(o);if(e.length){say('Para publicar falta '+e.join(', ')+'.');return}}
+  else if(!o.title){say('Pon al menos un título para guardar.');return}
+  busy=true;say(publish?'Publicando…':'Guardando…');
+  const id=cur||slug(o.title);o.updated=Date.now();
+  try{
+   if(publish){o.publishedAt=posts.get(id)?.publishedAt||o.updated;await db.doc('posts/'+id).set(o)}
+   await db.doc('drafts/'+id).set(o);
+   cur=id;dirty=false;
+   const t=new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+   renderList();renderMain();say(publish?`Publicada a las ${t}. `:`Borrador guardado a las ${t}.`);
+   if(publish){const a=document.createElement('a');a.href='#p-'+id;a.textContent='Ver en la web';$('#a-msg').append(a)}
+  }catch(err){say('No se ha podido guardar. Comprueba tu acceso de edición e inténtalo de nuevo.')}
+  busy=false;
+ };
+ const unpub=async()=>{if(!await dlg('¿Retirar de la web?','La pieza deja de verse en la web y vuelve a borradores. Puedes publicarla de nuevo cuando quieras.','Retirar'))return;
+  try{await db.doc('posts/'+cur).delete();if(!drafts.has(cur))await db.doc('drafts/'+cur).set({...clean(),updated:Date.now()});renderList();renderMain();say('Retirada de la web.')}catch(e){say('No se ha podido retirar.')}};
+ const del=async()=>{if(!await dlg('¿Eliminar esta publicación?','Se borra el borrador y, si está publicada, también desaparece de la web. No se puede deshacer.','Eliminar'))return;
+  try{await db.doc('posts/'+cur).delete();await db.doc('drafts/'+cur).delete();cur=null;ed=null;dirty=false;renderList();renderMain()}catch(e){say('No se ha podido eliminar.')}};
+
+ /* SEO: metadatos y datos estructurados */
+ const setMeta=(title,desc,type)=>{document.title=title;
+  const m=(sel,v)=>{const el=document.querySelector(sel);if(el)el.setAttribute('content',v)};
+  m('meta[name=description]',desc);m('meta[property="og:title"]',title);m('meta[property="og:description"]',desc);m('meta[property="og:type"]',type||'website')};
+ const setLD=o=>{const el=$('#ld');if(el)el.textContent=JSON.stringify(o).replace(/</g,'\\u003c')};
+ const ORG=()=>({'@type':'NewsMediaOrganization',name:'CONTRASTE',url:CONFIG.siteUrl||location.href.split('#')[0]});
+ const RATE=[5,4,3,1,null];
+ const ldFor=p=>{const url=(CONFIG.siteUrl||location.href.split('#')[0])+'#p-'+p.id;
+  if(p.sec==='vk'&&p.kind==='verificacion'&&V[p.verdict]){const r={'@type':'Rating',alternateName:V[p.verdict][0]};if(RATE[p.verdict]){r.ratingValue=RATE[p.verdict];r.bestRating=5;r.worstRating=1}
+   const it={'@type':'Claim'};if(p.claimant)it.author={'@type':'Person',name:p.claimant};if(url(p.claimWhere))it.appearance={'@type':'CreativeWork',url:url(p.claimWhere)};
+   return {'@context':'https://schema.org','@type':'ClaimReview',url,headline:p.title,datePublished:p.date,author:ORG(),claimReviewed:p.claim,itemReviewed:it,reviewRating:r}}
+  return {'@context':'https://schema.org','@type':'Article',url,headline:p.title,description:p.lead||'',datePublished:p.date,author:p.author?{'@type':'Person',name:p.author}:ORG(),publisher:ORG()}};
+ const SEO={inicio:['CONTRASTE · Verificación y datos','Qué se dijo, qué dicen las fuentes y cómo llegamos a la conclusión.'],
+  verifik:['VerifiK · CONTRASTE','Verificaciones de bulos, afirmaciones virales y declaraciones públicas, con veredicto y fuentes.'],
+  puls0:['Puls0 · CONTRASTE','Estadísticas oficiales explicadas con gráficos, con su fuente, su fecha y sus limitaciones.'],
+  metodologia:['Metodología · CONTRASTE','Cómo elegimos qué verificar, qué significa cada veredicto y cómo corregimos.'],
+  envia:['Envíanos un bulo · CONTRASTE','Mándanos lo que quieres que comprobemos.'],
+  correcciones:['Correcciones · CONTRASTE','Política de correcciones y registro público de rectificaciones.']};
+
+ /* registro de correcciones */
+ let repFor='';
+ const renderCorr=()=>{const el=$('#corr-log'),sel=$('#e-pieza');if(!el)return;
+  const all=sorted();
+  if(!loaded)el.innerHTML=`<div class="empty">${failed?'No se han podido cargar las correcciones.':'Cargando correcciones…'}</div>`;
+  else{const c=all.filter(p=>p.corrText).sort((a,b)=>(b.corrDate||'').localeCompare(a.corrDate||''));
+   el.innerHTML=c.length?`<div class="scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Publicación</th><th>Qué se corrigió</th></tr></thead><tbody>${c.map(p=>`<tr><td>${fdate(p.corrDate)||'Sin fecha'}</td><td><a href="#p-${esc(p.id)}">${esc(p.title)}</a></td><td>${esc(p.corrText)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Todavía no hemos tenido que corregir ninguna publicación.</div>'}
+  if(sel){const v=repFor||sel.value;sel.innerHTML='<option value="">Elige la publicación</option>'+all.map(p=>`<option value="${esc(p.id)}">${esc(p.title)}</option>`).join('')+'<option value="otra">Otra, o no aparece en la lista</option>';sel.value=[...sel.options].some(o=>o.value===v)?v:''}
+ };
+ document.addEventListener('click',e=>{const a=e.target.closest('[data-rep]');if(a&&a.dataset.rep)repFor=a.dataset.rep});
+
+ /* rutas */
+ const views=$$('[data-v]'),links=$$('nav.top a');
+ const show=()=>{
+  const h=location.hash.slice(1);let key=h,navKey=h;
+  if(h.startsWith('p-')&&/^p-[a-z0-9-]{1,80}$/.test(h)){key='pub';navKey=renderPub(h.slice(2))==='pu'?'puls0':'verifik'}
+  else if(h==='admin'){adminShell()}
+  const v=views.find(x=>x.dataset.v===key)||views[0];
+  if(key!=='pub')navKey=v.dataset.v;
+  views.forEach(x=>x.classList.toggle('on',x===v));
+  links.forEach(a=>a.getAttribute('href')==='#'+navKey?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(key!=='pub'){const sm=SEO[v.dataset.v]||[(v.dataset.v==='admin'?'Redacción':'CONTRASTE')+' · CONTRASTE','Verificación y datos.'];setMeta(sm[0],sm[1]);setLD({'@context':'https://schema.org',...ORG()})}
+  window.scrollTo(0,0);
+  if(v.dataset.v==='correcciones'&&repFor){renderCorr();const r=$('#reportar');r&&r.scrollIntoView();$('#e-que')?.focus({preventScroll:true})}
+ };
+ addEventListener('hashchange',show);show();
+
+ /* conexión */
+ renderFeeds();
+ const tm=setTimeout(()=>{if(!loaded){failed=true;renderFeeds();if(location.hash.startsWith('#p-'))renderPub(location.hash.slice(3))}},10000);
+ (async()=>{
+  try{db=await claude.use('db')}catch(e){db=null}
+  try{user=await claude.use('user');canEdit=!!(user&&await user.canEdit())}catch(e){canEdit=false}
+  $('footer .adm-link')?.classList.toggle('on',canEdit);
+  if(location.hash==='#admin'&&unlocked){$('#v-admin').innerHTML='';adminShell()}
+  if(!db){ /* fuera de Claude: las publicaciones salen de contenido/publicaciones.json (se edita desde el panel) */
+   try{const r=await fetch(CONFIG.contenido,{cache:'no-cache'});if(!r.ok)throw 0;const lista=await r.json();
+    posts=new Map((Array.isArray(lista)?lista:[]).filter(x=>x&&x.id).map(x=>[x.id,norm(x)]));loaded=true;failed=false}
+   catch(e){failed=true}
+   clearTimeout(tm);renderFeeds();renderList();if(location.hash.startsWith('#p-'))renderPub(location.hash.slice(3));return}
+  db.collection('posts').onSnapshot(s=>{clearTimeout(tm);posts=new Map(s.docs.map(d=>[d.id,norm(d.data())]));loaded=true;failed=false;renderFeeds();renderList();
+    if(location.hash.startsWith('#p-'))renderPub(location.hash.slice(3))},()=>{clearTimeout(tm);failed=true;renderFeeds()});
+  if(canEdit)db.collection('drafts').onSnapshot(s=>{drafts=new Map(s.docs.map(d=>[d.id,norm(d.data())]));renderList()},()=>{});
+ })();
+
+ /* formularios: validación, antispam y envío al proveedor configurado */
+ const OKMSG={newsletter:'Gracias. Te hemos enviado un correo para confirmar la suscripción.',bulo:'Gracias. Hemos recibido tu envío y lo revisaremos.',error:'Gracias. Revisaremos el aviso y, si hay un error, lo corregiremos y quedará en el registro.',contacto:'Gracias. Te responderemos lo antes posible.'};
+ const WAIT={newsletter:60,bulo:120,error:120,contacto:120};
+ const cleanV=v=>String(v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g,'').trim();
+ const EMAIL=/^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[a-z]{2,}$/i;
+ const t0=new WeakMap();
+ $$('form[data-form]').forEach(f=>{
+  const kind=f.dataset.form,msg=f.querySelector('.fmsg');
+  const say=(t,err)=>{msg.textContent=t;msg.classList.toggle('err',!!err)};
+  f.addEventListener('focusin',()=>{if(!t0.has(f))t0.set(f,Date.now())});
+  f.addEventListener('input',e=>e.target.removeAttribute('aria-invalid'));
+  f.addEventListener('submit',async ev=>{ev.preventDefault();
+   if(f.dataset.busy)return;
+   if(f.querySelector('.hp').value){f.reset();say(OKMSG[kind]);return}
+   let bad=null,why='';
+   for(const el of f.querySelectorAll('input:not(.hp),textarea,select')){
+    const v=el.type==='checkbox'?el.checked:cleanV(el.value);let e='';
+    if(el.required&&!v)e=el.type==='checkbox'?'Tienes que aceptar la política de privacidad.':'Rellena los campos obligatorios.';
+    else if(v&&el.type==='email'&&!EMAIL.test(v))e='Escribe un correo válido.';
+    else if(v&&el.type==='url'&&!/^https:\/\/[^\s<>"]+\.[^\s<>"]+$/i.test(v))e='El enlace tiene que empezar por https://';
+    else if(v&&el.minLength>0&&v.length<el.minLength)e=`Escribe al menos ${el.minLength} caracteres.`;
+    el.toggleAttribute('aria-invalid',!!e);if(e)el.setAttribute('aria-invalid','true');
+    if(e&&!bad){bad=el;why=e}}
+   if(bad){say(why,true);bad.focus();return}
+   if(!t0.has(f)||Date.now()-t0.get(f)<3000){say('Revisa los datos y vuelve a enviarlo.',true);return}
+   let last=0;try{last=+localStorage.getItem('ctr-f-'+kind)||0}catch(e){}
+   if(Date.now()-last<WAIT[kind]*1000){say('Ya hemos recibido un envío tuyo hace un momento. Espera un poco antes de mandar otro.',true);return}
+   /* envío a la función propia de esta web, que lo reenvía firmado al panel interno */
+   const datos={};
+   for(const el of f.querySelectorAll('input:not(.hp),textarea,select'))if(el.name&&el.type!=='checkbox')datos[el.name]=cleanV(el.value);
+   datos.acepto_privacidad='si';
+   if(kind==='error'){const p=posts.get(f.querySelector('select').value);if(p)datos.titulo=p.title||''}
+   const body=kind==='newsletter'?{tipo:'suscripcion',email:datos.email||'',website:''}:{tipo:'formulario',formulario:kind,datos,website:''};
+   f.dataset.busy='1';say('Enviando…');
+   try{const r=await fetch(CONFIG.endpoint,{method:'POST',body:JSON.stringify(body),credentials:'same-origin',headers:{'Content-Type':'application/json',Accept:'application/json'}});if(!r.ok)throw 0;
+    try{localStorage.setItem('ctr-f-'+kind,String(Date.now()))}catch(e){}
+    f.reset();t0.delete(f);if(kind==='error')repFor='';say(OKMSG[kind])}
+   catch(e){say('No se ha podido enviar. Inténtalo de nuevo en unos minutos.',true)}
+   delete f.dataset.busy});
+ });
+ addEventListener('keydown',k=>{if(k.key==='Escape'&&$('#dlg').classList.contains('on'))$('#dlg-no').click()});
+}
+</script>
+</body>
+</html>

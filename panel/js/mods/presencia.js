@@ -23,6 +23,25 @@
     ECO: [['dominio', 'Dominio propio'], ['repo', 'Código en GitHub'], ['netlify', 'Publicada en Netlify'], ['enlace', 'Formularios al panel'], ['etiqueta', 'Newsletter con etiqueta'], ['incid', 'Incidencias al panel']],
     eco(s) { return { dominio: false, repo: false, netlify: false, enlace: false, etiqueta: false, incid: false, ...(s.eco || {}) }; },
     slug(s) { return s.slugEco || ({ s1: 'factoria-estudio', s2: 'factoria-lab', s3: 'contraste', s4: 'sobremesa' }[s.id]) || s.nombre.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); },
+    // Tapón «Próximamente» de cada web. Con el panel conectado (FE_CONFIG.api), el estado es real:
+    // se lee y se cambia en Netlify al momento. En modo demostración solo se simula.
+    real: () => !!(window.FE_CONFIG && window.FE_CONFIG.api),
+    taponEstado(s) {
+      if (!this.real()) return s.tapon === 'abierta' ? 'abierta' : 'cerrada';
+      const u = FE.ui;
+      if (!u.taponSt && !u.taponCargando) { u.taponCargando = 1; FE.api('tapon.estado').then(d => { u.taponSt = d.tapon || {}; }).catch(e => { u.taponSt = { _err: e.message }; }).finally(() => { u.taponCargando = 0; FE.refresh(); }); }
+      if (!u.taponSt) return 'cargando';
+      const x = u.taponSt[this.slug(s)];
+      return !x ? 'error' : x.error ? 'error' : x.estado === 'abierta' ? 'abierta' : x.estado === 'cerrada' ? 'cerrada' : 'variable';
+    },
+    taponChip(s) { const e = this.taponEstado(s); return e === 'abierta' ? '<span class="st ok">Abierta al público</span>' : e === 'cerrada' ? '<span class="st warn">Próximamente</span>' : e === 'variable' ? '<span class="st warn">Próximamente (por defecto)</span>' : e === 'cargando' ? '<span class="st info">Comprobando…</span>' : '<span class="st bad">Tapón sin conexión</span>'; },
+    taponCard(s) {
+      const e = this.taponEstado(s), abierta = e === 'abierta', err = e === 'error';
+      const msg = (FE.ui.taponSt && FE.ui.taponSt[this.slug(s)] && FE.ui.taponSt[this.slug(s)].error) || (FE.ui.taponSt && FE.ui.taponSt._err) || '';
+      return `<div class="card" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px"><div class="grow" style="flex:1;min-width:220px"><b>Tapón «Próximamente»</b> <span style="margin-left:8px">${this.taponChip(s)}</span>
+        <p class="mut" style="font-size:13px;margin-top:4px">${abierta ? 'Todo el mundo ve la web real.' : err ? 'No se puede leer el estado: ' + esc(msg || 'revisa NETLIFY_API_TOKEN en el panel.') : 'El público solo ve la página de «Próximamente». Tú la ves con tu clave de vista previa.'}${this.real() ? '' : ' (Demostración: conecta el panel para que el botón actúe de verdad.)'}</p></div>
+        <button class="btn ${abierta ? '' : 'sig'}" data-act="tapon" data-v="${abierta ? 'poner' : 'quitar'}" ${e === 'cargando' || err ? 'disabled' : ''}>${abierta ? 'Poner tapón' : 'Quitar tapón y abrir web'}</button></div>`;
+    },
     overview() {
       const u = FE.ui.webs; u.otab = u.otab || 'webs';
       if (u.otab === 'ecosistema') return this.ecosystem();
@@ -34,6 +53,7 @@
         <div class="cards">${list.map(s => `<button class="pc ar-${s.area}" data-act="open" data-v="${s.id}" style="padding-top:18px">
           <div class="site-prev" style="background:${esc(s.tema.bg)};color:${esc(s.tema.ink)}"><span class="bw"><i></i><i></i><i></i></span><span class="nm">${esc(s.nombre)}<span style="color:${esc(s.tema.acc)}">.</span></span><span class="tg">${esc(s.url.replace(/^https?:\/\//, '').slice(0, 34))}</span></div>
           <div class="top">${chip(s.area)}${this.status(s)}</div>
+          <div class="top">${this.taponChip(s)}</div>
           <div class="row"><span><b>${s.paginas.length}</b> páginas</span><span><b>${s.visitas ? nf(s.visitas) : '—'}</b> visitas</span><span><b>${s.forms.length}</b> formularios</span></div>
           <div class="row"><span>${esc(s.hosting)}</span><span>${s.deploys[0] ? 'Cambio ' + ago(s.deploys[0].ts) : 'Sin publicar'}</span></div>
           ${this.pending(s) ? `<span class="st warn">${this.pending(s)} cambios sin publicar</span>` : ''}</button>`).join('')}
@@ -65,6 +85,7 @@
       return `<div><button class="btn sm ghost" data-act="back">${ic('left')} Todas las webs</button></div>
         <div class="vhead"><div><p style="margin:0 0 8px">${chip(s.area)} <span style="margin-left:8px">${this.status(s)}</span></p><h1>${esc(s.nombre)}</h1><p><a class="link" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a> · ${esc(s.hosting)}</p></div>
           <div class="acts"><a class="btn" href="${esc(s.preview || s.url)}" target="_blank" rel="noopener">${ic('ext')} Abrir web</a><button class="btn" data-act="newpage">${ic('plus')} Página</button><button class="btn sig" data-act="publish" ${pend ? '' : 'disabled'}>${ic('rocket')} Publicar${pend ? ` ${pend} cambios` : ''}</button></div></div>
+        ${this.taponCard(s)}
         ${FE.tabs('webs', tabs, u.tab)}
         ${this['t_' + u.tab](s)}`;
     },
@@ -106,6 +127,14 @@
     readSite(box) { const d = FE.form(box); return { nombre: d.nombre, area: d.area, url: d.url, hosting: d.hosting, repo: d.repo, estado: d.estado, tema: { bg: d.bg, ink: d.ink, acc: d.acc } }; },
     act: {
       otab: b => { FE.ui.webs.otab = b.dataset.v; FE.refresh(); },
+      tapon: b => {
+        const s = FE.db.sites.find(x => x.id === FE.ui.webs.site), abrir = b.dataset.v === 'quitar';
+        FE.confirm(abrir ? `¿Quitar el tapón de «${s.nombre}»? La web quedará abierta a todo el mundo en menos de un minuto.` : `¿Poner el tapón en «${s.nombre}»? El público volverá a ver «Próximamente».`, abrir ? 'Abrir web' : 'Poner tapón', async () => {
+          if (!W.real()) return FE.mut(db => { db.sites.find(x => x.id === s.id).tapon = abrir ? 'abierta' : 'cerrada'; FE.audit(`${s.nombre}: ${abrir ? 'tapón quitado' : 'tapón puesto'} (demostración)`); }, abrir ? 'Web abierta (demostración)' : 'Tapón puesto (demostración)');
+          try { await FE.api('tapon.cambiar', { site: W.slug(s), abierta: abrir }); FE.ui.taponSt = null; FE.toast(abrir ? `${s.nombre} abierta al público` : `${s.nombre}: tapón puesto`); FE.refresh(); }
+          catch (e) { FE.toast('No se pudo cambiar: ' + e.message); }
+        });
+      },
       ecoguide: () => FE.modal({ title: 'Cómo conectar las webs por dentro', wide: true, body: `<ol style="list-style:decimal;padding-left:20px;display:grid;gap:10px">${['Sube cada web a su propio repositorio privado en GitHub.', 'Crea en una sola cuenta de Netlify un sitio por web, más uno para el panel, y conecta cada uno con su repositorio.', 'Pon a cada web su propio dominio. El panel va en admin.factoriaestudio.com.', 'Copia en cada web el kit del ecosistema: la función «enlace» y el archivo js/enlace.js, y marca sus formularios con data-enlace.', 'Genera un secreto por web y ponlo en la web (FE_HUB_SECRET) y en el panel (FE_SECRET_…).', 'En Mailchimp usa una sola audiencia. El panel etiqueta cada alta con el nombre de su web.', 'Añade en el panel las claves de Netlify, GitHub, Mailchimp y Holded, y activa el acceso con doble factor.'].map(t => `<li>${t}</li>`).join('')}</ol><p class="note">La guía completa, con cada clic, está en ecosistema/GUIA.md, en los archivos del proyecto.</p>`, foot: '<button class="btn sig" data-close>Entendido</button>' }),
       open: b => FE.go('webs', { site: b.dataset.v, tab: 'paginas' }), back: () => { FE.ui.webs.site = null; FE.refresh(); }, tab: b => { FE.ui.webs.tab = b.dataset.v; FE.refresh(); },
       add: () => W.editSite(), page: (b, e) => { e.stopPropagation(); W.editPage(FE.ui.webs.site, b.dataset.v); }, newpage: () => W.editPage(FE.ui.webs.site),

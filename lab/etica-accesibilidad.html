@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA ética y accesibilidad · Factoría Lab</title>
+<meta name="claude:search" content="Web base de una consultora para autónomos y pequeñas empresas, con páginas de inicio, servicios, método, sobre nosotros y contacto. Destaca un diagnóstico de seis áreas con precio cerrado y un test de pre-diagnóstico. Estética clara y sobria con retícula de módulos cuadrados y un acento azul, con modo claro y oscuro.">
+<meta name="description" content="Nuestros compromisos de uso ético de la IA y declaración de accesibilidad.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>
+  // Tema antes de pintar: preferencia guardada o la del sistema
+  (function () { var t = null; try { t = localStorage.getItem('fl-tema'); } catch (e) {}
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+    document.documentElement.dataset.tema = t; })();
+</script>
+<link rel="stylesheet" href="css/fonts.css?v=11">
+<link rel="stylesheet" href="css/styles.css?v=12">
+<link rel="stylesheet" href="css/extras.css?v=2">
+</head>
+<body data-feat="faqs recomendado etica presupuesto radiografia crisis portfolio observatorio">
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="index.html" class="brand" aria-label="Factoría Lab, inicio">
+      <img class="logo-claro" src="assets/logo-positivo.svg" alt="Factoría Lab" width="150" height="44">
+      <img class="logo-oscuro" src="assets/logo-negativo.svg" alt="" width="150" height="44">
+    </a>
+    <button type="button" class="burger" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    <nav aria-label="Principal" id="nav">
+      <a href="index.html">Inicio</a><a href="servicios.html">Servicios</a><a href="nosotros.html">Sobre nosotros</a><a href="metodo.html">Método</a>
+      <a href="contacto.html" class="btn sm">Hablemos</a>
+    </nav>
+    <button type="button" class="theme" id="tema" aria-label="Cambiar a modo oscuro" title="Modo claro / oscuro">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="phead">
+  <div class="wrap">
+    <p class="tag"><span class="sq"></span>Compromisos</p>
+    <h1>IA ética y accesibilidad.</h1>
+    <p class="lead">Cómo usamos la inteligencia artificial y qué hacemos para que esta web la pueda usar cualquier persona.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap legal-doc">
+    <h2>Uso ético de la inteligencia artificial</h2>
+    <p>Usamos herramientas de IA para trabajar más rápido y mejor, nunca para sustituir el criterio profesional. Estos son nuestros compromisos:</p>
+    <ol>
+      <li><b>Revisión humana siempre.</b> Ningún texto, imagen, informe o mensaje generado con ayuda de IA se entrega o se publica sin que una persona lo revise.</li>
+      <li><b>Ninguna automatización envía nada sin aprobación.</b> Los flujos que montamos proponen; las personas deciden.</li>
+      <li><b>Tus datos no entrenan modelos.</b> Solo usamos herramientas configuradas para no reutilizar tu información y compartimos el mínimo necesario.</li>
+      <li><b>Transparencia.</b> Te decimos qué partes de un trabajo se han hecho con apoyo de IA cuando sea relevante, y etiquetamos el contenido sintético cuando la ley o el contexto lo piden.</li>
+      <li><b>Sin suplantaciones.</b> No creamos voces, imágenes ni vídeos que imiten a personas reales sin su consentimiento expreso, ni contenido engañoso en campañas, tampoco en las políticas.</li>
+      <li><b>Sin datos ni testimonios inventados.</b> Separamos lo medido de lo estimado. Los casos de nuestro simulador están marcados como simulados.</li>
+      <li><b>Cumplimiento.</b> Seguimos el Reglamento europeo de inteligencia artificial y la normativa de protección de datos, y revisamos estos compromisos cada año.</li>
+    </ol>
+    <p class="small muted">En esta web no hay ningún sistema de IA que tome decisiones sobre ti. La calculadora de presupuesto y la radiografía usan reglas y ponderaciones fijas que explicamos en cada página.</p>
+
+    <h2>Declaración de accesibilidad</h2>
+    <p>Queremos que esta web sea accesible para cualquier persona, con independencia de sus capacidades o del dispositivo que use. Tomamos como referencia las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2, nivel AA.</p>
+    <h3>Situación actual</h3>
+    <p>Según nuestra propia revisión, la web es <b>parcialmente conforme</b> con WCAG 2.2 AA. Todavía no ha pasado una auditoría externa.</p>
+    <h3>Qué hemos hecho</h3>
+    <ul>
+      <li>Modo claro y oscuro, con contrastes de texto revisados.</li>
+      <li>Navegación completa con teclado y foco visible.</li>
+      <li>Textos alternativos en imágenes, etiquetas en todos los formularios y avisos de estado para lectores de pantalla.</li>
+      <li>Animaciones que se desactivan si tu sistema pide reducir el movimiento.</li>
+      <li>Diseño adaptable a móvil y ampliación de texto hasta el 200 % sin perder contenido.</li>
+    </ul>
+    <h3>Limitaciones conocidas</h3>
+    <ul>
+      <li>Algunos documentos descargables pueden no ser plenamente accesibles. Si necesitas uno en otro formato, te lo enviamos.</li>
+      <li>El asistente de citas funciona con JavaScript. Si no puedes usarlo, escríbenos y te damos cita por correo.</li>
+    </ul>
+    <h3>¿Has encontrado una barrera?</h3>
+    <p>Escríbenos a <a href="mailto:hola@factorialab.es?subject=Accesibilidad">hola@factorialab.es</a> indicando la página y el problema. Te respondemos en un máximo de 5 días laborables con una solución o una alternativa.</p>
+    <p class="small muted">Declaración preparada el 14 de diciembre de 2026. La revisamos cada vez que cambia la web y, como mínimo, una vez al año.</p>
+    <p class="pf"><span class="sq" aria-hidden="true"></span><span><b>Esta web es nuestro portfolio.</b> Publicar compromisos verificables es la base de la reputación: lo que prometes, por escrito y a la vista.</span></p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a href="index.html" class="brand" aria-label="Factoría Lab, inicio">
+      <img class="logo-claro" src="assets/logo-positivo.svg" alt="Factoría Lab" width="140" height="41">
+      <img class="logo-oscuro" src="assets/logo-negativo.svg" alt="" width="140" height="41">
+    </a>
+    <p class="muted">Una marca de Factoría Estudio.</p>
+    <a href="cliente.html" class="foot-cli">Área de cliente</a>
+    <nav aria-label="Recursos" class="recursos"><a href="faqs.html">FAQs</a><a href="radiografia.html">Radiografía gratuita</a><a href="observatorio.html">Observatorio</a><a href="crisis.html">Sala de crisis</a><a href="etica-accesibilidad.html">IA ética y accesibilidad</a></nav>
+    <nav aria-label="Legal" class="legal"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a><a href="admin.html" rel="nofollow">Acceso interno</a><button type="button" class="linkbtn" data-cookies>Configurar cookies</button></nav>
+  </div>
+</footer>
+
+<script src="js/main.js?v=13"></script>
+<script src="js/extras.js?v=2"></script>
+
+</body>
+</html>

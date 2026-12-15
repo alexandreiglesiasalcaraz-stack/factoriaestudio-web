@@ -85,6 +85,8 @@
     reset() { FE.db = window.FE_SEED(); store.save(); }
   };
   FE.db = store.load() || window.FE_SEED();
+  // Las webs que antes vivían como vista previa en Claude ahora están en Netlify: se actualiza su dirección
+  (() => { const seed = window.FE_SEED(); for (const s of FE.db.sites || []) { const n = seed.sites.find(x => x.id === s.id); if (n && /claude\.ai\/artifact\//.test(s.url || '') && !/claude\.ai/.test(n.url)) Object.assign(s, { url: n.url, preview: n.preview, hosting: n.hosting, repo: n.repo }); } })();
   const undoStack = [];
   // Cambia datos, guarda, repinta y ofrece deshacer
   FE.mut = (fn, label, opts = {}) => {

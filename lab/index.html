@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factoría Lab</title>
+<meta name="claude:search" content="Web base de una consultora para autónomos y pequeñas empresas, con páginas de inicio, servicios, método, sobre nosotros y contacto. Destaca un diagnóstico de seis áreas con precio cerrado y un test de pre-diagnóstico. Estética clara y sobria con retícula de módulos cuadrados y un acento azul, con modo claro y oscuro.">
+<meta name="description" content="Consultoría de estrategia, comunicación, gestión e IA para autónomos y pequeñas empresas.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>
+  // Tema antes de pintar: preferencia guardada o la del sistema
+  (function () { var t = null; try { t = localStorage.getItem('fl-tema'); } catch (e) {}
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+    document.documentElement.dataset.tema = t; })();
+</script>
+<link rel="stylesheet" href="css/fonts.css?v=11">
+<link rel="stylesheet" href="css/styles.css?v=12">
+<link rel="stylesheet" href="css/extras.css?v=2">
+</head>
+<body data-feat="faqs recomendado etica presupuesto radiografia crisis portfolio observatorio">
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="index.html" class="brand" aria-label="Factoría Lab, inicio">
+      <img class="logo-claro" src="assets/logo-positivo.svg" alt="Factoría Lab" width="150" height="44">
+      <img class="logo-oscuro" src="assets/logo-negativo.svg" alt="" width="150" height="44">
+    </a>
+    <button type="button" class="burger" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    <nav aria-label="Principal" id="nav">
+      <a href="index.html" aria-current="page">Inicio</a><a href="servicios.html">Servicios</a><a href="nosotros.html">Sobre nosotros</a><a href="metodo.html">Método</a>
+      <a href="contacto.html" class="btn sm">Hablemos</a>
+    </nav>
+    <button type="button" class="theme" id="tema" aria-label="Cambiar a modo oscuro" title="Modo claro / oscuro">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <p class="tag"><span class="sq"></span>Consultoría para negocios</p>
+      <h1>Primero, lo que importa.</h1>
+      <p class="lead">Revisamos seis áreas de tu negocio, te decimos qué mejorar primero y lo convertimos en un plan que puedes ejecutar con tus recursos.</p>
+      <div class="ctas">
+        <a href="servicios.html#diagnostico" class="btn">Conoce el Diagnóstico 360°</a>
+        <a href="contacto.html#test" class="btn ghost">Pre-diagnóstico gratis</a>
+      </div>
+      <p class="pf"><span class="sq" aria-hidden="true"></span><span><b>Esta web es nuestro portfolio.</b> Un mensaje, una prioridad y un siguiente paso: esta portada es comunicación estratégica aplicada.</span></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="grid9">
+        <div class="m"><span>Negocio</span></div>
+        <div class="m"><span>Gestión</span></div>
+        <div class="m"><span>Ventas</span></div>
+        <div class="m"><span>Comunicación</span></div>
+        <div class="m"><span>Digital</span></div>
+        <div class="e"></div>
+        <div class="m"><span>Finanzas</span></div>
+        <div class="e"></div>
+        <div class="m s"><span>Prioridad</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="band" id="historia">
+  <div class="wrap">
+    <div class="head sim-head">
+      <div><p class="tag"><span class="sq"></span>Tu historia</p><h2>Conocemos esta historia.</h2></div>
+      <p class="lead">Casi todos los negocios y proyectos que nos llaman han vivido estos tres momentos. El tercero es el que cambia las cosas.</p>
+    </div>
+    <ol class="story">
+      <li><span class="mono">01 · El comienzo</span><b>Empezaste por algo que sabes hacer muy bien.</b><p>Al principio, la energía lo cubre todo: clientes, papeles, redes y números.</p></li>
+      <li><span class="mono">02 · El nudo</span><b>Un día, todo pesa a la vez.</b><p>Trabajas más que nunca, pero no sabes qué mover primero. Todo parece urgente y nada termina de avanzar.</p></li>
+      <li><span class="mono">03 · El giro</span><b>Ahí entramos nosotros.</b><p>Escuchamos, ordenamos seis áreas y te damos las cinco acciones que más impacto tienen. Lo demás puede esperar.</p></li>
+    </ol>
+    <p class="small" style="margin-top:20px"><a href="nosotros.html" class="lnk">Por qué existe Factoría Lab →</a></p>
+  </div>
+</section>
+
+<section class="band alt" id="simulaciones">
+  <div class="wrap">
+    <div class="head sim-head">
+      <div>
+        <p class="tag"><span class="sq"></span>Simulaciones</p>
+        <h2>Mira cómo lo resolveríamos.</h2>
+      </div>
+      <p class="lead">Elige un servicio y pulsa Simular. Te planteamos el problema de un cliente simulado y te enseñamos, paso a paso, qué descubriríamos, cómo trabajaríamos y qué mediríamos.</p>
+    </div>
+    <div class="sim-stats" aria-label="El simulador en cifras">
+      <div><b id="sim-total">68</b><span>casos simulados</span></div>
+      <div><b id="sim-serv">7</b><span>tipos de servicio</span></div>
+      <div><b>15 min</b><span>para hablar del tuyo</span></div>
+      <a href="contacto.html#cita" class="btn ghost" data-cta="sim-top">Reservar llamada <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="sim" id="sim">
+      <div class="sim-bar">
+        <div class="chips" role="radiogroup" aria-label="Servicio a simular" id="sim-chips"></div>
+        <button type="button" class="btn" id="sim-go">Simular</button>
+      </div>
+      <div class="sim-out" id="sim-out" aria-live="polite"></div>
+    </div>
+    <p class="small muted sim-note">Casos simulados con fines ilustrativos. Los indicadores son objetivos de ejemplo, no resultados de clientes reales.</p>
+    <p class="pf"><span class="sq" aria-hidden="true"></span><span><b>Esta web es nuestro portfolio.</b> El simulador es nuestro método en acción: detectar, priorizar, implementar y medir.</span></p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="doors">
+      <a href="servicios.html" class="door"><span class="mono muted">Servicios</span><b>Del diagnóstico a la ejecución</b><span class="arrow">→</span></a>
+      <a href="metodo.html" class="door"><span class="mono muted">Método</span><b>Detectar, priorizar, implementar y medir</b><span class="arrow">→</span></a>
+      <a href="nosotros.html" class="door"><span class="mono muted">Sobre nosotros</span><b>Criterio de quien ha dirigido un negocio</b><span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+<section class="band cta">
+  <div class="wrap cta-in">
+    <h2>¿Hablamos de tu negocio?</h2>
+    <a href="contacto.html" class="btn">Hablemos</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a href="index.html" class="brand" aria-label="Factoría Lab, inicio">
+      <img class="logo-claro" src="assets/logo-positivo.svg" alt="Factoría Lab" width="140" height="41">
+      <img class="logo-oscuro" src="assets/logo-negativo.svg" alt="" width="140" height="41">
+    </a>
+    <p class="muted">Una marca de Factoría Estudio.</p>
+    <a href="cliente.html" class="foot-cli">Área de cliente</a>
+    <nav aria-label="Recursos" class="recursos"><a href="faqs.html">FAQs</a><a href="radiografia.html">Radiografía gratuita</a><a href="observatorio.html">Observatorio</a><a href="crisis.html">Sala de crisis</a><a href="etica-accesibilidad.html">IA ética y accesibilidad</a></nav>
+    <nav aria-label="Legal" class="legal"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a><a href="admin.html" rel="nofollow">Acceso interno</a><button type="button" class="linkbtn" data-cookies>Configurar cookies</button></nav>
+  </div>
+</footer>
+
+<script src="js/simulaciones.js?v=12"></script>
+<script src="js/main.js?v=13"></script>
+<script src="js/extras.js?v=2"></script>
+
+</body>
+</html>

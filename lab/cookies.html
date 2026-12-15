@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cookies · Factoría Lab</title>
+<meta name="claude:search" content="Web base de una consultora para autónomos y pequeñas empresas, con páginas de inicio, servicios, método, sobre nosotros y contacto. Destaca un diagnóstico de seis áreas con precio cerrado y un test de pre-diagnóstico. Estética clara y sobria con retícula de módulos cuadrados y un acento azul, con modo claro y oscuro.">
+<meta name="description" content="Política de cookies de Factoría Lab.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>
+  // Tema antes de pintar: preferencia guardada o la del sistema
+  (function () { var t = null; try { t = localStorage.getItem('fl-tema'); } catch (e) {}
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+    document.documentElement.dataset.tema = t; })();
+</script>
+<link rel="stylesheet" href="css/fonts.css?v=11">
+<link rel="stylesheet" href="css/styles.css?v=12">
+<link rel="stylesheet" href="css/extras.css?v=2">
+</head>
+<body data-feat="faqs recomendado etica presupuesto radiografia crisis portfolio observatorio">
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="index.html" class="brand" aria-label="Factoría Lab, inicio">
+      <img class="logo-claro" src="assets/logo-positivo.svg" alt="Factoría Lab" width="150" height="44">
+      <img class="logo-oscuro" src="assets/logo-negativo.svg" alt="" width="150" height="44">
+    </a>
+    <button type="button" class="burger" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    <nav aria-label="Principal" id="nav">
+      <a href="index.html">Inicio</a><a href="servicios.html">Servicios</a><a href="nosotros.html">Sobre nosotros</a><a href="metodo.html">Método</a>
+      <a href="contacto.html" class="btn sm">Hablemos</a>
+    </nav>
+    <button type="button" class="theme" id="tema" aria-label="Cambiar a modo oscuro" title="Modo claro / oscuro">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="phead">
+  <div class="wrap">
+    <p class="tag"><span class="sq"></span>Legal</p>
+    <h1>Política de cookies</h1>
+    <p class="lead">Qué cookies y tecnologías similares usamos y cómo gestionarlas.</p>
+  </div>
+</section><section class="band">
+  <div class="wrap legal-doc">
+    <p class="note-legal">Borrador para revisar con asesoría jurídica antes de publicar. Los datos entre corchetes están pendientes.</p>
+    <p class="mono muted">Última actualización: diciembre de 2026</p>
+    
+<h2>1. Qué son las cookies</h2>
+<p>Las cookies y tecnologías similares, como el almacenamiento local del navegador, son pequeños archivos o datos que un sitio guarda en tu dispositivo para que funcione, recordar tus preferencias o, con tu permiso, medir su uso.</p>
+
+<h2>2. Qué usamos en este sitio</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Nombre</th><th>Tipo</th><th>Finalidad</th><th>Duración</th><th>Titular</th></tr></thead>
+<tbody>
+<tr><td>fl-consent</td><td>Técnica (almacenamiento local)</td><td>Guardar tu elección sobre cookies</td><td>12 meses</td><td>Propia</td></tr>
+<tr><td>fl-tema</td><td>Preferencia (almacenamiento local)</td><td>Recordar si prefieres el modo claro u oscuro</td><td>Hasta que lo borres</td><td>Propia</td></tr>
+<tr><td>fl-citas</td><td>Técnica (almacenamiento local)</td><td>Guardar en tu navegador la cita que reservas con el asistente, para no ofrecer el mismo hueco dos veces</td><td>Hasta que lo borres</td><td>Propia</td></tr>
+<tr><td>fl-cli, fl-cli-demo</td><td>Técnica (almacenamiento de sesión y local)</td><td>Mantener abierta tu sesión en el área de cliente y recordar tus mensajes y recursos guardados</td><td>La sesión, hasta cerrar la pestaña; el resto, hasta que lo borres</td><td>Propia</td></tr>
+<tr><td>fl-persona</td><td>Preferencia (almacenamiento local)</td><td>Recordar si has adaptado la web con «Pensar como…» para mostrarte primero lo que te interesa</td><td>Hasta que lo borres o vuelvas a la versión general</td><td>Propia</td></tr>
+<tr><td>fl-stats</td><td>Analítica (almacenamiento local)</td><td>Contar visitas, clics y simulaciones para mejorar la web. Solo se activa si aceptas las analíticas y no se comparte con terceros</td><td>Hasta que lo borres; máximo 3.000 eventos</td><td>Propia</td></tr>
+</tbody></table></div>
+<p>Las técnicas y de preferencia son necesarias o las pides tú, por lo que no requieren consentimiento. La analítica solo se activa si la aceptas en el aviso de cookies. No usamos cookies publicitarias ni de terceros. Si en el futuro las incorporamos, solo se activarán con tu permiso y las añadiremos a esta tabla.</p>
+<p>Las tipografías se sirven desde nuestro propio servidor: la web no conecta con Google ni con otros terceros para mostrarlas.</p>
+
+<h2>3. Cómo gestionar tu consentimiento</h2>
+<p>Al entrar por primera vez te mostramos un aviso para aceptar, rechazar o configurar las cookies opcionales. Puedes cambiar tu elección cuando quieras desde el enlace «Configurar cookies» del pie de página o con este botón:</p>
+<p><button type="button" class="btn ghost" data-cookies>Configurar cookies</button></p>
+<p>También puedes borrar o bloquear las cookies desde la configuración de tu navegador (Chrome, Firefox, Safari o Edge). Si bloqueas las técnicas, puede que algunas partes del sitio no funcionen bien.</p>
+
+<h2>4. Actualizaciones</h2>
+<p>Revisaremos esta política cuando cambien las cookies que usamos. Pediremos de nuevo tu consentimiento si añadimos cookies opcionales y, en todo caso, cada 12 meses.</p>
+
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a href="index.html" class="brand" aria-label="Factoría Lab, inicio">
+      <img class="logo-claro" src="assets/logo-positivo.svg" alt="Factoría Lab" width="140" height="41">
+      <img class="logo-oscuro" src="assets/logo-negativo.svg" alt="" width="140" height="41">
+    </a>
+    <p class="muted">Una marca de Factoría Estudio.</p>
+    <a href="cliente.html" class="foot-cli">Área de cliente</a>
+    <nav aria-label="Recursos" class="recursos"><a href="faqs.html">FAQs</a><a href="radiografia.html">Radiografía gratuita</a><a href="observatorio.html">Observatorio</a><a href="crisis.html">Sala de crisis</a><a href="etica-accesibilidad.html">IA ética y accesibilidad</a></nav>
+    <nav aria-label="Legal" class="legal"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a><a href="admin.html" rel="nofollow">Acceso interno</a><button type="button" class="linkbtn" data-cookies>Configurar cookies</button></nav>
+  </div>
+</footer>
+
+<script src="js/main.js?v=13"></script>
+<script src="js/extras.js?v=2"></script>
+
+</body>
+</html>

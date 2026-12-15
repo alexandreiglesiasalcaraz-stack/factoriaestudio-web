@@ -7,6 +7,9 @@ Cada carpeta se publica como un sitio aparte de Netlify, desde este mismo reposi
 |---|---|---|---|
 | `web/` | Web pública (ES + EN), newsletter con Mailchimp, incidencias | Base directory: `web` | factoriaestudio.com |
 | `panel/` | Panel superadmin (privado, sin indexar; publica `panel/dist`) | Base directory: `panel` | admin.factoriaestudio.com |
+| `lab/` | Factoría Lab (web propia, formularios al panel) | Base directory: `lab` · proyecto `factoria-lab` | factoria-lab.netlify.app |
+| `contraste/` | Contraste (publicaciones en `contenido/publicaciones.json`) | Base directory: `contraste` · proyecto `contraste-web` | contraste-web.netlify.app |
+| `sobremesa/` | Sobremesa (episodios en `episodios/lista.json`) | Base directory: `sobremesa` · proyecto `sobremesa-web` | sobremesa-web.netlify.app |
 | `ecosistema/` | Guía de puesta en marcha y kit para conectar cada web con el panel | no se publica | |
 | `tools/` | `build_en.py`: genera `web/en/` a partir de las páginas en español | no se publica | |
 
@@ -40,3 +43,20 @@ Lo hace `web/netlify/edge-functions/tapon.js`. Variables del sitio de la web en 
 - `CLAVE_VISTA_PREVIA`: una clave larga (12 caracteres o más). Para ver la web real, abre
   `https://<dominio>/?vista=<clave>`; queda guardado 30 días en ese navegador. `?vista=salir` lo quita.
 - `SITIO_PUBLICO = si`: quita el tapón y abre la web a todo el mundo (después, volver a publicar).
+
+### Las cuatro webs
+
+`web/`, `lab/`, `contraste/` y `sobremesa/` llevan el mismo tapón (`netlify/edge-functions/tapon.js`), cada una con su
+propia marca y sin mencionar a las demás. Se quita y se pone desde el panel (Webs › la web › Tapón): el panel lo guarda
+en los Netlify Blobs de esa web y el cambio se nota en menos de un minuto, sin volver a publicar. Para que el botón funcione,
+el panel necesita `NETLIFY_API_TOKEN` y `api: '/.netlify/functions'` en `panel/js/config.js` (ver `ecosistema/GUIA.md`).
+La variable `SITIO_PUBLICO = si` sigue funcionando si el panel no ha tocado esa web.
+
+En `lab/`, `contraste/` y `sobremesa/`, `build.mjs` copia los archivos públicos a `dist/` y escribe `dist/_headers` con
+la política de seguridad: los scripts en línea de las páginas se permiten por su huella, que se recalcula en cada publicación.
+Sus formularios van a su propia función `enlace` (kit del ecosistema), que los reenvía firmados al panel; necesitan
+`FE_SITE_ID`, `FE_HUB_URL` y `FE_HUB_SECRET` en cada sitio.
+
+Contraste y Sobremesa guardaban sus publicaciones en la base de datos de la vista previa de Claude. En Netlify las leen de
+`contraste/contenido/publicaciones.json` y `sobremesa/episodios/lista.json` (mismo formato que los documentos de esa base de
+datos, con su `id`), que se editan desde el panel o en GitHub. Su editor interno (`#admin`) solo guarda dentro de Claude.

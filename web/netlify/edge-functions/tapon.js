@@ -3,10 +3,23 @@
 // (sin indexar). La web real sigue publicada debajo y la puede ver quien tenga la clave de vista previa:
 //   https://<dominio>/?vista=<CLAVE_VISTA_PREVIA>   → guarda una cookie 30 días y enseña la web real
 //   https://<dominio>/?vista=salir                  → borra la cookie y vuelve al tapón
-// Para abrir la web al público: en Netlify, variable SITIO_PUBLICO = si, y volver a publicar.
+// Cómo se abre la web (lo primero que haya manda):
+//   1. El interruptor del panel (Webs › Factoría Estudio › Tapón). Se guarda en Netlify Blobs de este sitio,
+//      almacén «ajustes», clave «tapon»: "abierta" o "cerrada". Cambia al momento, sin volver a publicar.
+//   2. La variable de entorno SITIO_PUBLICO = si (y volver a publicar).
+import { getStore } from '@netlify/blobs';
 
 const COOKIE = 'fe_vista';
 const LIBRES = [/^\/fonts\//, /^\/favicon\.svg$/];
+
+let cache = { v: null, t: 0 };
+async function interruptor() {
+  if (Date.now() - cache.t < 20000) return cache.v;
+  let v = null;
+  try { v = await getStore('ajustes').get('tapon'); } catch {}
+  cache = { v, t: Date.now() };
+  return v;
+}
 
 const hash = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('fe-vista:' + t)))]
   .map(b => b.toString(16).padStart(2, '0')).join('');
@@ -18,7 +31,9 @@ const privado = res => {
 };
 
 export default async (request, context) => {
-  if ((Netlify.env.get('SITIO_PUBLICO') || '').toLowerCase() === 'si') return; // web abierta: no hace nada
+  const estado = await interruptor();
+  if (estado === 'abierta') return; // abierta desde el panel
+  if (estado !== 'cerrada' && (Netlify.env.get('SITIO_PUBLICO') || '').toLowerCase() === 'si') return; // abierta por variable
 
   const url = new URL(request.url);
   const clave = Netlify.env.get('CLAVE_VISTA_PREVIA') || '';

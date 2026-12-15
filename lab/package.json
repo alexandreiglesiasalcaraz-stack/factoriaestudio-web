@@ -1,0 +1,9 @@
+{
+  "name": "lab-web",
+  "private": true,
+  "type": "module",
+  "description": "Factoría Lab. Las dependencias solo las usan las funciones de Netlify.",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}
