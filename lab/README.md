@@ -78,3 +78,8 @@ Para producción: autenticación en servidor (por ejemplo Supabase, Firebase o u
 - Panel › Incidencias: tickets INC-AAAA-NNN con tipo, origen, prioridad P1-P4 y sus plazos de primera respuesta y resolución, estados (Abierto, En análisis, En curso, Pendiente de cliente, Resuelto, Cerrado), responsable, historial y cierre con causa raíz, acción correctora y satisfacción.
 - Panel › Quality: los 8 indicadores con su objetivo, momentos Q1-Q4, evaluaciones por servicio con el checklist Q2 de 8 puntos y la encuesta Q3 (enlace de correo listo), seguimientos a 90 días y acciones de mejora (Abierta, En curso, Cerrada, Verificada).
 - Términos y umbrales iguales a los del documento «Sistema Quality de Factoría Lab».
+
+## Panel de Factoría (diciembre 2026)
+- La administración (CRM, procesos, documentos, horas, facturas, incidencias y Quality) ya no está en esta web:
+  vive dentro del panel de administración de Factoría (`panel/sub/lab/`) y sus datos se guardan en el servidor.
+- Los formularios de esta web se envían a su función `enlace` y llegan al panel (Webs › Factoría Lab › Formularios).

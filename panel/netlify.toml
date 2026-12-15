@@ -1,6 +1,6 @@
 # Panel de control · admin.factoriaestudio.com (sitio de Netlify aparte de las webs públicas)
 [build]
-  command = "rm -rf dist && mkdir dist && cp -r index.html favicon.svg robots.txt css js fonts dist/"
+  command = "rm -rf dist && mkdir dist && cp -r index.html favicon.svg robots.txt css js fonts sub dist/"
   publish = "dist"
   functions = "netlify/functions"
 

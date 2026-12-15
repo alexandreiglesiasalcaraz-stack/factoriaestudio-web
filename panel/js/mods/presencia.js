@@ -81,10 +81,11 @@
     },
     site(s, u) {
       const pend = this.pending(s);
-      const tabs = [['paginas', 'Páginas', s.paginas.length], ['formularios', 'Formularios', s.forms.length], ['despliegues', 'Publicaciones'], ['seo', 'SEO'], ['conexion', 'Conexión interna'], ['ajustes', 'Ajustes']];
+      const tabs = this.tabsDe ? this.tabsDe(s) : [['paginas', 'Páginas', s.paginas.length], ['formularios', 'Formularios', s.forms.length], ['despliegues', 'Publicaciones'], ['seo', 'SEO'], ['conexion', 'Conexión interna'], ['ajustes', 'Ajustes']];
+      if (!tabs.some(t => t[0] === u.tab)) u.tab = tabs[0][0];
       return `<div><button class="btn sm ghost" data-act="back">${ic('left')} Todas las webs</button></div>
         <div class="vhead"><div><p style="margin:0 0 8px">${chip(s.area)} <span style="margin-left:8px">${this.status(s)}</span></p><h1>${esc(s.nombre)}</h1><p><a class="link" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a> · ${esc(s.hosting)}</p></div>
-          <div class="acts"><a class="btn" href="${esc(s.preview || s.url)}" target="_blank" rel="noopener">${ic('ext')} Abrir web</a><button class="btn" data-act="newpage">${ic('plus')} Página</button><button class="btn sig" data-act="publish" ${pend ? '' : 'disabled'}>${ic('rocket')} Publicar${pend ? ` ${pend} cambios` : ''}</button></div></div>
+          <div class="acts"><a class="btn" href="${esc(s.preview || s.url)}" target="_blank" rel="noopener">${ic('ext')} Abrir web</a>${this.tabsDe ? '' : `<button class="btn" data-act="newpage">${ic('plus')} Página</button><button class="btn sig" data-act="publish" ${pend ? '' : 'disabled'}>${ic('rocket')} Publicar${pend ? ` ${pend} cambios` : ''}</button>`}</div></div>
         ${this.taponCard(s)}
         ${FE.tabs('webs', tabs, u.tab)}
         ${this['t_' + u.tab](s)}`;

@@ -54,7 +54,8 @@
     if (API) {
       msg.textContent = t('Enviando…', 'Sending…');
       try {
-        const res = await fetch(API + '/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, website: (document.getElementById('nl-web') || {}).value || '' }) });
+        // Alta con la etiqueta de esta web y doble confirmación, a través de la función «enlace» (kit del ecosistema)
+        const res = await fetch(API + '/enlace', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tipo: 'suscripcion', email, website: (document.getElementById('nl-web') || {}).value || '' }) });
         if (!res.ok) throw new Error(res.status);
         form.reset();
         msg.textContent = t('Casi está: revisa tu correo y confirma la suscripción.', 'Almost there: check your inbox and confirm your subscription.');

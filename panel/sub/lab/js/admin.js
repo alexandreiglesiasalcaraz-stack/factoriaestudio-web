@@ -1,8 +1,7 @@
-// Factoría Lab · Administración (prototipo)
-// IMPORTANTE: la contraseña se comprueba en el navegador y los datos se guardan en este
-// navegador (localStorage + IndexedDB). Sirve como base de trabajo y para estandarizar el
-// proceso; antes de guardar datos reales de clientes hay que moverlo a un servidor con
-// autenticación de verdad (ver README).
+// Factoría Lab · Gestión interna (dentro del panel de administración de Factoría)
+// El acceso lo da la sesión del panel (comprobada en el servidor) y los datos («fl-crm») se guardan
+// en el servidor del panel con js/nube.js. Solo los archivos adjuntos (IndexedDB «fl-docs») se quedan
+// en el navegador donde se suben.
 {
   // ---------------- Acceso ----------------
   const HASH = '043066daf2109523a7490d4bfad4766da5719950a2b5f96d192fc0537e84f32a'; // SHA-256 de la contraseña provisional
@@ -180,7 +179,7 @@
           <button class="btn ghost sm" id="salir">Salir</button>
         </div>
       </div>
-      <p class="adm-warn">Prototipo: los datos se guardan solo en este navegador y la contraseña no es una protección real. No introduzcas datos reales de clientes hasta conectarlo a un servidor seguro.</p>
+      <p class="adm-warn">Los datos se guardan en el servidor del panel, con una copia diaria. Los archivos adjuntos se quedan en este navegador: descárgalos o haz una copia de seguridad.</p>
       <div id="adm-view"></div>
       <div class="toast" id="adm-toast" role="status" hidden></div>
       <div class="modal" id="modal" hidden><div class="modal-box" role="dialog" aria-modal="true" aria-label="Detalle"><button class="x" data-close aria-label="Cerrar">×</button><div id="modal-body"></div></div></div>`;
@@ -196,7 +195,7 @@
       document.execCommand('insertHTML', false, limpiarHTML(html));
     });
     app.addEventListener('submit', onSubmit);
-    $('#salir').addEventListener('click', () => { try { sessionStorage.removeItem('fl-admin'); } catch (e) {} location.reload(); });
+    $('#salir').addEventListener('click', () => { location.href = '/'; });
     pintar();
   }
 

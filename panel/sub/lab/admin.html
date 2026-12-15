@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestión de Factoría Lab · Panel</title>
+<meta name="description" content="Área privada de administración.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="js/nube.js"></script>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/admin.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-feat="faqs recomendado etica presupuesto radiografia crisis portfolio observatorio pensar">
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="/" class="brand" aria-label="Factoría Lab, inicio">
+      <img class="logo-claro" src="assets/logo-positivo.svg" alt="Factoría Lab" width="150" height="44">
+      <img class="logo-oscuro" src="assets/logo-negativo.svg" alt="" width="150" height="44">
+    </a>
+        <nav aria-label="Principal" id="nav"><a href="/">← Volver al panel</a></nav>
+    <button type="button" class="theme" id="tema" aria-label="Cambiar a modo oscuro" title="Modo claro / oscuro">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="adm" id="adm">
+  <div class="wrap">
+    <div class="gate" id="gate">
+      <div class="gate-box">
+        <p class="tag"><span class="sq"></span>Administración</p>
+        <h1>Acceso restringido</h1>
+        <form id="login" autocomplete="off">
+          <label for="pw">Contraseña</label>
+          <input id="pw" type="password" inputmode="numeric" autocomplete="current-password" required>
+          <button class="btn full" type="submit">Entrar</button>
+          <p id="pwmsg" class="small" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <div class="app" id="app" hidden></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap foot-in"><p class="muted">Gestión interna de Factoría Lab · Panel de Factoría</p></div></footer>
+
+
+</body>
+</html>

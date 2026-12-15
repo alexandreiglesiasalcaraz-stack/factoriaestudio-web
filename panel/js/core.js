@@ -81,12 +81,13 @@
   const KEY = 'fe-panel:v1';
   const store = FE.store = {
     load() { try { const r = localStorage.getItem(KEY); if (r) return JSON.parse(r); } catch {} return null; },
-    save() { try { localStorage.setItem(KEY, JSON.stringify(FE.db)); } catch {} },
+    save() { try { localStorage.setItem(KEY, JSON.stringify(FE.db)); } catch {} if (FE.nube) FE.nube.programar(); },
     reset() { FE.db = window.FE_SEED(); store.save(); }
   };
   FE.db = store.load() || window.FE_SEED();
   // Las webs que antes vivían como vista previa en Claude ahora están en Netlify: se actualiza su dirección
-  (() => { const seed = window.FE_SEED(); for (const s of FE.db.sites || []) { const n = seed.sites.find(x => x.id === s.id); if (n && /claude\.ai\/artifact\//.test(s.url || '') && !/claude\.ai/.test(n.url)) Object.assign(s, { url: n.url, preview: n.preview, hosting: n.hosting, repo: n.repo }); } })();
+  FE.migrar = () => { const seed = window.FE_SEED(); for (const s of FE.db.sites || []) { const n = seed.sites.find(x => x.id === s.id); if (n && /claude\.ai\/artifact\//.test(s.url || '') && !/claude\.ai/.test(n.url)) Object.assign(s, { url: n.url, preview: n.preview, hosting: n.hosting, repo: n.repo }); } };
+  FE.migrar();
   const undoStack = [];
   // Cambia datos, guarda, repinta y ofrece deshacer
   FE.mut = (fn, label, opts = {}) => {
@@ -240,12 +241,42 @@
   };
   const navHTML = () => { const c = counts(); return NAV.map(([h, items]) => `${h ? `<h6>${h}</h6>` : ''}${items.map(([id, t, i]) => `<a href="#${id}" data-r="${id}">${ic(i)}<span>${t}</span>${c[id] && c[id][0] ? `<span class="cnt ${c[id][1] ? 'hot' : ''}">${c[id][0]}</span>` : ''}</a>`).join('')}`).join(''); };
 
-  function boot() {
+  // ---------- Datos en el servidor ----------
+  // Con el panel conectado (FE_CONFIG.api), todos los datos se guardan en el servidor (Netlify Blobs) y este
+  // navegador solo guarda una copia de trabajo. Cada guardado lleva un número de versión: si otro dispositivo
+  // guardó antes, se avisa y se cargan sus datos en lugar de pisarlos. El servidor guarda además una copia por día.
+  FE.nube = API ? {
+    version: 0, t: null, estado: 'ok',
+    async cargar() {
+      const d = await FE.api('datos.leer', { clave: 'panel' });
+      if (d.datos && typeof d.datos === 'object' && Array.isArray(d.datos.sites)) { FE.db = d.datos; this.version = d.version; try { localStorage.setItem(KEY, JSON.stringify(FE.db)); } catch {} }
+      else { this.version = d.version || 0; await this.subir(); } // primera vez: sube lo que había en este navegador
+    },
+    programar() { clearTimeout(this.t); this.estado = 'pendiente'; this.t = setTimeout(() => this.subir(), 1200); },
+    async subir() {
+      clearTimeout(this.t);
+      try { const r = await FE.api('datos.guardar', { clave: 'panel', datos: FE.db, version: this.version }); this.version = r.version; this.estado = 'ok'; }
+      catch (e) {
+        this.estado = 'error';
+        if (/otro dispositivo/.test(e.message)) { toast('Había cambios más nuevos de otro dispositivo. Se han cargado.'); await this.cargar().catch(() => {}); FE.refresh && FE.refresh(); }
+        else toast('No se pudo guardar en el servidor: ' + e.message);
+      }
+    }
+  } : null;
+  addEventListener('beforeunload', e => { if (FE.nube && FE.nube.estado === 'pendiente') { FE.nube.subir(); e.preventDefault(); } });
+
+  async function boot() {
+    if (FE.nube && !FE.nube.listo) {
+      document.body.innerHTML = '<div class="auth"><div class="auth-form"><p class="mut">Cargando datos…</p></div></div>';
+      try { await FE.nube.cargar(); FE.migrar(); FE.nube.listo = true; }
+      catch (e) { if (!sess.get()) return; document.body.innerHTML = `<div class="auth"><div class="auth-form"><p class="err">No se pudieron cargar los datos: ${esc(e.message)}</p><button class="btn sig" id="reintentar">Reintentar</button></div></div>`; $('#reintentar').onclick = () => location.reload(); return; }
+      if (FE.alCargar) for (const f of FE.alCargar) { try { await f(); } catch {} }
+    }
     document.body.innerHTML = `<div class="shell" id="shell">
       <aside class="side" id="side">${LOGO}<nav class="nav" id="nav" aria-label="Módulos"></nav>
         <div class="side-foot">
           <div class="me"><span class="av">AI</span><div><b>Alexandre Iglesias</b><small>Superadmin</small></div></div>
-          <span class="sec-badge">Sesión con doble factor</span>
+          <span class="sec-badge">${API ? 'Sesión en el servidor' : 'Modo demostración'}</span>
           <button class="btn sm ghost" id="lock">${ic('logout')} Cerrar sesión</button>
         </div></aside>
       <div class="main">

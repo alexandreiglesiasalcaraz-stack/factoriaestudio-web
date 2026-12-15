@@ -61,3 +61,25 @@ Sus formularios van a su propia función `enlace` (kit del ecosistema), que los 
 Contraste y Sobremesa guardaban sus publicaciones en la base de datos de la vista previa de Claude. En Netlify las leen de
 `contraste/contenido/publicaciones.json` y `sobremesa/episodios/lista.json` (mismo formato que los documentos de esa base de
 datos, con su `id`), que se editan desde el panel o en GitHub. Su editor interno (`#admin`) solo guarda dentro de Claude.
+
+## Todo se gestiona desde el panel
+
+Con el panel conectado (`panel/js/config.js` → `api: '/.netlify/functions'`), estos datos son reales y viven en el servidor:
+
+| Qué | Dónde se guarda | Desde dónde se gestiona |
+|---|---|---|
+| Datos del panel (contabilidad, clientes, proyectos, tareas, incidencias, editorial…) | Netlify Blobs del panel, almacén `datos` (clave `panel`), con número de versión y copia diaria en `copias` | Todo el panel |
+| Gestión de Factoría Lab (CRM, procesos, documentos, horas, facturas, incidencias, Quality) | Netlify Blobs del panel, clave `lab-crm` | Webs › Factoría Lab › Gestión de Lab (`panel/sub/lab/`) |
+| Formularios de las cuatro webs | Netlify Blobs del panel, almacén `entradas` | Webs › la web › Formularios |
+| Incidencias que llegan desde las webs | Netlify Blobs del panel, almacén `incidencias` (se incorporan a la bandeja al abrir el panel) | Incidencias |
+| Newsletter (una audiencia, una etiqueta por web) | Mailchimp | Webs › la web › Newsletter |
+| Publicaciones de Contraste y episodios de Sobremesa | `contraste/contenido/publicaciones.json` y `sobremesa/episodios/lista.json` en GitHub | Webs › la web › Publicaciones / Episodios |
+| Páginas de cada web | Este repositorio (cada guardado es un commit en `main`) | Webs › la web › Archivos |
+| Acceso restringido de cada web | Netlify Blobs de cada web, almacén `ajustes` | Webs › la web (botón de acceso) |
+
+Las webs públicas ya no llevan paneles propios: se quitaron `web/admin.html` y la administración de Lab. Sus formularios
+y la newsletter van todos por la función `enlace` (kit del ecosistema) al panel.
+
+Variables del panel en Netlify: `ADMIN_PASSWORD`, `PANEL_SESSION_SECRET` (puestas), `ADMIN_TOTP_SECRET` (opcional, activa el
+doble factor), `NETLIFY_API_TOKEN`, `GITHUB_TOKEN`, `MAILCHIMP_API_KEY`, `MAILCHIMP_LIST_ID`, `MAIL_REPLY_TO`,
+`FE_SECRET_<WEB>` (uno por web) y `HOLDED_API_KEY`. En cada web: `FE_SITE_ID`, `FE_HUB_URL`, `FE_HUB_SECRET` y `CLAVE_ACCESO`.

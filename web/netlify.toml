@@ -1,6 +1,6 @@
 # Configuración para alojar la web en Netlify.
-# Las funciones de netlify/functions conectan la newsletter con Mailchimp (ver LEEME-mailchimp.md)
-# y guardan reclamaciones, incidencias y Quality en Netlify Blobs.
+# Funciones: enlace.mjs (formularios y newsletter → panel, firmados; kit del ecosistema) e issues.mjs
+# (números ya enviados de la newsletter, para newsletter.html). La gestión está en el panel de administración.
 # La compilación copia solo los archivos públicos a "dist", para que nunca se publiquen
 # node_modules, package.json ni las funciones.
 [build]
@@ -21,12 +21,6 @@
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
 
-# El panel no se cachea ni se indexa
-[[headers]]
-  for = "/admin.html"
-  [headers.values]
-    Cache-Control = "no-store"
-    X-Robots-Tag = "noindex, nofollow"
 
 # Netlify sirve 404.html automáticamente para cualquier dirección que no exista.
 # En la versión inglesa, la página de error también en inglés.
