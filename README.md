@@ -6,7 +6,7 @@ Cada carpeta se publica como un sitio aparte de Netlify, desde este mismo reposi
 | Carpeta | Qué es | Sitio de Netlify | Dominio |
 |---|---|---|---|
 | `web/` | Web pública (ES + EN), newsletter con Mailchimp, incidencias | Base directory: `web` | factoriaestudio.com |
-| `panel/` | Panel superadmin (privado, sin indexar) | Base directory: `panel` | admin.factoriaestudio.com |
+| `panel/` | Panel superadmin (privado, sin indexar; publica `panel/dist`) | Base directory: `panel` | admin.factoriaestudio.com |
 | `ecosistema/` | Guía de puesta en marcha y kit para conectar cada web con el panel | no se publica | |
 | `tools/` | `build_en.py`: genera `web/en/` a partir de las páginas en español | no se publica | |
 
