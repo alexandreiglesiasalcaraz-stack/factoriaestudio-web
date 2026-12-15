@@ -29,3 +29,5 @@ y en `web/LEEME-mailchimp.md`.
 ```bash
 python3 tools/build_en.py
 ```
+
+La web se publica en Netlify desde este repositorio con Base directory `web`.
