@@ -187,17 +187,23 @@
       $('#back').onclick = () => renderAuth(1);
       setTimeout(() => ins[0].focus(), 30);
     }
+    const entrar = code => {
+      $('.err').textContent = 'Comprobando…';
+      fetch(API + '/login', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: pw, code }) })
+        .then(r => r.json().then(d => ({ ok: r.ok, d }))).then(({ ok, d }) => { pw = ''; if (!ok) return renderAuth(1, d.error || 'No se pudo entrar.'); sess.set({ at: Date.now(), user: 'u1' }); boot(); })
+        .catch(() => renderAuth(1, 'Sin conexión con el servidor.'));
+    };
     f.addEventListener('submit', e => {
       e.preventDefault();
-      if (step === 1) { const d = FE.form(f); if (!d.u || !d.p) return renderAuth(1, 'Escribe el correo y la contraseña.'); pw = d.p; return renderAuth(2); }
+      if (step === 1) { const d = FE.form(f); if (!d.u || !d.p) return renderAuth(1, 'Escribe el correo y la contraseña.'); pw = d.p;
+        if (!API) return renderAuth(2);
+        // Con el servidor: si el doble factor está desactivado (sin ADMIN_TOTP_SECRET), se entra solo con la contraseña
+        $('.err').textContent = 'Comprobando…';
+        return fetch(API + '/login', { credentials: 'same-origin' }).then(r => r.json()).then(i => i.dosPasos ? renderAuth(2) : entrar('')).catch(() => renderAuth(1, 'Sin conexión con el servidor.')); }
       const code = $$('.otp input').map(i => i.value).join('');
       if (!/^\d{6}$/.test(code)) return ($('.err').textContent = 'El código tiene 6 cifras.');
       if (API) {
-        $('.err').textContent = 'Comprobando…';
-        fetch(API + '/login', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: pw, code }) })
-          .then(r => r.json().then(d => ({ ok: r.ok, d }))).then(({ ok, d }) => { pw = ''; if (!ok) return renderAuth(1, d.error || 'No se pudo entrar.'); sess.set({ at: Date.now(), user: 'u1' }); boot(); })
-          .catch(() => renderAuth(1, 'Sin conexión con el servidor.'));
-        return;
+        return entrar(code);
       }
       pw = '';
       sess.set({ at: Date.now(), user: 'u1' });

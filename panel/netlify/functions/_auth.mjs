@@ -1,5 +1,6 @@
 // Sesión del panel: contraseña + código de 6 cifras (TOTP, RFC 6238) comprobados aquí, en el servidor.
-// Variables: ADMIN_PASSWORD (16+ caracteres), ADMIN_TOTP_SECRET (base32, ver GUIA), PANEL_SESSION_SECRET (32+ caracteres).
+// Variables: ADMIN_PASSWORD (6+ caracteres; mejor 16+), PANEL_SESSION_SECRET (32+ caracteres) y, opcional, ADMIN_TOTP_SECRET
+// (base32, ver GUIA). Sin ADMIN_TOTP_SECRET el panel entra solo con contraseña; al ponerlo, vuelve el doble factor.
 import crypto from 'node:crypto';
 import { env, same, hmac } from './_util.mjs';
 
@@ -8,12 +9,14 @@ const HOURS = 8;
 
 const b32 = s => { const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'; let bits = '', out = []; for (const c of s.replace(/=+$/, '').toUpperCase().replace(/\s/g, '')) { const v = A.indexOf(c); if (v < 0) throw new Error('Secreto TOTP no válido'); bits += v.toString(2).padStart(5, '0'); } for (let i = 0; i + 8 <= bits.length; i += 8) out.push(parseInt(bits.slice(i, i + 8), 2)); return Buffer.from(out); };
 const hotp = (key, counter) => { const b = Buffer.alloc(8); b.writeBigUInt64BE(BigInt(counter)); const h = crypto.createHmac('sha1', key).update(b).digest(); const o = h[h.length - 1] & 15; return String(((h.readUInt32BE(o) & 0x7fffffff) % 1e6)).padStart(6, '0'); };
+export const dosPasos = () => env('ADMIN_TOTP_SECRET').length >= 16;
 export const totpOk = (code, now = Date.now()) => {
+  if (!dosPasos()) return true;
   const key = b32(env('ADMIN_TOTP_SECRET')), t = Math.floor(now / 30000);
   return /^\d{6}$/.test(code) && [-1, 0, 1].some(w => same(hotp(key, t + w), code));
 };
-export const passOk = p => { const real = env('ADMIN_PASSWORD'); return real.length >= 16 && same(p, real); };
-export const configured = () => env('ADMIN_PASSWORD').length >= 16 && env('ADMIN_TOTP_SECRET').length >= 16 && env('PANEL_SESSION_SECRET').length >= 32;
+export const passOk = p => { const real = env('ADMIN_PASSWORD'); return real.length >= 6 && same(p, real); };
+export const configured = () => env('ADMIN_PASSWORD').length >= 6 && env('PANEL_SESSION_SECRET').length >= 32;
 
 export const issue = () => {
   const payload = Buffer.from(JSON.stringify({ u: 'admin', exp: Date.now() + HOURS * 36e5 })).toString('base64url');

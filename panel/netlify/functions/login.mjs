@@ -1,9 +1,11 @@
-// Inicio de sesión del panel: contraseña + código TOTP. Bloqueo de 15 minutos tras 5 fallos.
+// Inicio de sesión del panel: contraseña + código TOTP (si ADMIN_TOTP_SECRET existe). Bloqueo de 15 minutos tras 5 fallos.
+// GET dice al navegador si hace falta el código de 6 cifras.
 import { json, store, wait, audit, str } from './_util.mjs';
-import { passOk, totpOk, issue, clear, configured } from './_auth.mjs';
+import { passOk, totpOk, issue, clear, configured, dosPasos } from './_auth.mjs';
 
 export default async req => {
   if (req.method === 'DELETE') return json({ ok: true }, 200, { 'Set-Cookie': clear() });
+  if (req.method === 'GET') return json({ configurado: configured(), dosPasos: dosPasos() });
   if (req.method !== 'POST') return json({ error: 'Método no permitido' }, 405);
   if (!configured()) return json({ error: 'El panel aún no está configurado (ver GUIA.md)' }, 503);
   const o = req.headers.get('origin'); if (!o || new URL(o).host !== new URL(req.url).host) return json({ error: 'Origen no permitido' }, 403);
@@ -13,11 +15,11 @@ export default async req => {
   let b = {}; try { b = await req.json(); } catch {}
   if (passOk(str(b.password, 200)) && totpOk(str(b.code, 6))) {
     await st.setJSON('fallos', { n: 0, desde: now });
-    await audit('Inicio de sesión con doble factor', req);
+    await audit(dosPasos() ? 'Inicio de sesión con doble factor' : 'Inicio de sesión (solo contraseña)', req);
     return json({ ok: true }, 200, { 'Set-Cookie': issue() });
   }
   await st.setJSON('fallos', now - f.desde > 15 * 6e4 ? { n: 1, desde: now } : { n: f.n + 1, desde: f.desde });
   await audit('Intento de acceso fallido', req);
   await wait(1500);
-  return json({ error: 'Contraseña o código incorrectos' }, 401);
+  return json({ error: dosPasos() ? 'Contraseña o código incorrectos' : 'Contraseña incorrecta' }, 401);
 };
