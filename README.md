@@ -35,9 +35,10 @@ python3 tools/build_en.py
 
 La web se publica en Netlify desde este repositorio con Base directory `web`.
 
-## Tapón «Próximamente»
+## Acceso restringido
 
-Mientras la web no esté lista, todo el mundo ve una página de «Próximamente» (sin indexar), aunque esté publicada.
+Mientras la web no esté abierta, todo el mundo ve una pantalla de «Acceso restringido» (sin indexar) que pide contraseña.
+La contraseña es la variable `CLAVE_ACCESO` de cada sitio en Netlify (nunca en el repositorio).
 Lo hace `web/netlify/edge-functions/tapon.js`. Variables del sitio de la web en Netlify:
 
 - `CLAVE_VISTA_PREVIA`: una clave larga (12 caracteres o más). Para ver la web real, abre
@@ -46,7 +47,7 @@ Lo hace `web/netlify/edge-functions/tapon.js`. Variables del sitio de la web en 
 
 ### Las cuatro webs
 
-`web/`, `lab/`, `contraste/` y `sobremesa/` llevan el mismo tapón (`netlify/edge-functions/tapon.js`), cada una con su
+`web/`, `lab/`, `contraste/` y `sobremesa/` llevan la misma pantalla de acceso restringido (`netlify/edge-functions/tapon.js`), cada una con su
 propia marca y sin mencionar a las demás. Se quita y se pone desde el panel (Webs › la web › Tapón): el panel lo guarda
 en los Netlify Blobs de esa web y el cambio se nota en menos de un minuto, sin volver a publicar. Para que el botón funcione,
 el panel necesita `NETLIFY_API_TOKEN` y `api: '/.netlify/functions'` en `panel/js/config.js` (ver `ecosistema/GUIA.md`).

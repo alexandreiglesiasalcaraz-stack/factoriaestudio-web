@@ -34,13 +34,13 @@
       const x = u.taponSt[this.slug(s)];
       return !x ? 'error' : x.error ? 'error' : x.estado === 'abierta' ? 'abierta' : x.estado === 'cerrada' ? 'cerrada' : 'variable';
     },
-    taponChip(s) { const e = this.taponEstado(s); return e === 'abierta' ? '<span class="st ok">Abierta al público</span>' : e === 'cerrada' ? '<span class="st warn">Próximamente</span>' : e === 'variable' ? '<span class="st warn">Próximamente (por defecto)</span>' : e === 'cargando' ? '<span class="st info">Comprobando…</span>' : '<span class="st bad">Tapón sin conexión</span>'; },
+    taponChip(s) { const e = this.taponEstado(s); return e === 'abierta' ? '<span class="st ok">Abierta al público</span>' : e === 'cerrada' ? '<span class="st warn">Con contraseña</span>' : e === 'variable' ? '<span class="st warn">Con contraseña (por defecto)</span>' : e === 'cargando' ? '<span class="st info">Comprobando…</span>' : '<span class="st bad">Acceso sin conexión</span>'; },
     taponCard(s) {
       const e = this.taponEstado(s), abierta = e === 'abierta', err = e === 'error';
       const msg = (FE.ui.taponSt && FE.ui.taponSt[this.slug(s)] && FE.ui.taponSt[this.slug(s)].error) || (FE.ui.taponSt && FE.ui.taponSt._err) || '';
-      return `<div class="card" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px"><div class="grow" style="flex:1;min-width:220px"><b>Tapón «Próximamente»</b> <span style="margin-left:8px">${this.taponChip(s)}</span>
-        <p class="mut" style="font-size:13px;margin-top:4px">${abierta ? 'Todo el mundo ve la web real.' : err ? 'No se puede leer el estado: ' + esc(msg || 'revisa NETLIFY_API_TOKEN en el panel.') : 'El público solo ve la página de «Próximamente». Tú la ves con tu clave de vista previa.'}${this.real() ? '' : ' (Demostración: conecta el panel para que el botón actúe de verdad.)'}</p></div>
-        <button class="btn ${abierta ? '' : 'sig'}" data-act="tapon" data-v="${abierta ? 'poner' : 'quitar'}" ${e === 'cargando' || err ? 'disabled' : ''}>${abierta ? 'Poner tapón' : 'Quitar tapón y abrir web'}</button></div>`;
+      return `<div class="card" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px"><div class="grow" style="flex:1;min-width:220px"><b>Acceso restringido</b> <span style="margin-left:8px">${this.taponChip(s)}</span>
+        <p class="mut" style="font-size:13px;margin-top:4px">${abierta ? 'Todo el mundo ve la web real.' : err ? 'No se puede leer el estado: ' + esc(msg || 'revisa NETLIFY_API_TOKEN en el panel.') : 'Quien entra ve «Acceso restringido» y necesita la contraseña para ver la web.'}${this.real() ? '' : ' (Demostración: conecta el panel para que el botón actúe de verdad.)'}</p></div>
+        <button class="btn ${abierta ? '' : 'sig'}" data-act="tapon" data-v="${abierta ? 'poner' : 'quitar'}" ${e === 'cargando' || err ? 'disabled' : ''}>${abierta ? 'Poner contraseña' : 'Quitar contraseña y abrir web'}</button></div>`;
     },
     overview() {
       const u = FE.ui.webs; u.otab = u.otab || 'webs';
@@ -129,9 +129,9 @@
       otab: b => { FE.ui.webs.otab = b.dataset.v; FE.refresh(); },
       tapon: b => {
         const s = FE.db.sites.find(x => x.id === FE.ui.webs.site), abrir = b.dataset.v === 'quitar';
-        FE.confirm(abrir ? `¿Quitar el tapón de «${s.nombre}»? La web quedará abierta a todo el mundo en menos de un minuto.` : `¿Poner el tapón en «${s.nombre}»? El público volverá a ver «Próximamente».`, abrir ? 'Abrir web' : 'Poner tapón', async () => {
-          if (!W.real()) return FE.mut(db => { db.sites.find(x => x.id === s.id).tapon = abrir ? 'abierta' : 'cerrada'; FE.audit(`${s.nombre}: ${abrir ? 'tapón quitado' : 'tapón puesto'} (demostración)`); }, abrir ? 'Web abierta (demostración)' : 'Tapón puesto (demostración)');
-          try { await FE.api('tapon.cambiar', { site: W.slug(s), abierta: abrir }); FE.ui.taponSt = null; FE.toast(abrir ? `${s.nombre} abierta al público` : `${s.nombre}: tapón puesto`); FE.refresh(); }
+        FE.confirm(abrir ? `¿Quitar la contraseña de «${s.nombre}»? La web quedará abierta a todo el mundo en menos de un minuto.` : `¿Poner la contraseña en «${s.nombre}»? Quien entre verá «Acceso restringido».`, abrir ? 'Abrir web' : 'Poner contraseña', async () => {
+          if (!W.real()) return FE.mut(db => { db.sites.find(x => x.id === s.id).tapon = abrir ? 'abierta' : 'cerrada'; FE.audit(`${s.nombre}: ${abrir ? 'contraseña quitada' : 'contraseña puesta'} (demostración)`); }, abrir ? 'Web abierta (demostración)' : 'Contraseña puesta (demostración)');
+          try { await FE.api('tapon.cambiar', { site: W.slug(s), abierta: abrir }); FE.ui.taponSt = null; FE.toast(abrir ? `${s.nombre} abierta al público` : `${s.nombre}: contraseña puesta`); FE.refresh(); }
           catch (e) { FE.toast('No se pudo cambiar: ' + e.message); }
         });
       },

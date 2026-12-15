@@ -31,7 +31,7 @@ export default async req => {
 
       // Tapón «Próximamente»: ver y cambiar si cada web está abierta al público
       case 'tapon.estado': { const out = {}; for (const [id, s] of Object.entries(SITES)) { try { out[id] = { estado: (await ajustes(s).get('tapon')) || 'sin-definir' }; } catch (e) { out[id] = { error: e.message }; } } return json({ tapon: out }); }
-      case 'tapon.cambiar': { const s = site(b.site), abierta = b.abierta === true || b.abierta === 'true'; await ajustes(s).set('tapon', abierta ? 'abierta' : 'cerrada'); await audit(`${s.nombre}: ${abierta ? 'tapón quitado (web abierta al público)' : 'tapón puesto (Próximamente)'}`, req); return json({ ok: true, estado: abierta ? 'abierta' : 'cerrada' }); }
+      case 'tapon.cambiar': { const s = site(b.site), abierta = b.abierta === true || b.abierta === 'true'; await ajustes(s).set('tapon', abierta ? 'abierta' : 'cerrada'); await audit(`${s.nombre}: ${abierta ? 'contraseña quitada (web abierta al público)' : 'contraseña puesta (acceso restringido)'}`, req); return json({ ok: true, estado: abierta ? 'abierta' : 'cerrada' }); }
 
       // Contenido: leer y guardar archivos permitidos del repositorio (cada guardado es un commit; Netlify publica solo)
       case 'contenido.leer': { const s = site(b.site); if (!editable(s, b.path)) throw new Error('Archivo no editable'); const f = await gh(`/repos/${s.repo}/contents/${ruta(s, b.path)}?ref=${s.rama}`); return json({ path: b.path, sha: f.sha, contenido: Buffer.from(f.content, 'base64').toString('utf8') }); }

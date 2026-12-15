@@ -1,16 +1,17 @@
-// Tapón de «Próximamente» para toda la web.
-// Mientras la variable de entorno SITIO_PUBLICO no valga "si", cualquier visitante ve solo esta página
-// (sin indexar). La web real sigue publicada debajo y la puede ver quien tenga la clave de vista previa:
-//   https://<dominio>/?vista=<CLAVE_VISTA_PREVIA>   → guarda una cookie 30 días y enseña la web real
-//   https://<dominio>/?vista=salir                  → borra la cookie y vuelve al tapón
-// Cómo se abre la web (lo primero que haya manda):
-//   1. El interruptor del panel (Webs › Factoría Estudio › Tapón). Se guarda en Netlify Blobs de este sitio,
+// Acceso restringido para toda la web.
+// Mientras la web no esté abierta, cualquier visitante ve solo una pantalla de «Acceso restringido» (sin indexar)
+// que pide una contraseña. Con la contraseña correcta se guarda una cookie 30 días y se ve la web real.
+// La contraseña NO está en el código: es la variable de entorno CLAVE_ACCESO de este sitio en Netlify
+// (también vale CLAVE_VISTA_PREVIA y el enlace https://<dominio>/?vista=<clave>). ?vista=salir cierra la sesión.
+// Cómo se abre la web a todo el mundo (lo primero que haya manda):
+//   1. El interruptor del panel (Webs › la web › Acceso). Se guarda en Netlify Blobs de este sitio,
 //      almacén «ajustes», clave «tapon»: "abierta" o "cerrada". Cambia al momento, sin volver a publicar.
 //   2. La variable de entorno SITIO_PUBLICO = si (y volver a publicar).
 import { getStore } from '@netlify/blobs';
 
 const COOKIE = 'fe_vista';
-const LIBRES = [/^\/fonts\//, /^\/favicon\.svg$/];
+const LIBRES = [/^\/fonts\//, /^\/favicon\.svg$/, /^\/\.netlify\//];
+const MARCA = { nombre: 'Factoría Estudio', fondo: '#0B0B0C', tinta: '#FFFFFF', acento: '#FF5A1F', radio: '0', fuente: '"Inter", system-ui, -apple-system, "Segoe UI", sans-serif', icono: '/favicon.svg' };
 
 let cache = { v: null, t: 0 };
 async function interruptor() {
@@ -21,14 +22,18 @@ async function interruptor() {
   return v;
 }
 
-const hash = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('fe-vista:' + t)))]
+const hash = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(COOKIE + ':' + t)))]
   .map(b => b.toString(16).padStart(2, '0')).join('');
+const claves = () => [Netlify.env.get('CLAVE_ACCESO') || '', Netlify.env.get('CLAVE_VISTA_PREVIA') || ''].filter(c => c.length >= 3);
+const iguales = (a, b) => { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; };
+const espera = ms => new Promise(r => setTimeout(r, ms));
 
 const privado = res => {
   res.headers.set('X-Robots-Tag', 'noindex, nofollow');
   res.headers.set('Cache-Control', 'no-store');
   return res;
 };
+const entra = async (clave, destino) => privado(new Response(null, { status: 303, headers: { Location: destino, 'Set-Cookie': `${COOKIE}=${await hash(clave)}; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax` } }));
 
 export default async (request, context) => {
   const estado = await interruptor();
@@ -36,79 +41,83 @@ export default async (request, context) => {
   if (estado !== 'cerrada' && (Netlify.env.get('SITIO_PUBLICO') || '').toLowerCase() === 'si') return; // abierta por variable
 
   const url = new URL(request.url);
-  const clave = Netlify.env.get('CLAVE_VISTA_PREVIA') || '';
-  const vista = url.searchParams.get('vista');
+  const validas = claves();
 
+  // Ya tiene la cookie de acceso: la web real, sin indexar
+  const ck = context.cookies.get(COOKIE);
+  if (ck) for (const c of validas) if (ck === await hash(c)) return privado(await context.next());
+
+  if (LIBRES.some(re => re.test(url.pathname))) return;
+
+  // Enlace directo ?vista=<clave> y ?vista=salir
+  const vista = url.searchParams.get('vista');
   if (vista !== null) {
     url.searchParams.delete('vista');
     const destino = url.pathname + (url.search || '');
-    if (vista === 'salir') {
-      return privado(new Response(null, { status: 303, headers: { Location: destino, 'Set-Cookie': `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` } }));
-    }
-    if (clave.length >= 12 && vista === clave) {
-      return privado(new Response(null, { status: 303, headers: { Location: destino, 'Set-Cookie': `${COOKIE}=${await hash(clave)}; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax` } }));
-    }
+    if (vista === 'salir') return privado(new Response(null, { status: 303, headers: { Location: destino, 'Set-Cookie': `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` } }));
+    const ok = validas.find(c => iguales(vista, c));
+    if (ok) return entra(ok, destino);
   }
-
-  if (clave.length >= 12 && context.cookies.get(COOKIE) === await hash(clave)) {
-    return privado(await context.next()); // vista previa: la web real, sin indexar
-  }
-
-  if (LIBRES.some(re => re.test(url.pathname))) return; // tipografías y favicon del propio tapón
 
   if (url.pathname === '/robots.txt') {
     return privado(new Response('User-agent: *\nDisallow: /\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } }));
   }
 
   const en = url.pathname.startsWith('/en');
-  return privado(new Response(pagina(en), { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
+  let error = false;
+  if (request.method === 'POST') {
+    let clave = '';
+    try { clave = String((await request.formData()).get('clave') || '').trim().slice(0, 200); } catch {}
+    const ok = validas.find(c => iguales(clave, c));
+    if (ok) return entra(ok, url.pathname + (url.search || ''));
+    await espera(1200); // frena los intentos a ciegas
+    error = true;
+  }
+  return privado(new Response(pagina(en, error, url.pathname + url.search), { status: error ? 401 : 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
 };
 
 export const config = { path: '/*' };
 
-const pagina = en => `<!DOCTYPE html>
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pagina = (en, error, accion) => `<!DOCTYPE html>
 <html lang="${en ? 'en' : 'es'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Factoría Estudio · ${en ? 'Coming soon' : 'Próximamente'}</title>
+<title>${MARCA.nombre} · ${en ? 'Restricted access' : 'Acceso restringido'}</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0B0B0C">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="${MARCA.fondo}">
+${MARCA.icono ? `<link rel="icon" href="${MARCA.icono}" type="image/svg+xml">` : ''}
 <style>
-@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap; src: url("/fonts/inter-latin-var.woff2") format("woff2"); }
-@font-face { font-family: "JetBrains Mono"; font-weight: 400; font-display: swap; src: url("/fonts/jetbrains-mono-latin-400.woff2") format("woff2"); }
-:root { color-scheme: dark; --negro: #0B0B0C; --grafito: #2B2B30; --acero: #8C8C93; --blanco: #FFFFFF; --senal: #FF5A1F; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; }
-body { background: var(--negro); color: var(--blanco); font: 400 16px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased;
-  display: grid; grid-template-rows: auto 1fr auto; padding: clamp(20px, 4vw, 48px);
-  background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
-  background-size: 80px 80px; background-position: center; }
-header { display: flex; align-items: center; gap: 12px; font-weight: 600; letter-spacing: -0.02em; }
-svg { width: 28px; height: 28px; }
-main { align-self: center; max-width: 900px; }
-.tag { font: 400 12px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--acero); display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
-.tag::before { content: ""; width: 8px; height: 8px; background: var(--senal); }
-h1 { font-size: clamp(56px, 11vw, 140px); font-weight: 600; letter-spacing: -0.04em; line-height: 0.95; }
-p.sub { margin-top: 24px; font-size: clamp(18px, 2vw, 22px); color: var(--acero); max-width: 36ch; }
-footer { font: 400 12px/1.4 "JetBrains Mono", ui-monospace, monospace; color: var(--acero); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-footer a { color: inherit; }
+body { background: ${MARCA.fondo}; color: ${MARCA.tinta}; font: 400 16px/1.6 ${MARCA.fuente}; -webkit-font-smoothing: antialiased;
+  display: grid; grid-template-rows: auto 1fr auto; padding: clamp(20px, 4vw, 48px); }
+header { font-weight: 700; letter-spacing: -0.01em; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+header::before { content: ""; width: 12px; height: 12px; background: ${MARCA.acento}; border-radius: ${MARCA.radio}; }
+main { align-self: center; width: 100%; max-width: 520px; }
+h1 { font-size: clamp(40px, 8vw, 72px); font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+p.sub { margin-top: 16px; font-size: 18px; opacity: .72; }
+form { margin-top: 32px; display: flex; gap: 10px; flex-wrap: wrap; }
+input { flex: 1; min-width: 180px; font: inherit; font-size: 18px; padding: 14px 16px; color: inherit; background: transparent;
+  border: 1.5px solid currentColor; border-radius: 10px; opacity: .9; }
+input:focus { outline: 3px solid ${MARCA.acento}; outline-offset: 2px; }
+button { font: inherit; font-size: 18px; font-weight: 700; padding: 14px 22px; border: 0; border-radius: 10px; background: ${MARCA.acento}; color: #fff; cursor: pointer; }
+.err { margin-top: 14px; font-weight: 600; color: ${MARCA.acento}; min-height: 1.6em; }
+footer { font-size: 13px; opacity: .6; }
 </style>
 </head>
 <body>
-<header>
-  <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#fff"><rect width="31" height="31"/><rect x="34.5" width="31" height="31"/><rect x="69" width="31" height="31"/><rect y="34.5" width="31" height="31"/><rect x="34.5" y="34.5" width="31" height="31"/><rect y="69" width="31" height="31"/></g><rect x="69" y="69" width="31" height="31" fill="#FF5A1F"/></svg>
-  Factoría Estudio
-</header>
+<header>${MARCA.nombre}</header>
 <main>
-  <p class="tag">${en ? 'Ideas in motion' : 'Ideas en marcha'}</p>
-  <h1>${en ? 'Coming<br>soon.' : 'Próxima&shy;mente.'}</h1>
-  <p class="sub">${en ? 'We are getting the studio ready. Strategy, projects and content.' : 'Estamos preparando el estudio. Estrategia, proyectos y contenidos.'}</p>
+  <h1>${en ? 'Restricted access' : 'Acceso restringido'}</h1>
+  <p class="sub">${en ? 'Enter the password to continue.' : 'Escribe la contraseña para entrar.'}</p>
+  <form method="post" action="${esc(accion)}">
+    <input name="clave" type="password" autocomplete="current-password" aria-label="${en ? 'Password' : 'Contraseña'}" placeholder="${en ? 'Password' : 'Contraseña'}" required autofocus>
+    <button type="submit">${en ? 'Enter' : 'Entrar'}</button>
+  </form>
+  <p class="err" role="alert">${error ? (en ? 'Wrong password.' : 'Contraseña incorrecta.') : ''}</p>
 </main>
-<footer>
-  <span>© Factoría Estudio</span>
-  <a href="${en ? '/' : '/en/'}" hreflang="${en ? 'es' : 'en'}">${en ? 'Español' : 'English'}</a>
-</footer>
+<footer>© ${MARCA.nombre}</footer>
 </body>
 </html>`;
