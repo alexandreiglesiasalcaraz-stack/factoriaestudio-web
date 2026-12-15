@@ -160,7 +160,7 @@
   FE.api = async (action, data = {}) => { const r = await fetch(API + '/api', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, ...data }) }); const d = await r.json().catch(() => ({})); if (r.status === 401) { sess.set(null); renderAuth(1, 'La sesión ha caducado.'); } if (!r.ok) throw new Error(d.error || 'Error'); return d; };
   function renderAuth(step = 1, err = '') {
     document.body.innerHTML = `<div class="auth">
-      <div class="auth-art">${LOGO}<div class="big">${SYM}</div><div><h1>Todo Factoría, en un solo panel.</h1><p>Contabilidad, webs, proyectos, incidencias, editorial y documentación de la matriz y sus áreas.</p></div></div>
+      <div class="auth-art">${LOGO}<div class="big">${SYM}</div><div><h1>La matriz de Factoría, en un solo panel.</h1><p>Contabilidad, proveedores, reclamaciones, incidencias y compliance del grupo. Cada web tiene su propio panel para lo suyo.</p></div></div>
       <div class="auth-form">
         <form id="auth" novalidate>
           <div class="steps-dots"><i class="on"></i><i class="${step === 2 ? 'on' : ''}"></i></div>
@@ -220,23 +220,21 @@
   FE.logout = () => { FE.audit('Cierre de sesión'); store.save(); sess.set(null); if (API) fetch(API + '/login', { method: 'DELETE', credentials: 'same-origin' }).catch(() => {}); location.hash = ''; renderAuth(1); };
 
   // ---------- Estructura ----------
+  // Superadmin: solo lo común de la matriz. Lo propio de cada web está en el panel /admin/ de esa web.
   const NAV = [
     ['', [['inicio', 'Inicio', 'home']]],
-    ['Negocio', [['contabilidad', 'Contabilidad', 'euro'], ['clientes', 'Clientes y ventas', 'users']]],
-    ['Operación', [['proyectos', 'Proyectos', 'folder'], ['tareas', 'Tareas', 'tasks'], ['incidencias', 'Incidencias', 'alert'], ['calendario', 'Calendario', 'cal']]],
-    ['Presencia', [['webs', 'Webs', 'globe'], ['editorial', 'Editorial', 'mail']]],
-    ['Empresa', [['documentacion', 'Documentación', 'book'], ['ajustes', 'Ajustes y seguridad', 'gear']]]
+    ['Matriz', [['contabilidad', 'Contabilidad', 'euro'], ['proveedores', 'Proveedores', 'users'], ['reclamaciones', 'Reclamaciones', 'file'], ['incidencias', 'Incidencias', 'alert'], ['documentacion', 'Compliance', 'book']]],
+    ['', [['ajustes', 'Ajustes y seguridad', 'gear']]]
   ];
   FE.NAV = NAV;
   const counts = () => {
     const db = FE.db, now = Date.now();
     const incOpen = db.incidencias.filter(t => !['resuelto', 'cerrado'].includes(t.estado) && FE.inArea(t.area));
-    const pa = id => (db.proyectos.find(p => p.id === id) || {}).area;
+    const recOpen = (db.reclamaciones || []).filter(r => r.estado === 'recibida' || r.estado === 'en_tramite');
     return {
       incidencias: [incOpen.length, incOpen.some(t => t.fecha_limite < now || t.prioridad === 'critica')],
-      tareas: [db.tareas.filter(t => t.estado !== 'done' && FE.inArea(pa(t.proyecto))).length, db.tareas.some(t => t.estado !== 'done' && t.vence && t.vence < startOf(now) && FE.inArea(pa(t.proyecto)))],
-      contabilidad: [db.facturas.filter(f => FE.invState(f) === 'vencida' && FE.inArea(f.area)).length, db.facturas.some(f => FE.invState(f) === 'vencida' && FE.inArea(f.area))],
-      webs: [db.sites.filter(s => FE.inArea(s.area)).length, false]
+      reclamaciones: [recOpen.length, recOpen.some(r => r.fecha_limite < now)],
+      contabilidad: [db.facturas.filter(f => FE.invState(f) === 'vencida' && FE.inArea(f.area)).length, db.facturas.some(f => FE.invState(f) === 'vencida' && FE.inArea(f.area))]
     };
   };
   const navHTML = () => { const c = counts(); return NAV.map(([h, items]) => `${h ? `<h6>${h}</h6>` : ''}${items.map(([id, t, i]) => `<a href="#${id}" data-r="${id}">${ic(i)}<span>${t}</span>${c[id] && c[id][0] ? `<span class="cnt ${c[id][1] ? 'hot' : ''}">${c[id][0]}</span>` : ''}</a>`).join('')}`).join(''); };
@@ -249,7 +247,7 @@
     version: 0, t: null, estado: 'ok',
     async cargar() {
       const d = await FE.api('datos.leer', { clave: 'panel' });
-      if (d.datos && typeof d.datos === 'object' && Array.isArray(d.datos.sites)) { FE.db = d.datos; this.version = d.version; try { localStorage.setItem(KEY, JSON.stringify(FE.db)); } catch {} }
+      if (d.datos && typeof d.datos === 'object' && Array.isArray(d.datos.facturas)) { FE.db = d.datos; this.version = d.version; try { localStorage.setItem(KEY, JSON.stringify(FE.db)); } catch {} }
       else { this.version = d.version || 0; await this.subir(); } // primera vez: sube lo que había en este navegador
     },
     programar() { clearTimeout(this.t); this.estado = 'pendiente'; this.t = setTimeout(() => this.subir(), 1200); },
@@ -305,7 +303,7 @@
     FE.refresh(); idle();
   }
 
-  const route = FE.route = () => { const h = location.hash.slice(1); return FE.mods[h] ? h : 'inicio'; };
+  const route = FE.route = () => { const h = location.hash.slice(1); return FE.mods[h] && (!FE.RUTAS || FE.RUTAS.includes(h)) ? h : 'inicio'; };
   FE.go = (r, sub) => { if (sub) FE.ui[r] = { ...(FE.ui[r] || {}), ...sub }; if (location.hash.slice(1) === r) FE.refresh(); else location.hash = r; };
   FE.refresh = () => {
     const view = $('#view'); if (!view) return;
@@ -329,13 +327,9 @@
     ['Factura', 'euro', () => FE.mods.contabilidad.newInvoice()],
     ['Gasto', 'receipt', () => FE.mods.contabilidad.newExpense()],
     ['Presupuesto', 'file', () => FE.mods.contabilidad.newInvoice('presupuesto')],
-    ['Proyecto', 'folder', () => FE.mods.proyectos.edit()],
-    ['Tarea', 'tasks', () => FE.mods.tareas.edit()],
+    ['Proveedor', 'users', () => FE.mods.proveedores.edit()],
+    ['Reclamación', 'file', () => FE.mods.reclamaciones.edit()],
     ['Incidencia', 'alert', () => FE.mods.incidencias.edit()],
-    ['Contacto', 'users', () => FE.mods.clientes.editContact()],
-    ['Oportunidad', 'chart', () => FE.mods.clientes.editOpp()],
-    ['Web', 'globe', () => FE.mods.webs.editSite()],
-    ['Evento', 'cal', () => FE.mods.calendario.edit()],
     ['Documento', 'upload', () => FE.mods.documentacion.upload()]
   ];
   function createMenu() {
@@ -350,7 +344,8 @@
     db.incidencias.filter(t => !['resuelto', 'cerrado'].includes(t.estado) && (t.prioridad === 'critica' || t.fecha_limite < now)).forEach(t => items.push([t.area, 'alert', `${t.id} · ${t.asunto}`, 'incidencias']));
     db.facturas.filter(f => FE.invState(f) === 'vencida').slice(0, 4).forEach(f => items.push([f.area, 'euro', `Factura ${f.id} vencida · ${eur(FE.inv(f).total)}`, 'contabilidad']));
     db.docs.filter(d => d.vence && d.vence - now < 30 * DAY).forEach(d => items.push([d.area, 'book', `${d.nombre} vence ${rel(d.vence)}`, 'documentacion']));
-    FE.mods.calendario.taxes().filter(t => t.fecha > now && t.fecha - now < 45 * DAY).forEach(t => items.push(['matriz', 'cal', `${t.titulo} · ${fd(t.fecha)}`, 'calendario']));
+    (db.reclamaciones || []).filter(r => (r.estado === 'recibida' || r.estado === 'en_tramite') && r.fecha_limite - now < 7 * DAY).forEach(r => items.push(['matriz', 'file', `${r.id} · responder antes de ${fd(r.fecha_limite)}`, 'reclamaciones']));
+    FE.mods.calendario.taxes().filter(t => t.fecha > now && t.fecha - now < 45 * DAY).forEach(t => items.push(['matriz', 'cal', `${t.titulo} · ${fd(t.fecha)}`, 'contabilidad']));
     const p = document.createElement('div'); p.className = 'pop';
     p.innerHTML = `<div class="list feed">${items.length ? items.map(([a, i, t, r]) => `<a class="li ar-${a}" href="#${r}" style="text-decoration:none"><span class="ic">${ic(i)}</span><span class="grow">${esc(t)}</span></a>`).join('') : '<p class="empty">Nada pendiente.</p>'}</div>`;
     wrap.append(p);
@@ -362,14 +357,12 @@
   function index() {
     const db = FE.db, out = [];
     NAV.flatMap(n => n[1]).forEach(([id, t, i]) => out.push({ g: 'Ir a', t, i, run: () => FE.go(id) }));
-    CREATE.forEach(([t, i, fn]) => out.push({ g: 'Crear', t: 'Nueva ' + t.toLowerCase().replace(/^(proyecto|gasto|presupuesto|contacto|evento|documento)$/, m => m), i, run: fn, k: 'nuevo crear añadir' }));
+    CREATE.forEach(([t, i, fn]) => out.push({ g: 'Crear', t: (/^(proveedor|gasto|presupuesto|documento)$/i.test(t) ? 'Nuevo ' : 'Nueva ') + t.toLowerCase(), i, run: fn, k: 'nuevo crear añadir' }));
     db.facturas.forEach(f => out.push({ g: 'Facturas', t: `${f.id} · ${FE.contact(f.cliente).nombre}`, s: eur(FE.inv(f).total), i: 'euro', run: () => { FE.go('contabilidad', { tab: 'facturas' }); setTimeout(() => FE.mods.contabilidad.openInvoice(f.id), 30); } }));
-    db.proyectos.forEach(p => out.push({ g: 'Proyectos', t: p.nombre, s: AN[p.area], i: 'folder', run: () => { FE.go('proyectos'); setTimeout(() => FE.mods.proyectos.open(p.id), 30); } }));
-    db.tareas.forEach(t => out.push({ g: 'Tareas', t: t.titulo, i: 'tasks', run: () => { FE.go('tareas'); setTimeout(() => FE.mods.tareas.edit(t.id), 30); } }));
     db.incidencias.forEach(t => out.push({ g: 'Incidencias', t: `${t.id} · ${t.asunto}`, s: AN[t.area], i: 'alert', run: () => { FE.go('incidencias'); setTimeout(() => FE.mods.incidencias.edit(t.id), 30); } }));
-    db.contactos.forEach(c => out.push({ g: 'Contactos', t: c.nombre, s: c.tipo, i: 'users', run: () => { FE.go('clientes', { tab: 'contactos' }); setTimeout(() => FE.mods.clientes.editContact(c.id), 30); } }));
-    db.sites.forEach(s => { out.push({ g: 'Webs', t: s.nombre, s: s.url.replace(/^https?:\/\//, ''), i: 'globe', run: () => FE.go('webs', { site: s.id, tab: 'paginas' }) }); s.paginas.forEach(p => out.push({ g: 'Páginas', t: `${s.nombre} · ${p.titulo}`, s: p.slug, i: 'file', run: () => { FE.go('webs', { site: s.id, tab: 'paginas' }); setTimeout(() => FE.mods.webs.editPage(s.id, p.id), 30); } })); });
-    db.docs.forEach(d => out.push({ g: 'Documentos', t: d.nombre, i: 'book', run: () => FE.go('documentacion', { folder: d.carpeta, q: d.nombre }) }));
+    db.contactos.filter(c => c.tipo === 'proveedor').forEach(c => out.push({ g: 'Proveedores', t: c.nombre, s: c.nif, i: 'users', run: () => { FE.go('proveedores'); setTimeout(() => FE.mods.proveedores.edit(c.id), 30); } }));
+    (db.reclamaciones || []).forEach(r => out.push({ g: 'Reclamaciones', t: `${r.id} · ${r.asunto || 'Reclamación'}`, s: r.nombre, i: 'file', run: () => { FE.go('reclamaciones'); setTimeout(() => FE.mods.reclamaciones.edit(r.id), 30); } }));
+    db.docs.forEach(d => out.push({ g: 'Compliance', t: d.nombre, i: 'book', run: () => FE.go('documentacion', { folder: d.carpeta, q: d.nombre }) }));
     out.push({ g: 'Acciones', t: 'Cerrar sesión', i: 'logout', run: FE.logout }, { g: 'Acciones', t: 'Exportar copia de datos', i: 'copy', run: () => FE.mods.ajustes.exportData() });
     return out;
   }
@@ -378,7 +371,7 @@
     if ($('.pal')) return;
     const all = index(); let sel = 0, list = [];
     const scrim = document.createElement('div'); scrim.className = 'scrim';
-    scrim.innerHTML = `<div class="pal" role="dialog" aria-modal="true" aria-label="Buscar"><input placeholder="Buscar facturas, proyectos, páginas, personas… o escribe «nueva factura»" aria-label="Buscar" role="combobox" aria-expanded="true" aria-controls="pal-l"><ul id="pal-l" role="listbox"></ul></div>`;
+    scrim.innerHTML = `<div class="pal" role="dialog" aria-modal="true" aria-label="Buscar"><input placeholder="Buscar facturas, proveedores, reclamaciones, incidencias… o escribe «nueva factura»" aria-label="Buscar" role="combobox" aria-expanded="true" aria-controls="pal-l"><ul id="pal-l" role="listbox"></ul></div>`;
     document.body.append(scrim);
     const inp = $('input', scrim), ul = $('ul', scrim);
     const close = () => { scrim.remove(); layers.splice(layers.indexOf(close), 1); };

@@ -315,7 +315,7 @@ let myStats=null,statsQ=Promise.resolve();
 $('buzCat').innerHTML=CATS.map(c=>'<option>'+esc(c)+'</option>').join('');
 
 /* routing */
-function route(){const a=location.hash==='#admin'&&typeof claude!=='undefined'; /* fuera de Claude, la gestión está en el panel de administración */$('pub').hidden=a;$('adm').hidden=!a;if(a){showGate();window.scrollTo(0,0)}}
+function route(){const a=location.hash==='#admin'&&typeof claude!=='undefined'; /* fuera de Claude, la gestión está en /admin/ */$('pub').hidden=a;$('adm').hidden=!a;if(a){showGate();window.scrollTo(0,0)}}
 window.addEventListener('hashchange',route);
 
 /* public */
@@ -619,8 +619,9 @@ route();renderPublic();
     db.doc('config/site').onSnapshot(s=>{site=s.exists?s.data():{};if(authed())renderAdmin()},()=>{});
     if(owner)try{const s=await db.doc('config/admin').get();adminCfg=s.exists?s.data():{}}catch(e){}
     countVisit();
-  } else { /* fuera de Claude: los episodios salen de episodios/lista.json (se edita desde el panel) */
-    try{const r=await fetch('/episodios/lista.json',{cache:'no-cache'});if(r.ok){const l=await r.json();
+  } else { /* fuera de Claude: los episodios se gestionan en /admin/ (y, si aún no se ha guardado nada allí, salen de episodios/lista.json) */
+    try{let l=null;try{const f=await fetch('/.netlify/functions/contenido?c=episodios');if(f.ok)l=(await f.json()).items}catch(e){} /* lo publicado desde /admin/ */
+    if(!Array.isArray(l)){const r=await fetch('/episodios/lista.json',{cache:'no-cache'});if(r.ok)l=await r.json()}if(Array.isArray(l)){
       eps=(Array.isArray(l)?l:[]).filter(x=>x&&x.id&&!x.oculta).sort((a,b)=>(b.num||0)-(a.num||0)||String(b.date).localeCompare(String(a.date)));renderPublic()}}catch(e){}
   }
   if(!$('adm').hidden)showGate();

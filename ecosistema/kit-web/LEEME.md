@@ -1,63 +1,55 @@
-# Kit del ecosistema para cada web
+# Kit común de las webs
 
-Copia estas dos piezas en la web (Factoría Estudio, Factoría LAB, Contraste o Sobremesa):
+Cada web del grupo (Factoría Estudio, Factoría LAB, Contraste y Sobremesa) lleva este kit. Da a cada web **su propio
+panel de administración** en `/admin/` y una única función para sus formularios públicos. El superadmin de la matriz
+solo recibe lo común: incidencias y reclamaciones.
 
 ```
-netlify/functions/enlace.mjs
-js/enlace.js
+netlify/functions/_kit.mjs        utilidades: sesión del panel, Netlify Blobs, Mailchimp, envío firmado a la matriz
+netlify/functions/enlace.mjs      formularios públicos de la web (ver abajo)
+netlify/functions/admin.mjs       API del panel /admin/: login, formularios, newsletter, contenido, datos, acceso, registro
+netlify/functions/contenido.mjs   lectura pública del contenido editable (publicaciones, episodios…)
+admin/index.html · admin.css · admin.js   el panel /admin/ (lo configura admin/config.js)
+js/enlace.js                      opcional: envía cualquier <form data-enlace="…"> a la función enlace
 ```
 
-Variables de entorno de la web en Netlify: `FE_SITE_ID`, `FE_HUB_URL` y `FE_HUB_SECRET` (ver `../GUIA.md`, paso 6).
+Para instalarlo o actualizarlo en las webs: `python3 tools/instalar_kit.py` (copia las funciones y `admin/`, y escribe
+`admin/config.js` de cada web con su nombre, color y módulos). No edites las copias de cada web: edita el kit y reinstala.
 
-## Marcar los formularios
+## Qué hace cada tipo de envío
 
-Carga el script al final de la página:
+| `tipo` | Adónde va | Dónde se gestiona |
+|---|---|---|
+| `formulario` (contacto, bulo, tema, reserva…) | Netlify Blobs de la web, almacén `formularios` | `/admin/` › Formularios |
+| `suscripcion` | Mailchimp, etiqueta de la web, doble confirmación | `/admin/` › Newsletter |
+| `incidencia` | Firmada a la matriz (`FE_HUB_URL`) → ticket `INC-AAAA-NNNN` | Superadmin › Incidencias |
+| `reclamacion` | Firmada a la matriz → `REC-AAAA-NNNN`, plazo de un mes | Superadmin › Reclamaciones |
+
+## Variables de entorno de cada web
+
+| Variable | Para qué |
+|---|---|
+| `ADMIN_PASSWORD` | contraseña del panel `/admin/` (distinta en cada web) |
+| `ADMIN_SESSION_SECRET` | opcional: firma de la sesión (si no, se deriva de la contraseña) |
+| `MAILCHIMP_API_KEY`, `MAILCHIMP_LIST_ID`, `MAIL_REPLY_TO`, `MAIL_FROM_NAME` | newsletter |
+| `FE_SITE_ID` | `factoria-estudio`, `factoria-lab`, `contraste` o `sobremesa` (también es la etiqueta de Mailchimp) |
+| `FE_HUB_URL`, `FE_HUB_SECRET` | dirección del superadmin y secreto de esta web, para incidencias y reclamaciones |
+| `CLAVE_ACCESO` | contraseña de la pantalla «Acceso restringido» |
+
+## Marcar formularios con `js/enlace.js`
 
 ```html
-<script src="js/enlace.js"></script>
-```
-
-Y marca cada formulario con `data-enlace`. Cada uno lleva un campo trampa oculto para bots y un párrafo para el mensaje.
-
-**Contacto, o cualquier otro formulario** (el valor de `data-enlace` es el nombre que verás en el panel):
-
-```html
-<form data-enlace="contacto">
-  <input name="nombre" required>
-  <input name="email" type="email" required>
-  <textarea name="mensaje" required></textarea>
-  <input name="website" tabindex="-1" autocomplete="off" hidden>
+<form data-enlace="contacto">            <!-- cualquier nombre: es el que verás en /admin/ -->
+  <input name="nombre" required> <input name="email" type="email" required> <textarea name="mensaje" required></textarea>
+  <input name="website" tabindex="-1" autocomplete="off" hidden>   <!-- trampa para bots -->
   <button type="submit">Enviar</button>
   <p data-enlace-msg role="status" aria-live="polite"></p>
 </form>
 ```
 
-Ejemplos de nombres: `bulo` y `error` en Contraste, `tema` en Sobremesa, `prediagnostico` y `reserva` en Factoría LAB.
+- Newsletter: `data-enlace="suscripcion"` con un campo `email`.
+- Incidencia: `data-enlace="incidencia"` con `asunto`, `descripcion`, `nombre`, `email`, `referencia`.
+- Reclamación: `data-enlace="reclamacion"` con `motivo` (los hechos), `solicitud`, `nombre`, `email`, `telefono`, `dni`, `referencia`.
+- Mensajes propios: `data-ok="…"` y `data-error="…"` en el `<form>`.
 
-**Newsletter** (se añade a la audiencia común con la etiqueta de esta web y doble confirmación):
-
-```html
-<form data-enlace="suscripcion">
-  <input name="email" type="email" required>
-  <input name="website" tabindex="-1" autocomplete="off" hidden>
-  <button type="submit">Suscribirme</button>
-  <p data-enlace-msg role="status" aria-live="polite"></p>
-</form>
-```
-
-**Incidencia** (entra como ticket INC del área de esta web; responde con su número):
-
-```html
-<form data-enlace="incidencia">
-  <input name="asunto" required>
-  <textarea name="descripcion"></textarea>
-  <input name="nombre"> <input name="email" type="email"> <input name="referencia">
-  <input name="website" tabindex="-1" autocomplete="off" hidden>
-  <button type="submit">Enviar</button>
-  <p data-enlace-msg role="status" aria-live="polite"></p>
-</form>
-```
-
-Puedes cambiar los mensajes con `data-ok="…"` y `data-error="…"` en el `<form>`.
-
-Nada de esto se ve en la web: el visitante solo habla con la propia web y no sabe que existe el panel.
+El visitante solo habla con su propia web: no ve la matriz, ni su dirección, ni ninguna clave.

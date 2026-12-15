@@ -16,19 +16,23 @@
     ['rat', 'Registro de actividades de tratamiento (RGPD)', 'Newsletter, clientes, formularios de las webs'],
     ['encargados', 'Contratos de encargado del tratamiento', 'Mailchimp, Netlify, Holded, Google'],
     ['lssi', 'Aviso legal, privacidad y cookies en cada web', 'LSSI y RGPD'],
-    ['seguro_rc', 'Seguro de responsabilidad civil profesional', 'Especialmente para LAB']
+    ['seguro_rc', 'Seguro de responsabilidad civil profesional', 'Especialmente para LAB'],
+    ['hojas_reclamacion', 'Hojas de reclamación y cartel informativo', 'Disponibles para clientes consumidores; las reclamaciones se registran en el panel'],
+    ['politica_reclamaciones', 'Procedimiento de reclamaciones e incidencias publicado en cada web', 'Plazo de respuesta y vía de contacto'],
+    ['brechas', 'Registro de brechas de seguridad', 'Notificación a la AEPD en 72 horas si afecta a datos personales']
   ];
+  FE.CUMPL = CUMPL;
   const DO = FE.mods.documentacion = {
-    title: 'Documentación',
+    title: 'Compliance',
     render() {
-      const u = FE.sub('documentacion', 'docs'); u.folder = u.folder || 'todas';
+      const u = FE.sub('documentacion', 'cumplimiento'); u.folder = u.folder || 'todas';
       const db = FE.db; db.cumplimiento = db.cumplimiento || { libro_socio: true, unipersonalidad: true, lssi: true, seguro_rc: true };
       const list = db.docs.filter(d => FE.inArea(d.area)).filter(d => u.folder === 'todas' || d.carpeta === u.folder).filter(d => !u.q || d.nombre.toLowerCase().includes(u.q.toLowerCase())).sort((a, b) => b.fecha - a.fecha);
       const soon = db.docs.filter(d => d.vence && d.vence - Date.now() < 45 * DAY);
       const ok = CUMPL.filter(c => db.cumplimiento[c[0]]).length;
-      return `<div class="vhead"><div><h1>Documentación</h1><p>Plan de negocio, identidad visual, textos legales, contratos, seguros y fiscal, con caducidades y obligaciones de la sociedad.</p></div><div class="acts"><button class="btn" data-act="link">${ic('link')} Enlace</button><button class="btn sig" data-act="up">${ic('upload')} Subir documento</button></div></div>
+      return `<div class="vhead"><div><h1>Compliance</h1><p>Obligaciones legales de la sociedad y del grupo, y el archivo de documentos que las acreditan: textos legales, contratos, seguros y fiscal, con caducidades.</p></div><div class="acts"><button class="btn" data-act="link">${ic('link')} Enlace</button><button class="btn sig" data-act="up">${ic('upload')} Subir documento</button></div></div>
         ${soon.length ? `<div class="banner" style="border-color:var(--senal)"><span class="lg" style="background:var(--senal)">!</span><div class="grow">${soon.map(d => `<b>${esc(d.nombre)} vence ${rel(d.vence)}</b>`).join('')}<small>Renuévalo o sube la nueva versión.</small></div></div>` : ''}
-        ${FE.tabs('documentacion', [['docs', 'Archivo', db.docs.length], ['cumplimiento', 'Obligaciones de la sociedad', `${ok}/${CUMPL.length}`]], u.tab)}
+        ${FE.tabs('documentacion', [['cumplimiento', 'Obligaciones', `${ok}/${CUMPL.length}`], ['docs', 'Archivo de documentos', db.docs.length]], u.tab)}
         ${u.tab === 'docs' ? `<div class="docs"><nav class="folders" aria-label="Carpetas">${Object.entries(FOLD).map(([k, t]) => `<button data-act="folder" data-v="${k}" aria-pressed="${u.folder === k}">${ic(k === 'todas' ? 'book' : 'folder')} ${t}<span>${k === 'todas' ? db.docs.length : db.docs.filter(d => d.carpeta === k).length}</span></button>`).join('')}</nav>
           <div style="display:grid;gap:12px;align-content:start"><div class="bar"><input class="grow" type="search" placeholder="Buscar documento" value="${esc(u.q || '')}" data-inp="q"></div>
           <div class="card" style="padding:4px 16px"><div class="list">${list.map(d => `<div class="li"><span class="ficon ${d.tipo}">${d.tipo === 'lnk' ? 'WEB' : d.tipo.toUpperCase()}</span><span class="grow"><b>${esc(d.nombre)}</b><small>${esc(FOLD[d.carpeta])} · ${esc(AN[d.area])} · ${fd(d.fecha)} · ${esc(d.tam)}${d.vence ? ` · <span style="color:var(--senal)">vence ${rel(d.vence)}</span>` : ''}</small></span><span class="bar"><button class="btn sm ghost" data-act="open" data-v="${d.id}">${ic('eye')} Abrir</button><button class="btn icon sm ghost" data-act="edit" data-v="${d.id}" aria-label="Editar">${ic('edit')}</button></span></div>`).join('') || '<p class="empty">No hay documentos aquí.</p>'}</div></div></div></div>`
@@ -65,15 +69,11 @@
   // =====================================================================
   const INTEG = {
     holded: { n: 'Holded', c: '#FFFFFF', l: 'H', d: 'Contabilidad, facturación, tesorería e impuestos.', env: ['HOLDED_API_KEY'], steps: ['En Holded: Configuración › Desarrolladores › Nueva clave API.', 'En Netlify: Site configuration › Environment variables › añade HOLDED_API_KEY (nunca en el código ni en el navegador).', 'Crea series de facturación por área: FE, LAB, PRY, PRO y EDI, y etiquetas con el nombre de cada área para los gastos.', 'El panel pedirá los datos a una función del servidor (netlify/functions/holded.mjs), que es la única que habla con Holded.'] },
-    netlify: { n: 'Netlify', c: '#32E6E2', l: 'N', d: 'Alojamiento, publicaciones, formularios y el acceso seguro al panel.', env: ['NETLIFY_API_TOKEN'], steps: ['Usa una sola cuenta de Netlify con un sitio por web y otro para el panel.', 'Crea un token personal en User settings › Applications › Personal access tokens y guárdalo en el panel como NETLIFY_API_TOKEN.', 'Copia el Site ID de cada web (Site configuration › General) en netlify/functions/_ecosistema.mjs.'] },
-    github: { n: 'GitHub', c: '#E7E7E4', l: 'G', d: 'Código de las webs. Editar una página guarda un cambio en el repositorio.', env: ['GITHUB_TOKEN'], steps: ['Crea un repositorio privado para cada web.', 'Crea un token de acceso «fine-grained» limitado a esos repositorios, con permiso Contents: lectura y escritura.', 'Guárdalo en el panel como GITHUB_TOKEN y pon el nombre de cada repositorio en netlify/functions/_ecosistema.mjs.'] },
-    ecosistema: { n: 'Ecosistema de webs', c: '#FF5A1F', l: 'E', d: 'Formularios, altas e incidencias de las cuatro webs entran aquí, firmados.', env: ['FE_SECRET_FACTORIA_ESTUDIO', 'FE_SECRET_FACTORIA_LAB', 'FE_SECRET_CONTRASTE', 'FE_SECRET_SOBREMESA'], steps: ['Genera un secreto distinto de 64 caracteres para cada web (la guía explica cómo).', 'Ponlo en el panel como FE_SECRET_<WEB> y en la propia web como FE_HUB_SECRET.', 'Copia en cada web el kit: netlify/functions/enlace.mjs y js/enlace.js.'] },
-    mailchimp: { n: 'Mailchimp', c: '#FFE01B', l: 'M', d: 'Una sola audiencia para todo el ecosistema; cada web es una etiqueta.', env: ['MAILCHIMP_API_KEY', 'MAILCHIMP_LIST_ID'], steps: ['Sigue web/LEEME-mailchimp.md para crear la cuenta, la audiencia y la clave.', 'Pon las mismas dos variables en el panel. Las altas de cada web llegan con su etiqueta: factoria-estudio, factoria-lab, contraste o sobremesa.', 'Para enviar solo a los de una web, elige su etiqueta como segmento al crear la campaña.'] },
+    ecosistema: { n: 'Webs del grupo', c: '#FF5A1F', l: 'E', d: 'Las incidencias y reclamaciones de las cuatro webs llegan aquí firmadas. Lo demás se queda en el panel de cada web.', env: ['FE_SECRET_FACTORIA_ESTUDIO', 'FE_SECRET_FACTORIA_LAB', 'FE_SECRET_CONTRASTE', 'FE_SECRET_SOBREMESA'], steps: ['Genera un secreto distinto de 64 caracteres para cada web (ecosistema/GUIA.md explica cómo).', 'Ponlo aquí como FE_SECRET_<WEB> y en la propia web como FE_HUB_SECRET, junto con FE_HUB_URL (la dirección de este panel) y FE_SITE_ID.', 'Cada web ya lleva el kit (netlify/functions/enlace.mjs): no hay que copiar nada más.'] },
     google: { n: 'Google Workspace', c: '#4C8BF5', l: 'G', d: 'Calendario y documentos en Drive.', env: ['GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET'], steps: ['Crea un proyecto en Google Cloud con las API de Calendar y Drive.', 'Autoriza la cuenta de Factoría una vez; el servidor guarda el permiso cifrado.'] },
-    analytics: { n: 'Cloudflare Web Analytics', c: '#F38020', l: 'C', d: 'Visitas de cada web, sin cookies ni banner.', env: ['CLOUDFLARE_API_TOKEN'], steps: ['Activa Web Analytics para cada dominio.', 'Crea un token de solo lectura y guárdalo como CLOUDFLARE_API_TOKEN.'] }
   };
   const ROLES = { superadmin: 'Superadmin', gestoria: 'Gestoría (solo lectura de contabilidad)', colaborador: 'Colaborador de área', lector: 'Solo lectura' };
-  const PERMS = [['Contabilidad', 'todo', 'leer', '—', 'leer'], ['Clientes y ventas', 'todo', 'leer', 'su área', 'leer'], ['Proyectos y tareas', 'todo', '—', 'su área', 'leer'], ['Incidencias', 'todo', '—', 'su área', 'leer'], ['Webs', 'todo', '—', 'editar sus webs', '—'], ['Documentación', 'todo', 'fiscal', 'su área', 'leer'], ['Ajustes y usuarios', 'todo', '—', '—', '—']];
+  const PERMS = [['Contabilidad', 'todo', 'leer', '—', 'leer'], ['Proveedores', 'todo', 'leer', '—', 'leer'], ['Reclamaciones', 'todo', '—', 'su área', 'leer'], ['Incidencias', 'todo', '—', 'su área', 'leer'], ['Compliance', 'todo', 'fiscal', '—', 'leer'], ['Ajustes y usuarios', 'todo', '—', '—', '—']];
   const AJ = FE.mods.ajustes = {
     title: 'Ajustes y seguridad',
     render() {
@@ -112,7 +112,7 @@
         <p class="mut" style="font-size:13px">Colores del manual de identidad v1.0. La señal nunca supera el 5 % de la superficie.</p>`;
     },
     t_datos() {
-      return `<div class="cols"><section class="card c6"><div class="ch"><span>Copia de los datos</span></div><p class="mut">Copia todo lo que hay en el panel (proyectos, tareas, incidencias, webs, contactos…) en formato JSON.</p><button class="btn" style="margin-top:12px" data-act="export">${ic('copy')} Copiar copia de datos</button></section>
+      return `<div class="cols"><section class="card c6"><div class="ch"><span>Copia de los datos</span></div><p class="mut">Copia todo lo que hay en el superadmin (contabilidad, proveedores, reclamaciones, incidencias, compliance…) en formato JSON.</p><button class="btn" style="margin-top:12px" data-act="export">${ic('copy')} Copiar copia de datos</button></section>
         <section class="card c6"><div class="ch"><span>Datos de muestra</span></div><p class="mut">Este prototipo guarda los cambios solo en este navegador. Puedes volver a los datos de muestra cuando quieras.</p><button class="btn ghost danger" style="margin-top:12px" data-act="reset">Restablecer datos de muestra</button></section></div>`;
     },
     integ(k) { const x = INTEG[k]; FE.modal({ title: `Conectar ${x.n}`, body: `<p>${esc(x.d)}</p><ol style="list-style:decimal;padding-left:20px;display:grid;gap:8px">${x.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol><p class="note">Variables de entorno: ${x.env.map(e => `<code class="mono">${e}</code>`).join(', ')}. No pegues nunca una clave en este panel ni en un chat.</p>`, foot: '<button class="btn sig" data-close>Entendido</button>' }); },

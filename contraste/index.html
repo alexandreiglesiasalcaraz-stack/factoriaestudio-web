@@ -1075,7 +1075,7 @@ form .chk input{border:0}
  /* rutas */
  const views=$$('[data-v]'),links=$$('nav.top a');
  const show=()=>{
-  let h=location.hash.slice(1);if(h==='admin'&&typeof claude==='undefined')h=''; /* fuera de Claude, la redacción se hace desde el panel de administración */let key=h,navKey=h;
+  let h=location.hash.slice(1);if(h==='admin'&&typeof claude==='undefined')h=''; /* fuera de Claude, la redacción se hace en /admin/ */let key=h,navKey=h;
   if(h.startsWith('p-')&&/^p-[a-z0-9-]{1,80}$/.test(h)){key='pub';navKey=renderPub(h.slice(2))==='pu'?'puls0':'verifik'}
   else if(h==='admin'){adminShell()}
   const v=views.find(x=>x.dataset.v===key)||views[0];
@@ -1096,8 +1096,9 @@ form .chk input{border:0}
   try{user=await claude.use('user');canEdit=!!(user&&await user.canEdit())}catch(e){canEdit=false}
   $('footer .adm-link')?.classList.toggle('on',canEdit);
   if(location.hash==='#admin'&&unlocked){$('#v-admin').innerHTML='';adminShell()}
-  if(!db){ /* fuera de Claude: las publicaciones salen de contenido/publicaciones.json (se edita desde el panel) */
-   try{const r=await fetch(CONFIG.contenido,{cache:'no-cache'});if(!r.ok)throw 0;const lista=await r.json();
+  if(!db){ /* fuera de Claude: las publicaciones se gestionan en /admin/ (y, si aún no se ha guardado nada allí, salen de contenido/publicaciones.json) */
+   try{let lista=null;try{const f=await fetch('/.netlify/functions/contenido?c=publicaciones');if(f.ok)lista=(await f.json()).items}catch(e){} /* lo publicado desde /admin/ */
+    if(!Array.isArray(lista)){const r=await fetch(CONFIG.contenido,{cache:'no-cache'});if(!r.ok)throw 0;lista=await r.json()}
     posts=new Map((Array.isArray(lista)?lista:[]).filter(x=>x&&x.id&&!x.oculta).map(x=>[x.id,norm(x)]));loaded=true;failed=false}
    catch(e){failed=true}
    clearTimeout(tm);renderFeeds();renderList();if(location.hash.startsWith('#p-'))renderPub(location.hash.slice(3));return}

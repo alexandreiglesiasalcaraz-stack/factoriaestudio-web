@@ -1,50 +1,42 @@
-// Kit del ecosistema · función «enlace» (va en cada web: Factoría Estudio, Factoría LAB, Contraste, Sobremesa).
-// Recibe los formularios de ESTA web y los reenvía, firmados, al servidor privado del panel.
-// El visitante solo habla con su propia web: no ve el panel, ni su dirección, ni ninguna clave.
-//
-// Variables de entorno de cada web en Netlify:
-//   FE_SITE_ID     factoria-estudio · factoria-lab · contraste · sobremesa
-//   FE_HUB_URL     https://admin.factoriaestudio.com   (la dirección del panel)
-//   FE_HUB_SECRET  el secreto de esta web (el mismo valor que FE_SECRET_<WEB> en el panel)
-import crypto from 'node:crypto';
-
-const env = k => (process.env[k] || '').trim();
-const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
-const str = (v, n) => String(v ?? '').trim().slice(0, n);
-const EMAIL = /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/;
+// Kit del ecosistema · función «enlace»: recibe los formularios públicos de ESTA web.
+//   formulario   → se guarda en esta web (Netlify Blobs «formularios») y se gestiona en su panel /admin/
+//   suscripcion  → alta en la newsletter con la etiqueta de esta web y doble confirmación (RGPD)
+//   incidencia   → se envía, firmada, a la matriz (panel superadmin): ticket INC del área de esta web
+//   reclamacion  → se envía, firmada, a la matriz: hoja de reclamación REC
+// El visitante solo habla con su propia web: no ve la matriz, ni su dirección, ni ninguna clave.
+import { json, str, EMAIL, store, rid, mismoOrigen, alta, aMatriz, sitio } from './_kit.mjs';
 
 export default async req => {
   if (req.method !== 'POST') return json({ error: 'Método no permitido' }, 405);
-  const o = req.headers.get('origin');
-  if (!o || new URL(o).host !== new URL(req.url).host) return json({ error: 'Origen no permitido' }, 403);
+  if (!mismoOrigen(req)) return json({ error: 'Origen no permitido' }, 403);
   let b = {}; try { b = await req.json(); } catch {}
   if (b.website) return json({ ok: true }); // trampa para bots: se ignora sin avisar
 
-  let evento;
-  if (b.tipo === 'suscripcion') {
-    const email = str(b.email, 160).toLowerCase();
-    if (!EMAIL.test(email)) return json({ error: 'Correo no válido' }, 400);
-    evento = { tipo: 'suscripcion', email };
-  } else if (b.tipo === 'incidencia') {
-    const d = b.datos || {};
-    if (!str(d.asunto, 160)) return json({ error: 'Cuéntanos qué ha pasado' }, 400);
-    evento = { tipo: 'incidencia', datos: { asunto: str(d.asunto, 160), descripcion: str(d.descripcion, 5000), nombre: str(d.nombre, 120), email: str(d.email, 160), referencia: str(d.referencia, 160), prioridad: ['baja', 'media', 'alta'].includes(d.prioridad) ? d.prioridad : 'media' } };
-  } else {
+  try {
+    if (b.tipo === 'suscripcion') {
+      const email = str(b.email, 160).toLowerCase();
+      if (!EMAIL.test(email)) return json({ error: 'Correo no válido' }, 400);
+      await alta(email, true);
+      return json({ ok: true });
+    }
+    if (b.tipo === 'incidencia') {
+      const d = b.datos || {};
+      if (!str(d.asunto, 160)) return json({ error: 'Cuéntanos qué ha pasado' }, 400);
+      const r = await aMatriz({ tipo: 'incidencia', datos: { asunto: str(d.asunto, 160), descripcion: str(d.descripcion, 5000), nombre: str(d.nombre, 120), email: str(d.email, 160), referencia: str(d.referencia, 160), prioridad: ['baja', 'media', 'alta'].includes(d.prioridad) ? d.prioridad : 'media' } });
+      return json({ ok: true, ...(r.id ? { id: r.id } : {}) });
+    }
+    if (b.tipo === 'reclamacion') {
+      const d = b.datos || {};
+      if (!str(d.motivo, 4000) || !EMAIL.test(str(d.email, 160))) return json({ error: 'Faltan el motivo o un correo válido' }, 400);
+      const r = await aMatriz({ tipo: 'reclamacion', datos: { nombre: str(d.nombre, 120), email: str(d.email, 160), telefono: str(d.telefono, 40), dni: str(d.dni, 20), motivo: str(d.motivo, 4000), solicitud: str(d.solicitud, 2000), referencia: str(d.referencia, 160) } });
+      return json({ ok: true, ...(r.id ? { id: r.id } : {}) });
+    }
     const datos = Object.fromEntries(Object.entries(b.datos || {}).slice(0, 30).map(([k, v]) => [str(k, 40), str(v, 4000)]));
     if (!Object.values(datos).some(Boolean)) return json({ error: 'El formulario está vacío' }, 400);
-    evento = { tipo: 'formulario', formulario: str(b.formulario, 60) || 'contacto', datos };
-  }
-
-  const site = env('FE_SITE_ID'), hub = env('FE_HUB_URL'), secret = env('FE_HUB_SECRET');
-  if (!site || !hub || secret.length < 32) return json({ error: 'Formulario no disponible todavía' }, 503);
-  const body = JSON.stringify(evento), ts = Date.now();
-  const firma = crypto.createHmac('sha256', secret).update(`${ts}.${body}`).digest('hex');
-  try {
-    const r = await fetch(hub.replace(/\/$/, '') + '/.netlify/functions/ingest', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-FE-Site': site, 'X-FE-Ts': String(ts), 'X-FE-Firma': firma }, body });
-    if (!r.ok) throw new Error();
-    const d = await r.json().catch(() => ({}));
-    return json({ ok: true, ...(d.id ? { id: d.id } : {}) });
-  } catch {
+    const ts = Date.now();
+    await store('formularios').setJSON(`${ts}-${rid()}`, { ts, web: sitio(), formulario: str(b.formulario, 60) || 'contacto', datos, estado: 'nueva' });
+    return json({ ok: true });
+  } catch (e) {
     return json({ error: 'No se pudo enviar. Inténtalo de nuevo en unos minutos.' }, 502);
   }
 };

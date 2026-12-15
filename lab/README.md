@@ -11,12 +11,10 @@ web-lab/
 ├── metodo.html       Método y cómo es trabajar con nosotros
 ├── nosotros.html     Sobre nosotros y valores
 ├── contacto.html     Hablemos: formulario y pre-diagnóstico con solicitud de llamada
-├── admin.html        Administración (contraseña provisional): clientes y analíticas
+├── admin/            Panel de esta web: index.html (formularios, newsletter, acceso) y gestion.html (CRM y gestión de clientes)
 ├── aviso-legal.html, privacidad.html, cookies.html   Textos legales (borrador, datos pendientes marcados en amarillo)
 ├── css/styles.css    Estilos y tokens de marca. Tema claro por defecto y tema oscuro ([data-tema="oscuro"])
 ├── js/main.js        Modo claro/oscuro, simulador, pre-diagnóstico y formulario
-├── js/admin.js       Panel de administración: CRM, proceso, documentos, horas, facturas y analíticas
-├── css/admin.css     Estilos del panel
 ├── js/simulaciones.js  Los 68 casos ficticios del simulador (7 grupos, con Storytelling)
 └── assets/           Logotipos SVG (texto en trazados) y favicon
 ```
@@ -80,6 +78,8 @@ Para producción: autenticación en servidor (por ejemplo Supabase, Firebase o u
 - Términos y umbrales iguales a los del documento «Sistema Quality de Factoría Lab».
 
 ## Panel de Factoría (diciembre 2026)
-- La administración (CRM, procesos, documentos, horas, facturas, incidencias y Quality) ya no está en esta web:
-  vive dentro del panel de administración de Factoría (`panel/sub/lab/`) y sus datos se guardan en el servidor.
-- Los formularios de esta web se envían a su función `enlace` y llegan al panel (Webs › Factoría Lab › Formularios).
+- La administración es de esta web: `/admin/` (formularios, newsletter, acceso y registro) y `/admin/gestion.html`
+  (CRM, procesos, documentos, horas, facturas, incidencias y Quality), con sus datos en los Netlify Blobs de Lab.
+  Contraseña: variable `ADMIN_PASSWORD` del sitio. No hay enlace desde la web pública y `/admin/` no se indexa.
+- Los formularios de esta web se envían a su función `enlace` y se ven en `/admin/` › Formularios.
+  Solo las incidencias y reclamaciones se reenvían a la matriz (superadmin).

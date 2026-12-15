@@ -265,5 +265,15 @@ window.FE_SEED = (NOW = Date.now()) => {
     { id: 'u3', nombre: 'Colaborador Producciones', rol: 'colaborador', areas: ['producciones'], dosfa: false, ultimo: null }
   ];
 
-  return { v: 1, seededAt: T, areas, contactos, facturas, gastos, cuentas, presupuestos, proyectos, tareas, oportunidades, incidencias, sites, docs, editorial, eventos, actividad, usuarios, auditoria: [] };
+  // Reclamaciones (REC-AAAA-NNNN): mismo modelo que panel/js/mods/matriz.js y netlify/functions/_reclamaciones.mjs
+  const mes = ts => { const d = new Date(ts); d.setMonth(d.getMonth() + 1); return d.getTime(); };
+  const reclamaciones = [
+    { id: `REC-${Y}-0001`, web: 'factoria-lab', canal: 'web', motivo: 'factura', estado: 'en_tramite', asunto: 'Cobro duplicado de la cuota de diagnóstico', nombre: 'Cliente de muestra', email: 'cliente@ejemplo.com', telefono: '', nif: '', referencia: 'LAB-2026-014', descripcion: 'Se ha cargado dos veces la misma factura en la cuenta.', pretension: 'Devolución del cargo duplicado.', respuesta: '', fecha_entrada: at(-6), fecha_limite: mes(at(-6)), historial: [{ ts: at(-6), autor: 'Factoría LAB', texto: 'Recibida desde la web Factoría LAB.' }] },
+    { id: `REC-${Y}-0002`, web: 'otro', canal: 'hoja', motivo: 'servicio', estado: 'respondida', asunto: 'Retraso en la entrega de un vídeo', nombre: 'Cliente de muestra 2', email: '', telefono: '', nif: '', referencia: 'Hoja oficial 000123', descripcion: 'La entrega se retrasó una semana.', pretension: 'Descuento.', respuesta: 'Se aplica un 10 % de descuento en la factura final.', fecha_entrada: at(-40), fecha_limite: mes(at(-40)), fecha_respuesta: at(-30), historial: [{ ts: at(-40), autor: 'Administración', texto: 'Alta (hoja oficial de reclamaciones).' }, { ts: at(-30), autor: 'Administración', texto: 'Respuesta registrada.' }] }
+  ];
+  // Datos de proveedores comunes (servicio, renovación y RGPD)
+  const PROV = { c12: ['gestoria', 'Asesoría fiscal, contable y laboral', 300, true, true], c13: ['software', 'Alojamiento de las webs y del panel', 200, true, false], c14: ['software', 'Contabilidad y facturación', 120, true, true], c17: ['software', 'Correo y documentos (Workspace)', 90, true, true], c18: ['seguros', 'Seguro de responsabilidad civil', 25, false, false], c20: ['administracion', 'Seguridad Social', 0, false, false] };
+  for (const c of contactos) { const x = PROV[c.id]; if (x) Object.assign(c, { cat: x[0], servicio: x[1], renovacion: x[2] ? at(x[2]) : null, datos_personales: x[3], encargado: x[4], areas: c.area === 'matriz' ? ['matriz', 'lab', 'proyectos', 'producciones'] : [c.area] }); }
+
+  return { v: 1, seededAt: T, reclamaciones, areas, contactos, facturas, gastos, cuentas, presupuestos, proyectos, tareas, oportunidades, incidencias, sites, docs, editorial, eventos, actividad, usuarios, auditoria: [] };
 };

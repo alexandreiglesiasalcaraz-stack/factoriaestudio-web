@@ -4,13 +4,13 @@
 // La contraseña NO está en el código: es la variable de entorno CLAVE_ACCESO de este sitio en Netlify
 // (también vale CLAVE_VISTA_PREVIA y el enlace https://<dominio>/?vista=<clave>). ?vista=salir cierra la sesión.
 // Cómo se abre la web a todo el mundo (lo primero que haya manda):
-//   1. El interruptor del panel (Webs › la web › Acceso). Se guarda en Netlify Blobs de este sitio,
+//   1. El interruptor del panel de esta web (/admin/ › Acceso). Se guarda en Netlify Blobs de este sitio,
 //      almacén «ajustes», clave «tapon»: "abierta" o "cerrada". Cambia al momento, sin volver a publicar.
 //   2. La variable de entorno SITIO_PUBLICO = si (y volver a publicar).
 import { getStore } from '@netlify/blobs';
 
 const COOKIE = 'fe_vista';
-const LIBRES = [/^\/fonts\//, /^\/favicon\.svg$/, /^\/\.netlify\//];
+const LIBRES = [/^\/fonts\//, /^\/favicon\.svg$/, /^\/\.netlify\//, /^\/admin(\/|$)/]; // el panel de administración tiene su propia contraseña
 const MARCA = { nombre: 'Factoría Estudio', fondo: '#0B0B0C', tinta: '#FFFFFF', acento: '#FF5A1F', radio: '0', fuente: '"Inter", system-ui, -apple-system, "Segoe UI", sans-serif', icono: '/favicon.svg' };
 
 let cache = { v: null, t: 0 };

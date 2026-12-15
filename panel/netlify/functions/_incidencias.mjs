@@ -1,4 +1,4 @@
-// Modelo de incidencias (tickets INC-AAAA-NNNN), por área: LAB, Proyectos y Producciones.
+// Modelo de incidencias (tickets INC-AAAA-NNNN), por área: Matriz, LAB, Proyectos y Producciones.
 // Se guardan en Netlify Blobs, el almacén de datos de Netlify: no hace falta ninguna base de datos aparte.
 // Debe coincidir con web/js/incidencias.js y panel/js/mods/operacion.js.
 import { getStore } from '@netlify/blobs';
@@ -8,7 +8,7 @@ export const store = () => getStore({ name: 'incidencias', consistency: 'strong'
 export const ESTADOS = ['nuevo', 'en_analisis', 'en_curso', 'pendiente_cliente', 'resuelto', 'cerrado'];
 export const PRIORIDADES = ['baja', 'media', 'alta', 'critica'];
 export const CANALES = ['interno', 'email', 'telefono', 'presencial', 'web', 'redes'];
-export const AREAS = ['lab', 'proyectos', 'producciones'];
+export const AREAS = ['matriz', 'lab', 'proyectos', 'producciones'];
 
 const DAY = 864e5;
 // Suma días hábiles (lunes a viernes). Los festivos no se tienen en cuenta.

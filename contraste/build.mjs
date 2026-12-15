@@ -44,5 +44,8 @@ writeFileSync('dist/_headers', `/*
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
 `);
 console.log(`dist listo · ${hashes.size} scripts en línea permitidos por huella`);

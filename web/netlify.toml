@@ -4,7 +4,7 @@
 # La compilación copia solo los archivos públicos a "dist", para que nunca se publiquen
 # node_modules, package.json ni las funciones.
 [build]
-  command = "rm -rf dist && mkdir dist && cp -r *.html robots.txt sitemap.xml favicon.svg css js fonts img en dist/"
+  command = "rm -rf dist && mkdir dist && cp -r *.html robots.txt sitemap.xml favicon.svg css js fonts img en admin dist/"
   publish = "dist"
   functions = "netlify/functions"
   # Tapón «Próximamente» (netlify/edge-functions/tapon.js). Se quita con la variable SITIO_PUBLICO = si.
@@ -21,6 +21,13 @@
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
 
+
+# El panel de administración de esta web no se cachea ni se indexa
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Robots-Tag = "noindex, nofollow"
 
 # Netlify sirve 404.html automáticamente para cualquier dirección que no exista.
 # En la versión inglesa, la página de error también en inglés.

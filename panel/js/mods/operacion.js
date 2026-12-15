@@ -193,7 +193,7 @@
     estado: { nuevo: 'Nuevo', en_analisis: 'En análisis', en_curso: 'En curso', pendiente_cliente: 'Pendiente del cliente', resuelto: 'Resuelto', cerrado: 'Cerrado' },
     prioridad: { baja: 'Baja', media: 'Media', alta: 'Alta', critica: 'Crítica' },
     canal: { interno: 'Detectada internamente', email: 'Correo', telefono: 'Teléfono', presencial: 'Presencial', web: 'Web', redes: 'Redes sociales' },
-    area: { lab: 'LAB', proyectos: 'Proyectos', producciones: 'Producciones' }
+    area: { matriz: 'Matriz', lab: 'LAB', proyectos: 'Proyectos', producciones: 'Producciones' }
   };
   const OPEN = s => s !== 'resuelto' && s !== 'cerrado';
   const addBD = (ts, n) => { let d = new Date(ts), l = n; while (l > 0) { d = new Date(d.getTime() + DAY); const w = d.getDay(); if (w && w !== 6) l--; } return d.getTime(); };
@@ -212,7 +212,7 @@
       const avg = done.length ? (done.reduce((s, t) => s + (t.fecha_resuelto - t.fecha_entrada), 0) / done.length / DAY).toFixed(1).replace('.', ',') : null;
       const f = u.f || 'abiertas', q = (u.q || '').toLowerCase();
       const list = mine.filter(t => f === 'todas' || (f === 'abiertas' ? OPEN(t.estado) : f === 'vencidas' ? late.includes(t) : t.estado === f)).filter(t => !q || [t.id, t.asunto, t.proyecto, t.nombre, t.responsable].join(' ').toLowerCase().includes(q)).sort((a, b) => OPEN(b.estado) - OPEN(a.estado) || ['critica', 'alta', 'media', 'baja'].indexOf(a.prioridad) - ['critica', 'alta', 'media', 'baja'].indexOf(b.prioridad) || a.fecha_limite - b.fecha_limite);
-      return `<div class="vhead"><div><h1>Incidencias</h1><p>Tickets INC-AAAA-NNNN por área, con plazos de respuesta y resolución en días hábiles según la prioridad.</p></div><div class="acts"><button class="btn sig" data-act="new">${ic('plus')} Incidencia</button></div></div>
+      return `<div class="vhead"><div><h1>Incidencias</h1><p>Tickets INC-AAAA-NNNN de todas las áreas y webs del grupo, con plazos de respuesta y resolución en días hábiles según la prioridad.</p></div><div class="acts"><button class="btn sig" data-act="new">${ic('plus')} Incidencia</button></div></div>
         ${FE.tabs('incidencias', [['todas', 'Todas', db.incidencias.filter(t => OPEN(t.estado)).length], ...Object.entries(L.area).map(([a, n]) => [a, n, db.incidencias.filter(t => t.area === a && OPEN(t.estado)).length])], sel)}
         <div class="kpis"><div class="kpi"><span>Abiertas</span><b>${open.length}</b></div><div class="kpi ${late.length ? 'warn' : ''}"><span>Vencidas</span><b>${late.length}</b></div><div class="kpi"><span>Resueltas en plazo</span><b>${inTime == null ? '—' : inTime + ' %'}</b></div><div class="kpi"><span>Tiempo medio de resolución</span><b>${avg == null ? '—' : avg + ' d'}</b></div></div>
         <div class="bar"><select data-chg="f" aria-label="Mostrar">${FE.opts({ abiertas: 'Abiertas', vencidas: 'Vencidas', todas: 'Todas', ...L.estado }, f)}</select><input class="grow" type="search" placeholder="ID, asunto, proyecto o persona" value="${esc(u.q || '')}" data-inp="q"></div>
@@ -238,7 +238,7 @@
           ${fl('nombre', 'Quién la comunica')}${fl('email', 'Su correo')}${fl('referencia', 'Referencia (contrato, factura o entrega)', 'input', 'full')}
           ${fl('descripcion', 'Qué ha pasado', 'ta', 'full')}${fl('adjuntos', 'Adjuntos (enlaces o descripción)', 'input', 'full')}${fl('causa', 'Causa', 'ta', 'full')}${fl('resolucion', 'Solución aplicada', 'ta', 'full')}
           <label class="field full"><span>Añadir nota al historial</span><textarea name="nota" rows="2"></textarea></label></form>
-          <div class="bar"><button class="btn sig" data-x="save">Guardar</button>${id ? '<button class="btn ghost" data-x="tarea">Crear tarea</button>' : ''}</div>
+          <div class="bar"><button class="btn sig" data-x="save">Guardar</button></div>
           <div><p class="lbl" style="margin-bottom:8px">Historial</p><ol class="hist">${[...(t.historial || [])].reverse().map(h => `<li><small>${fdt(h.ts)}${h.autor ? ' · ' + esc(h.autor) : ''}</small><span>${esc(h.texto)}</span></li>`).join('') || '<li class="mut">Sin movimientos todavía.</li>'}</ol></div>`,
         onMount: (box, close) => box.addEventListener('click', e => {
           const x = e.target.closest('[data-x]'); if (!x) return;

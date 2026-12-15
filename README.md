@@ -1,16 +1,16 @@
 # Factoría Estudio · web y panel
 
-Repositorio privado con la web pública de Factoría Estudio y el panel de control interno.
+Repositorio con las cuatro webs del grupo (cada una con su propio panel `/admin/`) y el panel superadmin de la matriz.
 Cada carpeta se publica como un sitio aparte de Netlify, desde este mismo repositorio.
 
 | Carpeta | Qué es | Sitio de Netlify | Dominio |
 |---|---|---|---|
-| `web/` | Web pública (ES + EN), newsletter con Mailchimp, incidencias | Base directory: `web` | factoriaestudio.com |
-| `panel/` | Panel superadmin (privado, sin indexar; publica `panel/dist`) | Base directory: `panel` | admin.factoriaestudio.com |
-| `lab/` | Factoría Lab (web propia, formularios al panel) | Base directory: `lab` · proyecto `factoria-lab` | factoria-lab.netlify.app |
-| `contraste/` | Contraste (publicaciones en `contenido/publicaciones.json`) | Base directory: `contraste` · proyecto `contraste-web` | contraste-web.netlify.app |
-| `sobremesa/` | Sobremesa (episodios en `episodios/lista.json`) | Base directory: `sobremesa` · proyecto `sobremesa-web` | sobremesa-web.netlify.app |
-| `ecosistema/` | Guía de puesta en marcha y kit para conectar cada web con el panel | no se publica | |
+| `web/` | Web pública (ES + EN) y su panel `/admin/` (formularios, newsletter) | Base directory: `web` | factoriaestudio.com |
+| `panel/` | Superadmin de la matriz: contabilidad, proveedores, reclamaciones, incidencias y compliance (privado, sin indexar) | Base directory: `panel` | admin.factoriaestudio.com |
+| `lab/` | Factoría Lab y su panel `/admin/` (formularios, newsletter, gestión de clientes) | Base directory: `lab` · proyecto `factoria-lab` | factoria-lab.netlify.app |
+| `contraste/` | Contraste y su panel `/admin/` (publicaciones, formularios, newsletter) | Base directory: `contraste` · proyecto `contraste-web` | contraste-web.netlify.app |
+| `sobremesa/` | Sobremesa y su panel `/admin/` (episodios, formularios, newsletter) | Base directory: `sobremesa` · proyecto `sobremesa-web` | sobremesa-web.netlify.app |
+| `ecosistema/` | Guía de puesta en marcha y kit común de las webs (panel `/admin/` y función `enlace`) | no se publica | |
 | `tools/` | `build_en.py`: genera `web/en/` a partir de las páginas en español | no se publica | |
 
 Cada sitio lee su propio `netlify.toml` (dentro de su carpeta): orden de compilación, carpeta `dist`,
@@ -48,38 +48,46 @@ Lo hace `web/netlify/edge-functions/tapon.js`. Variables del sitio de la web en 
 ### Las cuatro webs
 
 `web/`, `lab/`, `contraste/` y `sobremesa/` llevan la misma pantalla de acceso restringido (`netlify/edge-functions/tapon.js`), cada una con su
-propia marca y sin mencionar a las demás. Se quita y se pone desde el panel (Webs › la web › Tapón): el panel lo guarda
-en los Netlify Blobs de esa web y el cambio se nota en menos de un minuto, sin volver a publicar. Para que el botón funcione,
-el panel necesita `NETLIFY_API_TOKEN` y `api: '/.netlify/functions'` en `panel/js/config.js` (ver `ecosistema/GUIA.md`).
-La variable `SITIO_PUBLICO = si` sigue funcionando si el panel no ha tocado esa web.
+propia marca y sin mencionar a las demás. Se quita y se pone desde el panel de esa web (`/admin/` › Acceso): se guarda
+en los Netlify Blobs de la propia web y el cambio se nota en menos de un minuto, sin volver a publicar.
+La variable `SITIO_PUBLICO = si` sigue funcionando si nadie ha tocado ese botón.
 
 En `lab/`, `contraste/` y `sobremesa/`, `build.mjs` copia los archivos públicos a `dist/` y escribe `dist/_headers` con
 la política de seguridad: los scripts en línea de las páginas se permiten por su huella, que se recalcula en cada publicación.
-Sus formularios van a su propia función `enlace` (kit del ecosistema), que los reenvía firmados al panel; necesitan
-`FE_SITE_ID`, `FE_HUB_URL` y `FE_HUB_SECRET` en cada sitio.
+Sus formularios van a su propia función `enlace` (kit del ecosistema): los formularios y las altas de la newsletter se quedan
+en la web; solo las incidencias y las reclamaciones se reenvían, firmadas, a la matriz.
 
 Contraste y Sobremesa guardaban sus publicaciones en la base de datos de la vista previa de Claude. En Netlify las leen de
 `contraste/contenido/publicaciones.json` y `sobremesa/episodios/lista.json` (mismo formato que los documentos de esa base de
-datos, con su `id`), que se editan desde el panel o en GitHub. Su editor interno (`#admin`) solo guarda dentro de Claude.
+datos, con su `id`) mientras no se guarde nada desde su panel `/admin/`. A partir del primer guardado, el contenido vive en los
+Netlify Blobs de esa web y la página lo lee de `/.netlify/functions/contenido`. El editor antiguo (`#admin`) solo funciona dentro de Claude.
 
-## Todo se gestiona desde el panel
+## Quién gestiona qué
 
-Con el panel conectado (`panel/js/config.js` → `api: '/.netlify/functions'`), estos datos son reales y viven en el servidor:
+**Cada web gestiona lo suyo** en su panel `https://<web>/admin/` (contraseña `ADMIN_PASSWORD` de ese sitio):
 
-| Qué | Dónde se guarda | Desde dónde se gestiona |
+| Qué | Dónde se guarda | Panel |
 |---|---|---|
-| Datos del panel (contabilidad, clientes, proyectos, tareas, incidencias, editorial…) | Netlify Blobs del panel, almacén `datos` (clave `panel`), con número de versión y copia diaria en `copias` | Todo el panel |
-| Gestión de Factoría Lab (CRM, procesos, documentos, horas, facturas, incidencias, Quality) | Netlify Blobs del panel, clave `lab-crm` | Webs › Factoría Lab › Gestión de Lab (`panel/sub/lab/`) |
-| Formularios de las cuatro webs | Netlify Blobs del panel, almacén `entradas` | Webs › la web › Formularios |
-| Incidencias que llegan desde las webs | Netlify Blobs del panel, almacén `incidencias` (se incorporan a la bandeja al abrir el panel) | Incidencias |
-| Newsletter (una audiencia, una etiqueta por web) | Mailchimp | Webs › la web › Newsletter |
-| Publicaciones de Contraste y episodios de Sobremesa | `contraste/contenido/publicaciones.json` y `sobremesa/episodios/lista.json` en GitHub | Webs › la web › Publicaciones / Episodios |
-| Páginas de cada web | Este repositorio (cada guardado es un commit en `main`) | Webs › la web › Archivos |
-| Acceso restringido de cada web | Netlify Blobs de cada web, almacén `ajustes` | Webs › la web (botón de acceso) |
+| Formularios de la web (contacto, bulos, temas, reservas…) | Netlify Blobs de la web, almacén `formularios` | `/admin/` › Formularios |
+| Newsletter de la web (una audiencia de Mailchimp, una etiqueta por web) | Mailchimp | `/admin/` › Newsletter |
+| Publicaciones de Contraste y episodios de Sobremesa | Netlify Blobs de la web, almacén `contenido` | `/admin/` › Publicaciones / Episodios |
+| Gestión de clientes de Factoría Lab (CRM, procesos, documentos, horas, facturas, Quality) | Netlify Blobs de Lab, almacén `datos` (clave `crm`) | `/admin/gestion.html` |
+| Acceso restringido de la web | Netlify Blobs de la web, almacén `ajustes` | `/admin/` › Acceso |
 
-Las webs públicas ya no llevan paneles propios: se quitaron `web/admin.html` y la administración de Lab. Sus formularios
-y la newsletter van todos por la función `enlace` (kit del ecosistema) al panel.
+Todo sale de un mismo kit (`ecosistema/kit-web/`), instalado en cada web con `python3 tools/instalar_kit.py`.
 
-Variables del panel en Netlify: `ADMIN_PASSWORD`, `PANEL_SESSION_SECRET` (puestas), `ADMIN_TOTP_SECRET` (opcional, activa el
-doble factor), `NETLIFY_API_TOKEN`, `GITHUB_TOKEN`, `MAILCHIMP_API_KEY`, `MAILCHIMP_LIST_ID`, `MAIL_REPLY_TO`,
-`FE_SECRET_<WEB>` (uno por web) y `HOLDED_API_KEY`. En cada web: `FE_SITE_ID`, `FE_HUB_URL`, `FE_HUB_SECRET` y `CLAVE_ACCESO`.
+**El superadmin (`panel/`) solo centraliza lo común de la matriz:**
+
+| Qué | Dónde se guarda |
+|---|---|
+| Contabilidad (preparada para Holded, en lectura) | Netlify Blobs del panel, almacén `datos` (clave `panel`), con versión y copia diaria en `copias` |
+| Proveedores comunes | ídem |
+| Reclamaciones `REC-AAAA-NNNN` (las de las webs llegan firmadas a `ingest` y se incorporan al abrir el panel) | almacén `reclamaciones` → datos del panel |
+| Incidencias `INC-AAAA-NNNN` de todas las áreas | almacén `incidencias` → datos del panel |
+| Compliance: obligaciones de la sociedad y archivo de documentos | datos del panel |
+
+Variables del superadmin en Netlify: `ADMIN_PASSWORD`, `PANEL_SESSION_SECRET` (puestas), `ADMIN_TOTP_SECRET` (opcional, activa el
+doble factor), `FE_SECRET_<WEB>` (uno por web) y `HOLDED_API_KEY`.
+
+Variables de cada web: `CLAVE_ACCESO` (puesta), `ADMIN_PASSWORD` (su panel), `MAILCHIMP_API_KEY`, `MAILCHIMP_LIST_ID`,
+`MAIL_REPLY_TO`, `MAIL_FROM_NAME` (opcional), `FE_SITE_ID`, `FE_HUB_URL` (dirección del superadmin) y `FE_HUB_SECRET`.

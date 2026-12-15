@@ -1,0 +1,42 @@
+/* Kit del ecosistema · panel de administración de cada web. El color de la marca llega de config.js (--acento). */
+:root { color-scheme: light dark; --fondo: #f6f6f3; --carta: #fff; --tinta: #111; --suave: #6b6b72; --linea: #e2e2de; --acento: #333; --ok: #1f9d55; --aviso: #b7791f; --mal: #d7262e; }
+@media (prefers-color-scheme: dark) { :root { --fondo: #0f0f11; --carta: #18181b; --tinta: #f2f2f2; --suave: #9a9aa2; --linea: #2a2a30; } }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--fondo); color: var(--tinta); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button, input, textarea, select { font: inherit; color: inherit; }
+.cargando { padding: 48px; color: var(--suave); }
+.top { display: flex; align-items: center; gap: 16px; padding: 14px clamp(16px, 3vw, 32px); background: var(--carta); border-bottom: 1px solid var(--linea); position: sticky; top: 0; z-index: 5; flex-wrap: wrap; }
+.top b { font-size: 17px; display: flex; align-items: center; gap: 10px; }
+.top b::before { content: ""; width: 12px; height: 12px; background: var(--acento); border-radius: 3px; }
+.top nav { display: flex; gap: 4px; flex-wrap: wrap; flex: 1; }
+.top nav button { border: 0; background: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; color: var(--suave); }
+.top nav button[aria-current] { background: var(--fondo); color: var(--tinta); font-weight: 600; }
+main { max-width: 1100px; margin: 0 auto; padding: clamp(16px, 3vw, 32px); display: grid; gap: 16px; }
+h1 { font-size: clamp(26px, 4vw, 34px); letter-spacing: -.02em; }
+h2 { font-size: 17px; margin-bottom: 12px; }
+.card { background: var(--carta); border: 1px solid var(--linea); border-radius: 12px; padding: 18px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; align-items: start; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.kpi { background: var(--carta); border: 1px solid var(--linea); border-radius: 12px; padding: 14px 16px; }
+.kpi span { font-size: 13px; color: var(--suave); display: block; } .kpi b { font-size: 26px; }
+.btn { border: 1px solid var(--linea); background: var(--carta); padding: 9px 14px; border-radius: 9px; cursor: pointer; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.btn.sig { background: var(--acento); color: #fff; border-color: var(--acento); }
+.btn.sm { padding: 5px 10px; font-size: 13px; font-weight: 500; }
+.btn:disabled { opacity: .5; cursor: default; }
+.bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.field { display: grid; gap: 5px; margin-bottom: 10px; } .field > span { font-size: 13px; color: var(--suave); }
+input, textarea, select { width: 100%; padding: 9px 11px; border: 1px solid var(--linea); border-radius: 9px; background: var(--fondo); }
+textarea { resize: vertical; }
+input[type=checkbox] { width: auto; }
+.li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--linea); flex-wrap: wrap; }
+.li:first-child { border-top: 0; } .li .grow { flex: 1; min-width: 220px; } .li small { display: block; color: var(--suave); font-size: 13px; margin-top: 2px; word-break: break-word; }
+.st { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: var(--fondo); border: 1px solid var(--linea); white-space: nowrap; }
+.st.ok { color: var(--ok); } .st.aviso { color: var(--aviso); } .st.mal { color: var(--mal); }
+.nota { font-size: 13px; color: var(--suave); }
+.vacio { color: var(--suave); padding: 12px 0; }
+.login { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+.login form { width: min(380px, 100%); display: grid; gap: 12px; }
+.err { color: var(--mal); min-height: 1.4em; font-size: 14px; }
+.toast { position: fixed; right: 16px; bottom: 16px; background: #111; color: #fff; padding: 10px 14px; border-radius: 9px; z-index: 50; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+.pv { border: 1px solid var(--linea); border-radius: 12px; overflow: hidden; background: #e7e7e4; max-height: 70vh; overflow-y: auto; }
