@@ -16,7 +16,8 @@ const EMAIL = /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/;
 export default async req => {
   if (req.method !== 'POST') return json({ error: 'Método no permitido' }, 405);
   const o = req.headers.get('origin');
-  if (!o || new URL(o).host !== new URL(req.url).host) return json({ error: 'Origen no permitido' }, 403);
+  let mismo = false; try { mismo = !!o && new URL(o).host === new URL(req.url).host; } catch {}
+  if (!mismo) return json({ error: 'Origen no permitido' }, 403);
   let b = {}; try { b = await req.json(); } catch {}
   if (b.website) return json({ ok: true }); // trampa para bots: se ignora sin avisar
 

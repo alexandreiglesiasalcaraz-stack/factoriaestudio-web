@@ -8,9 +8,10 @@
 //      almacén «ajustes», clave «tapon»: "abierta" o "cerrada". Cambia al momento, sin volver a publicar.
 //   2. La variable de entorno SITIO_PUBLICO = si (y volver a publicar).
 import { getStore } from '@netlify/blobs';
+import { sesionValida } from '../compartido/panel.js';
 
 const COOKIE = 'fl_vista';
-const LIBRES = [/^\/assets\/favicon\.svg$/, /^\/\.netlify\//];
+const LIBRES = [/^\/assets\/favicon\.svg$/, /^\/\.netlify\//, /^\/gestion\//, /^\/_interno\//]; // el panel tiene su propio control (panel-acceso.js)
 const MARCA = { nombre: 'Factoría Lab', fondo: '#0B0B0C', tinta: '#FFFFFF', acento: '#4C6BFF', radio: '0', fuente: 'system-ui, -apple-system, "Segoe UI", sans-serif', icono: '/assets/favicon.svg' };
 
 let cache = { v: null, t: 0 };
@@ -45,7 +46,9 @@ export default async (request, context) => {
 
   // Ya tiene la cookie de acceso: la web real, sin indexar
   const ck = context.cookies.get(COOKIE);
-  if (ck) for (const c of validas) if (ck === await hash(c)) return privado(await context.next());
+  if (ck) for (const c of validas) if (iguales(ck, await hash(c))) return privado(await context.next());
+  // Con la sesión del panel abierta también se ve la web (el panel usa sus estilos y scripts)
+  if (await sesionValida(context)) return privado(await context.next());
 
   if (LIBRES.some(re => re.test(url.pathname))) return;
 
@@ -73,7 +76,7 @@ export default async (request, context) => {
     await espera(1200); // frena los intentos a ciegas
     error = true;
   }
-  return privado(new Response(pagina(en, error, url.pathname + url.search), { status: error ? 401 : 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
+  return privado(new Response(pagina(en, error, url.pathname + url.search), { status: error ? 401 : 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'", 'X-Frame-Options': 'DENY', 'X-Content-Type-Options': 'nosniff' } }));
 };
 
 export const config = { path: '/*' };

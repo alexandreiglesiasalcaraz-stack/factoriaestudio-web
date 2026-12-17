@@ -21,17 +21,14 @@
   const track = (a, b) => window.flTrack && window.flTrack(a, b);
 
   // ---------- Acceso de demostración ----------
-  // Usuario de demostración. Se guarda el resumen SHA-256 de la contraseña, no la contraseña.
-  const USUARIOS = { 'senait mi amor': '7a64ce427ce0ca963ce9c3ab0da2db27c1f3ac9620444e1b4312422af8e093b9' };
-  async function sha256(t) {
-    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
-    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
-  }
+  // El usuario y la contraseña se comprueban en el servidor (netlify/functions/cliente-acceso.mjs):
+  // aquí no hay ninguna clave ni su resumen.
   async function comprobar(u, p) {
-    const user = u.trim().toLowerCase().replace(/\s+/g, ' ');
-    if (!(user in USUARIOS)) return false;
-    if (window.crypto && crypto.subtle) return (await sha256(p)) === USUARIOS[user];
-    return false; // sin conexión segura (HTTPS) el navegador no permite comprobar la contraseña
+    try {
+      const r = await fetch('/.netlify/functions/cliente-acceso', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ u, p }) });
+      const d = await r.json().catch(() => ({}));
+      return r.ok && d.ok === true;
+    } catch (e) { return false; }
   }
 
   // ---------- Datos de ejemplo de la clienta ----------
