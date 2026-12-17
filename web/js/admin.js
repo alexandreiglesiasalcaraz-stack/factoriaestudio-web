@@ -1,12 +1,12 @@
 /* Factoría Estudio · panel de administración
-   OJO: la contraseña se comprueba en el navegador. Evita entradas por despiste, pero no es seguridad real.
-   Lo que protege los datos son las reglas de la base de datos: solo el propietario (o un editor) puede
-   publicar números y ver o cambiar el directorio de suscriptores. */
+   En el navegador no hay ninguna contraseña ni clave. La contraseña que se escribe se manda a la función
+   del servidor (netlify/functions/admin.mjs), que la compara con la variable de entorno ADMIN_PASSWORD.
+   Solo se guarda en memoria mientras la pestaña está abierta; al salir o recargar hay que volver a escribirla. */
 {
-  const PASSWORD = '152';      // contraseña provisional
   const ANALYTICS_URL = '';    // dirección de tu panel de analíticas (p. ej. Cloudflare Web Analytics)
 
-  const API = (window.FE_CONFIG && window.FE_CONFIG.api) || '';   // con Mailchimp: '/.netlify/functions'
+  // El acceso siempre lo comprueba el servidor, aunque js/config.js aún no tenga activada la conexión.
+  const API = (window.FE_CONFIG && window.FE_CONFIG.api) || '/.netlify/functions';
   let pass = '';
   const call = async (action, extra = {}) => {
     const res = await fetch(API + '/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: pass, action, ...extra }) });
@@ -16,8 +16,6 @@
   };
 
   const $ = id => document.getElementById(id);
-  const KEY = 'fe-admin';
-  const isIn = () => { try { return sessionStorage.getItem(KEY) === '1'; } catch { return false; } };
   const setMsg = (id, t, err) => { const el = $(id); el.textContent = t; el.className = 'msg' + (err ? ' err' : ''); };
   const fmt = ms => new Date(ms).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
   const copy = async (text, msgId, ok) => {
@@ -28,16 +26,11 @@
   // Acceso
   $('gate').addEventListener('submit', async e => {
     e.preventDefault();
-    if (API) {
-      pass = $('pw').value; setMsg('gate-msg', 'Comprobando…');
-      try { await call('ping'); enter(); }
-      catch (err) { setMsg('gate-msg', err.status === 401 ? 'Contraseña incorrecta.' : err.status === 503 ? err.message : 'No se puede conectar con el servidor.', true); $('pw').select(); }
-      return;
-    }
-    if ($('pw').value === PASSWORD) { try { sessionStorage.setItem(KEY, '1'); } catch {} enter(); }
-    else { setMsg('gate-msg', 'Contraseña incorrecta.', true); $('pw').select(); }
+    pass = $('pw').value; setMsg('gate-msg', 'Comprobando…');
+    try { await call('ping'); $('pw').value = ''; enter(); }
+    catch (err) { pass = ''; setMsg('gate-msg', err.status === 401 ? 'Contraseña incorrecta.' : err.status === 503 ? err.message : 'No se puede conectar con el servidor.', true); $('pw').select(); }
   });
-  $('logout').addEventListener('click', () => { try { sessionStorage.removeItem(KEY); } catch {} location.reload(); });
+  $('logout').addEventListener('click', () => { pass = ''; location.reload(); });
 
   // Pestañas
   const tabs = [['t-nl', 'p-nl'], ['t-sub', 'p-sub'], ['t-inc', 'p-inc'], ['t-an', 'p-an']];
@@ -242,5 +235,4 @@
     }).catch(() => { clearTimeout(timer); fail(); });
   }
 
-  if (isIn() && !API) enter();
 }
