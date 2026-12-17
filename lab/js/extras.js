@@ -256,14 +256,27 @@
     // Reloj de la sala
     const reloj = $('#sala-reloj');
     if (reloj) { const tic = () => { reloj.textContent = new Date().toLocaleTimeString('es-ES'); }; tic(); setInterval(tic, 1000); }
-    const PASOS = ['No borres nada ni respondas en caliente.', 'Haz capturas con fecha y hora de todo lo publicado.', 'Elige una sola persona portavoz. El resto no comenta.',
-      'Avisa a tu equipo de que no hable del tema en redes ni con medios.', 'Si hay riesgo para personas o un posible delito, llama antes al 112 o a tu abogado.'];
-    const GRAV = ['¿Se está difundiendo fuera de tus propios canales?', '¿Hay medios de comunicación o perfiles con mucha audiencia implicados?', '¿Afecta a la seguridad, la salud o puede tener consecuencias legales?', '¿Hay datos personales expuestos?'];
-    const NIV = { 1: ['Nivel 1 · Contenida', 'Sigue en tus canales. Responde una sola vez, con calma, y vigila durante 48 horas.'],
-      2: ['Nivel 2 · En expansión', 'Prepara una declaración breve y revisada, decide quién la publica y dónde, y monitoriza cada pocas horas. Te conviene apoyo.'],
-      3: ['Nivel 3 · Grave', 'No publiques nada hasta tener asesoramiento. Activa al equipo ahora y, si hay riesgo legal, avisa a tu abogado.'] };
+    // Tipos de crisis: no todas son polémicas públicas
+    const TIPOS = [
+      ['reputacion', 'Reputación o polémica pública', 'Críticas en redes, una noticia, una reseña viral o una queja que se extiende.', 'No respondas en caliente ni borres comentarios: guarda capturas y prepara una única respuesta revisada.'],
+      ['operativa', 'Operativa', 'Avería, corte de suministro, un proveedor que falla o un pedido que no se puede entregar.', 'Avisa pronto a los clientes afectados con una fecha realista y busca una alternativa provisional.'],
+      ['economica', 'Económica', 'Impago importante, caída brusca de ventas o falta de liquidez para pagar a tiempo.', 'Haz una foto exacta de caja y pagos de las próximas 4 semanas antes de decidir nada.'],
+      ['legal', 'Legal o inspección', 'Una inspección, una sanción, una demanda o un requerimiento oficial.', 'No firmes ni declares nada sin asesoramiento y anota cada plazo que te comuniquen.'],
+      ['personas', 'Personas y equipo', 'Baja de una persona clave, un conflicto interno, un accidente o una salida difícil.', 'Atiende primero a las personas y decide qué se cuenta, a quién y quién lo cuenta.'],
+      ['datos', 'Ciberseguridad y datos', 'Hackeo, robo de cuentas, virus o datos de clientes expuestos.', 'Cambia contraseñas, desconecta lo afectado y no pagues rescates. Si hay datos personales expuestos, tienes 72 horas para avisar a la AEPD.'],
+      ['producto', 'Producto, salud o seguridad', 'Un producto defectuoso, una intoxicación o un riesgo para clientes o trabajadores.', 'Lo primero es la seguridad: retira o detén lo que suponga riesgo y avisa a quien pueda estar afectado.'],
+      ['otra', 'Otra', 'Algo distinto que pone en riesgo tu negocio o tu proyecto.', 'Escribe en una frase qué ha pasado y qué es lo que más te preocupa perder.']];
+    const PASOS = ['Para, respira y no tomes decisiones irreversibles en caliente.', 'Guarda pruebas: capturas, correos, documentos y una cronología con fechas y horas.', 'Decide quién coordina y quién habla. El resto no comenta, ni dentro ni fuera.',
+      'Haz una lista de a quién afecta: clientes, equipo, proveedores, bancos o administración.', 'Si hay riesgo para personas o un posible delito, llama antes al 112, a la policía o a tu abogado.'];
+    const GRAV = ['¿Afecta ya a clientes, proveedores o personas de fuera de tu negocio?', '¿Puede parar tu actividad o tus ventas más de unos días?', '¿Afecta a la seguridad, la salud o puede tener consecuencias legales?', '¿Hay datos personales, dinero importante o medios de comunicación implicados?'];
+    const NIV = { 1: ['Nivel 1 · Contenida', 'Está bajo control. Actúa con calma, documenta lo que hagas y vigila la evolución durante 48 horas.'],
+      2: ['Nivel 2 · En expansión', 'Puede crecer. Prepara un plan para los próximos días, decide qué se comunica y a quién, y revisa la situación cada pocas horas. Te conviene apoyo.'],
+      3: ['Nivel 3 · Grave', 'No tomes decisiones ni publiques nada sin asesoramiento. Activa al equipo ahora y, si hay riesgo legal o para personas, avisa a tu abogado o a las autoridades.'] };
     const pago = !!STRIPE_CRISIS;
     cx.innerHTML = `
+      <div class="cx-panel"><h2><span>0</span>¿Qué tipo de crisis es?</h2>
+        <p id="cx-tipo-l" class="small">Elige la que más se parezca. Si no lo tienes claro, elige «Otra».</p><div class="cx-tipos" style="margin-top:12px">${chips('tipo', TIPOS.map(t => [t[0], t[1]]), false, '')}</div>
+        <div id="cx-tipo" class="cx-niv" aria-live="polite"></div></div>
       <div class="cx-grid">
         <div class="cx-panel"><h2><span>1</span>Protocolo · primeros 30 minutos</h2>
           <div class="cx-prog" aria-hidden="true"><i id="cx-bar"></i></div>
@@ -291,10 +304,13 @@
           <p id="cx-msg" class="small" aria-live="polite"></p>
         </form></div>
       <div class="cx-grid">
-        <div class="cx-panel no"><h2>Mientras tanto, no</h2><ul><li>Borrar publicaciones o comentarios</li><li>Discutir con quien critica</li><li>Publicar un comunicado sin revisar</li><li>Hablar con medios sin preparar</li></ul></div>
-        <div class="cx-panel si"><h2>Mientras tanto, sí</h2><ul><li>Guardar pruebas de todo</li><li>Escuchar qué se dice y dónde</li><li>Preparar los datos y la cronología</li><li>Cuidar a tu equipo</li></ul></div>
+        <div class="cx-panel no"><h2>Mientras tanto, no</h2><ul><li>Borrar pruebas, correos o publicaciones</li><li>Firmar, pagar o prometer algo con prisas</li><li>Discutir con quien reclama o critica</li><li>Comunicar nada sin revisarlo</li></ul></div>
+        <div class="cx-panel si"><h2>Mientras tanto, sí</h2><ul><li>Guardar pruebas de todo</li><li>Anotar plazos, cifras y personas afectadas</li><li>Preparar los datos y la cronología</li><li>Cuidar a tu equipo</li></ul></div>
       </div>`;
     $$('#cx .rx-q .chips').forEach((g, i) => g.setAttribute('aria-labelledby', 'cg' + i));
+    $('#cx .cx-tipos .chips').setAttribute('aria-labelledby', 'cx-tipo-l');
+    const tipo = () => TIPOS.find(t => t[0] === chipVal(cx, 'tipo')[0]) || null;
+    const pintaTipo = () => { const t = tipo(); $('#cx-tipo').innerHTML = t ? `<b>${esc(t[1])}</b><span>${esc(t[2])} <strong>Primer consejo:</strong> ${esc(t[3])}</span>` : ''; };
     let modo = 'std';
     const nivel = () => {
       const v = GRAV.map((g, i) => chipVal(cx, 'g' + i)[0]);
@@ -311,7 +327,7 @@
       const h = $$('[data-p]:checked', cx).length;
       $('#cx-p').textContent = `${h} de ${PASOS.length} hechos.`; $('#cx-bar').style.width = (h / PASOS.length * 100) + '%';
     });
-    chipsOn(cx, nivel);
+    chipsOn(cx, () => { pintaTipo(); nivel(); });
     cx.addEventListener('click', e => {
       const b = e.target.closest('.cx-modo'); if (!b) return;
       modo = b.dataset.m;
@@ -325,16 +341,17 @@
       const n = $('#cx-n').value.trim(), m = $('#cx-m').value.trim(), t = $('#cx-t').value.trim(), msg = $('#cx-msg');
       if (!n || !okMail(m) || !t || !$('#cx-ok').checked) { msg.className = 'small err'; msg.textContent = 'Revisa tu nombre, tu correo, qué ha pasado y la casilla de privacidad.'; return; }
       const niv = nivel() || 'Sin valorar';
+      const tp = tipo();
       const ref = 'CRISIS-' + Date.now().toString(36).toUpperCase();
       const inmediata = modo === 'now';
       const cuerpo = [`CRISIS · ${inmediata ? 'ACTIVACIÓN INMEDIATA (pago con tarjeta)' : 'Activación estándar (2 h laborables)'}`, `Referencia: ${ref}`, ``, `Nombre: ${n}`, `Correo: ${m}`, `Teléfono: ${$('#cx-tel').value.trim() || '-'}`,
-        `Organización: ${$('#cx-o').value.trim() || '-'}`, `Gravedad: ${niv}`, ``, `Qué ha pasado:`, t, ``,
+        `Organización: ${$('#cx-o').value.trim() || '-'}`, `Tipo de crisis: ${tp ? tp[1] : 'Sin indicar'}`, `Gravedad: ${niv}`, ``, `Qué ha pasado:`, t, ``,
         `Primeros pasos hechos: ${$$('[data-p]:checked', cx).map(x => PASOS[+x.dataset.p]).join(' / ') || 'ninguno'}`,
         ...(inmediata ? ['', pago ? 'Pago iniciado en la página de pago seguro con esta referencia.' : 'Enviadme el enlace de pago para activar al momento.'] : [])].join('\n');
       track('crisis', inmediata ? 'inmediata' : 'estandar');
       // Pago: el enlace de Stripe se abre en otra pestaña con el correo y la referencia ya puestos
       if (inmediata && pago) window.open(`${STRIPE_CRISIS}${STRIPE_CRISIS.includes('?') ? '&' : '?'}prefilled_email=${encodeURIComponent(m)}&client_reference_id=${ref}`, '_blank', 'noopener');
-      enviar(`${inmediata ? 'CRISIS INMEDIATA' : 'CRISIS'} · ${niv} · ${$('#cx-o').value.trim() || n} · ${ref}`, cuerpo, { nombre: n, correo: m, detalle: cuerpo }, msg, $('#cx-f'));
+      enviar(`${inmediata ? 'CRISIS INMEDIATA' : 'CRISIS'} · ${tp ? tp[1] : 'Sin tipo'} · ${niv} · ${$('#cx-o').value.trim() || n} · ${ref}`, cuerpo, { nombre: n, correo: m, detalle: cuerpo }, msg, $('#cx-f'));
     });
   }
 
