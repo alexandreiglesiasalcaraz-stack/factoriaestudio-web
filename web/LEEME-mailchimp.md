@@ -26,7 +26,7 @@ Site configuration → Environment variables:
 |---|---|
 | `MAILCHIMP_API_KEY` | tu clave de la API |
 | `MAILCHIMP_LIST_ID` | el Audience ID |
-| `ADMIN_PASSWORD` | la contraseña del panel (ahora `152`; cámbiala por una larga) |
+| `ADMIN_PASSWORD` | la contraseña del panel: 12 caracteres o más. Sin ella el panel no deja entrar |
 | `MAIL_FROM_NAME` | `Factoría Estudio` |
 | `MAIL_REPLY_TO` | el correo verificado en Mailchimp |
 
@@ -47,7 +47,7 @@ y publica de nuevo.
 - **Formulario de la portada:** alta en Mailchimp con doble confirmación.
 - **Panel → Newsletter:** «Publicar y enviar» crea la campaña con el diseño de la web y la envía a todos los suscritos.
 - **Panel → Suscriptores:** el directorio se lee de Mailchimp; puedes añadir y dar de baja correos.
-- **Contraseña:** ahora la comprueba el servidor, así que sí protege el panel.
+- **Contraseña:** la comprueba siempre el servidor (también antes de activar Mailchimp). En el código de la web no hay ninguna contraseña ni clave.
 - **Página de la newsletter:** lista los números enviados con enlace a su versión web en Mailchimp.
 - **Bajas:** cada correo lleva el enlace «Darte de baja» de Mailchimp en el pie.
 
